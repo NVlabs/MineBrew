@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Async group FlashREINFORCE on the 50 skill2env web-design tasks with pi, each task's skill loaded: four vLLM engines
-# and four FSDP GPUs. Sized for a small dataset: 8 prompts x 16 rollouts, 5 epochs (~30 steps), LR 4e-6. Eight prompts in
+# and four FSDP GPUs. Sized for a small dataset: 8 prompts x 16 rollouts, 10 epochs (~60 steps), LR 2e-6. Eight prompts in
 # flight keep 128 sessions.
 # GROUP_SIZE rollouts per prompt share a Dr. GRPO group-mean baseline; all-pass / all-fail groups are
 # dropped and backfilled with fresh prompts, so every step trains on PROMPT_BATCH_SIZE informative groups.
@@ -65,7 +65,7 @@ python3 -u -m molt.cli.train_rl_ray \
   --data.train_max_len "${TRAIN_MAX_LEN:-65536}" \
   --rollout.gateway_count "${GATEWAY_COUNT:-8}" \
   --rollout.gateway_concurrency "${GATEWAY_CONCURRENCY:-32}" \
-  --rollout.session_timeout "${SESSION_TIMEOUT:-5400}" \
+  --rollout.session_timeout "${SESSION_TIMEOUT:-2700}" \
   --rollout.save_dir "$SAVE_ROOT/rollouts" \
   --rollout.batch_size "${PROMPT_BATCH_SIZE:-8}" \
   --rollout.vllm_generate_batch_size "${MAX_CONCURRENCY:-8}" \
@@ -74,14 +74,15 @@ python3 -u -m molt.cli.train_rl_ray \
   --rollout.top_p 1.0 \
   --rollout.max_new_tokens "${MAX_NEW_TOKENS:-32768}" \
   --train.micro_batch_size 1 \
-  --train.num_episodes "${NUM_EPISODES:-5}" \
-  --train.async_queue_size "${ASYNC_QUEUE_SIZE:-1}" \
+  --train.num_episodes "${NUM_EPISODES:-10}" \
+  --train.async_queue_size "${ASYNC_QUEUE_SIZE:-2}" \
   --train.steps_per_rollout 1 \
   --actor.num_nodes 1 \
   --actor.num_gpus_per_node "${ACTOR_GPUS:-4}" \
   --actor.freeze_visual_encoder \
   --actor.gradient_checkpoint full \
-  --actor.adam.lr "${LR:-4e-6}" \
+  --actor.adam.lr "${LR:-2e-6}" \
+  --actor.lr_warmup_ratio "${LR_WARMUP_RATIO:-0.03}" \
   --actor.lr_scheduler cosine_with_min_lr \
   --actor.min_lr_ratio 0.25 \
   --actor.max_norm 1.0 \

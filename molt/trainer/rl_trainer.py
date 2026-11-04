@@ -382,77 +382,76 @@ class GenerateSamplesActor:
         self.samples_generator.load_state_dict(rollout_generator_state_dict)
 
     def fit(self, episode: int, total_consumed_prompts: int) -> None:
-        for ep in range(episode, self.args.train.num_episodes):
-            dataset_length = len(self.prompts_dataloader)
-            pbar = tqdm(
-                range(dataset_length),
-                desc=f"Episode [{ep + 1}/{self.args.train.num_episodes}]",
-                initial=total_consumed_prompts % max(dataset_length, 1),
-            )
-            while True:
-                # Backpressure: the slot token carries the trainer's latest global_step. Time the block — in this async split, the generator stuck here
-                # means the vLLM side is sitting IDLE waiting for the trainer to free a
-                # slot (training slower than generation). This is the true vLLM-idle signal,
-                # which the wall-clock generation_time alone cannot show.
-                _slot_wait_t0 = time.time()
-                global_step = self.rollout_slots.get(block=True)
-                vllm_idle_wait = time.time() - _slot_wait_t0
+        # The generator streams every episode back to back; episodes only matter for resume.
+        self.samples_generator.episode = episode
+        pbar = tqdm(
+            total=len(self.prompts_dataloader) * self.args.train.num_episodes,
+            desc="Prompts",
+            initial=total_consumed_prompts,
+        )
+        while True:
+            # Backpressure: the slot token carries the trainer's latest global_step. Time the block — in this async split, the generator stuck here
+            # means the vLLM side is sitting IDLE waiting for the trainer to free a
+            # slot (training slower than generation). This is the true vLLM-idle signal,
+            # which the wall-clock generation_time alone cannot show.
+            _slot_wait_t0 = time.time()
+            global_step = self.rollout_slots.get(block=True)
+            vllm_idle_wait = time.time() - _slot_wait_t0
 
-                if self.args.train.rollout_replay_dir:
-                    # Debug: replay dumped rollout batches (train-only) to iterate on the
-                    # training/refit path without regenerating. When the dumps run out, report
-                    # exhaustion so the normal end-of-data path (below) stops the run cleanly.
-                    replay_path = os.path.join(self.args.train.rollout_replay_dir, f"rollout_step{global_step}.pt")
-                    rollout_metrics, prompts_consumed, generation_time = {}, 0, 0.0
-                    is_exhausted = not os.path.exists(replay_path)
-                    rollout_samples = None if is_exhausted else torch.load(replay_path, weights_only=False)
-                    logger.info(
-                        f"[rollout_replay] exhausted at {replay_path}"
-                        if is_exhausted
-                        else f"[rollout_replay] loaded {len(rollout_samples)} samples from {replay_path}"
+            if self.args.train.rollout_replay_dir:
+                # Debug: replay dumped rollout batches (train-only) to iterate on the
+                # training/refit path without regenerating. When the dumps run out, report
+                # exhaustion so the normal end-of-data path (below) stops the run cleanly.
+                replay_path = os.path.join(self.args.train.rollout_replay_dir, f"rollout_step{global_step}.pt")
+                rollout_metrics, prompts_consumed, generation_time = {}, 0, 0.0
+                is_exhausted = not os.path.exists(replay_path)
+                rollout_samples = None if is_exhausted else torch.load(replay_path, weights_only=False)
+                logger.info(
+                    f"[rollout_replay] exhausted at {replay_path}"
+                    if is_exhausted
+                    else f"[rollout_replay] loaded {len(rollout_samples)} samples from {replay_path}"
+                )
+            else:
+                if not self._partial_rollout:
+                    ray.get(self.vllm_lock.acquire.remote())
+                try:
+                    t0 = time.time()
+                    rollout_samples, rollout_metrics, prompts_consumed, is_exhausted = (
+                        self.samples_generator.generate_samples(**self.generate_kwargs)
                     )
-                else:
+                    generation_time = time.time() - t0
+                    total_consumed_prompts += prompts_consumed
+                finally:
                     if not self._partial_rollout:
-                        ray.get(self.vllm_lock.acquire.remote())
-                    try:
-                        t0 = time.time()
-                        rollout_samples, rollout_metrics, prompts_consumed, is_exhausted = (
-                            self.samples_generator.generate_samples(**self.generate_kwargs)
-                        )
-                        generation_time = time.time() - t0
-                        total_consumed_prompts += prompts_consumed
-                    finally:
-                        if not self._partial_rollout:
-                            ray.get(self.vllm_lock.release.remote())
-                    if self.args.train.rollout_dump_dir and rollout_samples:
-                        os.makedirs(self.args.train.rollout_dump_dir, exist_ok=True)
-                        dump_path = os.path.join(self.args.train.rollout_dump_dir, f"rollout_step{global_step}.pt")
-                        local_samples = [copy.copy(sample).reload() for sample in rollout_samples]
-                        torch.save(local_samples, dump_path)
-                        logger.info(f"[rollout_dump] wrote {len(rollout_samples)} samples to {dump_path}")
+                        ray.get(self.vllm_lock.release.remote())
+                if self.args.train.rollout_dump_dir and rollout_samples:
+                    os.makedirs(self.args.train.rollout_dump_dir, exist_ok=True)
+                    dump_path = os.path.join(self.args.train.rollout_dump_dir, f"rollout_step{global_step}.pt")
+                    local_samples = [copy.copy(sample).reload() for sample in rollout_samples]
+                    torch.save(local_samples, dump_path)
+                    logger.info(f"[rollout_dump] wrote {len(rollout_samples)} samples to {dump_path}")
 
-                if rollout_samples:
-                    client_states = {
-                        "episode": ep,
-                        "total_consumed_prompts": total_consumed_prompts,
-                        "data_loader_state_dict": self.prompts_dataloader.state_dict(),
-                        "rollout_generator_state_dict": self.samples_generator.state_dict(),
-                    }
-                    self.rollout_queue.put(
-                        (rollout_samples, client_states, rollout_metrics, generation_time, vllm_idle_wait),
-                        block=True,
-                    )
-                    if prompts_consumed:
-                        pbar.update(prompts_consumed)
-                else:
-                    # Nothing enqueued => trainer will never consume this slot.
-                    self.rollout_slots.put(global_step, block=True)
+            if rollout_samples:
+                client_states = {
+                    "episode": self.samples_generator.episode,
+                    "total_consumed_prompts": total_consumed_prompts,
+                    "data_loader_state_dict": self.prompts_dataloader.state_dict(),
+                    "rollout_generator_state_dict": self.samples_generator.state_dict(),
+                }
+                self.rollout_queue.put(
+                    (rollout_samples, client_states, rollout_metrics, generation_time, vllm_idle_wait),
+                    block=True,
+                )
+                if prompts_consumed:
+                    pbar.update(prompts_consumed)
+            else:
+                # Nothing enqueued => trainer will never consume this slot.
+                self.rollout_slots.put(global_step, block=True)
 
-                if is_exhausted:
-                    break
+            if is_exhausted:
+                break
 
-            pbar.close()
-
+        pbar.close()
         self.rollout_queue.put("done", block=True)
 
 

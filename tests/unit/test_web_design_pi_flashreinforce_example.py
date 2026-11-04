@@ -36,8 +36,10 @@ def test_launch_sizes_the_recipe_for_fifty_tasks(tmp_path, monkeypatch):
         "--rollout.batch_size": "8",
         "--rollout.n_samples_per_prompt": "16",
         "--rollout.vllm_generate_batch_size": "8",
-        "--train.num_episodes": "5",
-        "--actor.adam.lr": "4e-6",
+        "--train.num_episodes": "10",
+        "--actor.adam.lr": "2e-6",
+        "--actor.lr_warmup_ratio": "0.03",
+        "--train.async_queue_size": "2",
         "--actor.loss_mode": "flashreinforce",
         "--rollout.save_dir": str(tmp_path / "output" / "rollouts"),
     }.items():

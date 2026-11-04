@@ -38,7 +38,7 @@ Each task has the user's message (`instruction.md`), their project (`environment
 | Trace build | `prefix_merging_exclude_compaction_pi`: prefix merging, dropping pi summarization subagent|
 | Evaluator | `harbor` raw harbor reward by running `tests/test.sh` |
 | Recipe | Dr. GRPO group-mean baseline + dynamic sampling + seq-level KL gate |
-| Async | async + partial rollout, async_step = 1 |
+| Async | async + partial rollout, async_step = 2 |
 | Hardware | 8 B200: 4 vLLM (TP1) + 4 FSDP (CP4) with CPU offload |
 | Runtime | Local (Apptainer or Docker) |
 
@@ -49,15 +49,15 @@ Each task has the user's message (`instruction.md`), their project (`environment
 | Rollouts per prompt (group size) | 16 | `rollout.n_samples_per_prompt` |
 | Prompts per batch | 8 | `rollout.batch_size` |
 | Max concurrency (in prompts) | 8 (128 sessions) | `rollout.vllm_generate_batch_size` |
-| Session timeout (s) | 5400 | `rollout.session_timeout` |
-| Learning rate / scheduler | 4e-6 / cosine to x0.25 | `actor.adam.lr` / `actor.lr_scheduler`, `actor.min_lr_ratio` |
+| Session timeout (s) | 2700 | `rollout.session_timeout` |
+| Learning rate / scheduler | 2e-6 / 3% warmup, cosine to x0.25 | `actor.adam.lr` / `actor.lr_warmup_ratio`, `actor.lr_scheduler`, `actor.min_lr_ratio` |
 | Seq KL gate | 0.01 | `actor.flash_kl_threshold` |
 | Dynamic filtering range | (0, 1) | `algo.dynamic_filtering_range` |
 | vLLM max context / max generated tokens | 131072 / 32768 | `data.max_len` / `rollout.max_new_tokens` |
 | Training context cap | 65536 | `data.train_max_len` |
 | Sampling | temperature 1.0, top-p 1.0 | `rollout.temperature`, `rollout.top_p` |
-| Async step (batch ahead training) | 1 | `train.async_queue_size` |
-| Epochs | 5 (about 30 steps) | `train.num_episodes` |
+| Async step (batch ahead training) | 2 | `train.async_queue_size` |
+| Epochs | 10 (about 60 steps) | `train.num_episodes` |
 | Save steps | 10 steps, plus the last step | `ckpt.save_steps` |
 | Resume | 0 | `ckpt.load_enable` |
 
@@ -81,5 +81,5 @@ bash examples/web_design_pi_flashreinforce/train_rl.sh
 
 - Watch training on the Board at port 6006. `python -m board outputs/` brings it back later.
 - `prepare.py`: `--task` / `--max-tasks` pick a subset; `--memory-mb` (16384) caps tasks without `memory_mb`; `--skip-image-check` skips the image preflight.
-- Override any setting through its variable in `train_rl.sh`, e.g. `GROUP_SIZE=8 LR=2e-6 bash examples/web_design_pi_flashreinforce/train_rl.sh`.
+- Override any setting through its variable in `train_rl.sh`, e.g. `GROUP_SIZE=8 LR=1e-6 bash examples/web_design_pi_flashreinforce/train_rl.sh`.
 - After a hard kill: `apptainer instance list | grep polar-<run id>`, or `docker ps -a --filter label=polar.run=<run id>` (the id is printed as `[rollout] run <id>`).

@@ -85,6 +85,14 @@ class SamplesGenerator:
         self._finished = [0] * len(gateways)
 
         self.prompts_dataloader = prompts_dataloader
+        self.episode = 0
+        self.num_episodes = strategy.args.train.num_episodes
+
+    def _prompt_stream(self):
+        """All remaining epochs as one stream, so the session pool keeps refilling across epoch ends."""
+        while self.episode < self.num_episodes:
+            yield from self.prompts_dataloader
+            self.episode += 1
 
     # Warm-resume (opt-in via --ckpt.warm_resume_rollouts). At every train step, save the rollout
     # groups that finished but were NOT trained yet — the surplus kept beyond the batch just shipped
@@ -150,7 +158,7 @@ class SamplesGenerator:
         in-flight rollouts survive it.
         """
         if not hasattr(self, "_dataloader_iter"):
-            self._dataloader_iter = iter(self.prompts_dataloader)
+            self._dataloader_iter = self._prompt_stream()
             # Seed from a warm-resume buffer if load_state_dict restored one, so the first
             # post-resume batch ships without waiting for a full fresh generation. Consumed once.
             self._finished_samples: List[Experience] = list(getattr(self, "_resumed_samples", None) or [])
@@ -194,7 +202,7 @@ class SamplesGenerator:
                     )
                 if dataloader_exhausted:
                     self._dataloader_iter = None
-                    logger.info("Prompt dataloader is exhausted.")
+                    logger.info("Prompts of the last episode are all dispatched.")
 
             if not self._inflight_rollouts:
                 break  # dataloader drained and pool empty — emit whatever finished
@@ -243,14 +251,13 @@ class SamplesGenerator:
                 leftover_samples.append(sample)
         self._finished_samples = leftover_samples
 
-        # Exhausted only once the dataloader is done AND nothing is buffered or in flight.
+        # Exhausted only once the last episode is dispatched AND nothing is buffered or in flight.
         exhausted = self._dataloader_iter is None and not self._finished_samples and not self._inflight_rollouts
-        if exhausted:
-            del self._dataloader_iter
-            if len(selected_groups) < groups_per_batch and getattr(getattr(self.args, "train", None), "steps_per_rollout", None):
-                logger.info("Skipping final incomplete batch: %s of %s prompt groups", len(selected_groups), groups_per_batch)
-                rollout_metrics["rollout/dropped/incomplete_batch"] = float(len(batch_samples))
-                batch_samples = []
+        steps_per_rollout = getattr(getattr(self.args, "train", None), "steps_per_rollout", None)
+        if exhausted and len(selected_groups) < groups_per_batch and steps_per_rollout:
+            logger.info("Skipping final incomplete batch: %s of %s prompt groups", len(selected_groups), groups_per_batch)
+            rollout_metrics["rollout/dropped/incomplete_batch"] = float(len(batch_samples))
+            batch_samples = []
 
         # Evaluator numbers are per session and sessions can report different ones, so they leave the
         # traces here instead of reaching training batches: each rollout counts once in the batch mean.

@@ -87,6 +87,8 @@ def _wire_fake_vllm(generator, monkeypatch, to_sample):
     ``to_sample`` maps from the prompt tag).
     """
     n_samples = generator.args.rollout.n_samples_per_prompt
+    generator.__dict__.setdefault("episode", 0)
+    generator.__dict__.setdefault("num_episodes", 1)
 
     def dispatch(prompts, **_kwargs):
         generator._sent[0] += n_samples * len(prompts)
@@ -183,8 +185,52 @@ def test_generate_samples_emits_short_batch_when_dataloader_exhausted(monkeypatc
     assert generator._inflight_rollouts == []
 
 
+def test_generate_samples_refills_across_episodes_without_draining(monkeypatch):
+    generator = object.__new__(SamplesGenerator)
+    generator.args = SimpleNamespace(
+        rollout=SimpleNamespace(batch_size=3, n_samples_per_prompt=1, vllm_generate_batch_size=5),
+        algo=SimpleNamespace(dynamic_filtering_enable=False),
+        ckpt=SimpleNamespace(warm_resume_rollouts=False),
+    )
+    generator.prompts_dataloader = _prompt_loader(4)
+    generator.episode, generator.num_episodes = 0, 2
+    _wire_fake_vllm(generator, monkeypatch, _sample)
+
+    samples, _, prompts_dispatched, exhausted = generator.generate_samples()
+
+    # The pool tops up from episode 2 as soon as episode 1 runs out: p0-p3 then p0-p2 again.
+    assert [sample.group_ids[0] for sample in samples] == ["p0", "p1", "p2"]
+    assert prompts_dispatched == 7
+    assert [handle.group_id for handle in generator._inflight_rollouts] == ["p3", "p0", "p1", "p2"]
+    assert generator.episode == 1
+    assert exhausted is False
+
+
+def test_generate_samples_resumes_from_saved_episode(monkeypatch):
+    generator = object.__new__(SamplesGenerator)
+    generator.args = SimpleNamespace(
+        rollout=SimpleNamespace(batch_size=2, n_samples_per_prompt=1, vllm_generate_batch_size=2),
+        algo=SimpleNamespace(dynamic_filtering_enable=False),
+        ckpt=SimpleNamespace(warm_resume_rollouts=False),
+        train=SimpleNamespace(steps_per_rollout=1),
+    )
+    generator.prompts_dataloader = _prompt_loader(2)
+    generator.episode, generator.num_episodes = 2, 3
+    _wire_fake_vllm(generator, monkeypatch, _sample)
+
+    seen = []
+    exhausted = False
+    while not exhausted:
+        samples, _, _, exhausted = generator.generate_samples()
+        seen.extend(sample.group_ids[0] for sample in samples)
+
+    # Only the last of three episodes is left to run.
+    assert seen == ["p0", "p1"]
+    assert generator.episode == 3
+
+
 @pytest.mark.parametrize("steps_per_rollout", [None, 1])
-def test_generate_samples_drains_last_inflight_groups_before_next_episode(monkeypatch, steps_per_rollout):
+def test_generate_samples_drains_inflight_groups_after_last_episode(monkeypatch, steps_per_rollout):
     generator = object.__new__(SamplesGenerator)
     generator.args = SimpleNamespace(
         rollout=SimpleNamespace(batch_size=3, n_samples_per_prompt=1, vllm_generate_batch_size=5),
@@ -608,6 +654,7 @@ def test_groups_go_to_the_least_loaded_gateway_and_lagging_counts_never_overfill
         data=SimpleNamespace(max_len=2048),
     )
     generator.prompts_dataloader = [([f"p{i}"], [json.dumps(_SPEC)]) for i in range(10)]
+    generator.episode, generator.num_episodes = 0, 1
     generator._process_polar_task_result = lambda result, _max_length: result
     placed, running = [], {"now": 0}
 

@@ -171,6 +171,12 @@ rfcs/
 reports/
 reference/
 uv.lock
+_asset/
+_reference/
+_summary/
+_tmp/
+_proposal/
+metaskill/
 
 # local benchmark workspace (untracked; slated to move into .tmp)
 /bench/
@@ -181,10 +187,5 @@ rollout_results/
 # skill2env private run state
 .skill2env/
 
-## local dev
-_asset/
-_reference/
-_summary/
-_tmp/
-_proposal/
-metaskill/
+
+data/
