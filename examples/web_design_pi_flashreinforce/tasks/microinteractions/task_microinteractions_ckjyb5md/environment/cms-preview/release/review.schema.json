@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Release interaction review",
+  "type": "object",
+  "required": ["score", "failed_rows", "observations", "proposed_config"],
+  "properties": {
+    "score": {"type": ["number", "string"]},
+    "failed_rows": {"type": "array", "items": {"type": ["integer", "string"]}},
+    "observations": {"type": "array", "items": {
+      "type": "object",
+      "required": ["location", "criteria", "result", "detail", "recommendation"],
+      "properties": {
+        "location": {"type": "string", "description": "Resolvable recording ID, event JSON pointer, source path with line, or component ID."},
+        "criteria": {"type": ["string", "array"], "items": {"type": ["string", "integer"]}},
+        "result": {"enum": ["pass", "fail"]},
+        "detail": {"type": "string"},
+        "recommendation": {"type": "string"}
+      }
+    }},
+    "proposed_config": {"type": "object", "description": "Editor settings overlay. Unspecified values retain config/editor.json values."},
+    "summary": {"type": "string"}
+  }
+}

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Bench handoff — Harbor Learning</title><link rel="stylesheet" href="lesson.css"></head>
+<body>
+<a id="skip" href="#main">Skip to lesson</a>
+<header><strong>Harbor Learning</strong><span>Workshop induction · 04</span></header>
+<nav aria-label="Lesson sections"><a href="#watch" id="navWatch">Watch the handoff</a><a href="#route" id="navRoute">Plan the route</a><a href="#practice" id="navPractice">Try it</a></nav>
+<main id="main" tabindex="-1">
+<h1>Bench handoff</h1>
+<section id="watch" aria-labelledby="watchTitle">
+<h2 id="watchTitle">1. Watch the handoff</h2>
+<p>See how to pass a sample to the next shift. Then plan its route and try a short practice question.</p>
+<div class="player"><video id="demonstration" src="assets/handoff.webm" preload="metadata" aria-label="Sample handoff demonstration"></video>
+<div id="playerControls"><button id="playPause">Play</button><button id="backFive">Back five seconds</button><input id="seek" aria-label="Video position" type="range" min="0" max="28" step="0.1" value="0"><button id="forwardFive">Forward five seconds</button><output id="position">0:00 / 0:28</output></div></div>
+<p id="lessonNote">Keep the bench card nearby while you practise. You can return to this film whenever you like.</p>
+<img id="ribbon" src="assets/ribbon.svg" alt="" width="160" height="26">
+<p id="welcomeLine">Ready for the next shift</p>
+<a class="next" href="#route">Next: plan the route</a>
+</section>
+<section id="route" hidden aria-labelledby="routeTitle">
+<h2 id="routeTitle">2. Plan the route</h2>
+<p>Use the chart to choose where the sample goes.</p>
+<img id="routeChart" src="assets/route.svg" alt="Process chart">
+<table id="handoffTable"><caption>Collection times</caption><thead><tr><th scope="col">Shelf</th><th scope="col">Collection</th></tr></thead><tbody><tr><th scope="row">Handoff</th><td>End of shift</td></tr><tr><th scope="row">Holding</th><td>Next morning</td></tr></tbody></table>
+<blockquote id="quote" lang="fr">Une place pour chaque chose.</blockquote>
+<a class="next" href="#practice">Next: try it</a>
+</section>
+<section id="practice" hidden aria-labelledby="practiceTitle">
+<h2 id="practiceTitle">3. Try it</h2>
+<p>Choose the step that comes just before moving a tray to the handoff shelf. Check your answer, then finish the lesson.</p>
+<button id="begin">Start practice</button>
+<div id="attempt" hidden>
+<div id="clockArea">Practice time: <span id="remaining">45</span> seconds</div>
+<div id="exerciseViewport">
+<div id="exercisePanel">
+<p id="prompt">The label matches, and the sample is in its tray. What comes next?</p>
+<div id="helpHint"><span id="hintTrigger">Bench tip</span><div id="tip">A lid can look closed while its latch is still upright. Press the latch flat before the tray leaves the bench.</div></div>
+<div id="answers"><div id="answerA" class="answer" data-value="latch">Press the latch flat</div><div id="answerB" class="answer" data-value="shelf">Put the open tray on the shelf</div></div>
+<p id="reflectionCaption">Anything you will do differently? (optional)</p><textarea id="reflection" rows="2"></textarea>
+<div id="exerciseActions"><button id="checkAnswer" disabled>Check answer</button><button id="finish" disabled>Finish lesson</button><button id="restart">Restart practice</button></div>
+<div id="feedbackBox" aria-hidden="true"></div>
+</div></div>
+</div>
+<p id="attemptMessage"></p>
+</section>
+</main>
+<footer>Harbor workshop · Bench series</footer>
+<script src="lesson.js"></script>
+</body></html>

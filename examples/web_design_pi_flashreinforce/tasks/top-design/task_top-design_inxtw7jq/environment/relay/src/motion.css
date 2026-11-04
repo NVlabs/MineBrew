@@ -1,0 +1,10 @@
+[data-reveal] { opacity:0; transform:translateY(45px); will-change:transform,opacity; transition:opacity .8s var(--out),transform .8s var(--out); }
+[data-reveal].is-visible { opacity:1; transform:translateY(0); }
+.hero-line > span { animation:title-enter .6s var(--out) both; animation-delay:.2s; }
+.hero-line:nth-child(2) > span { animation-delay:.3s; }
+.hero-bottom { animation:title-enter .5s var(--out) .4s both; }
+#main-nav a { animation:title-enter .4s var(--out) .6s both; }
+#main-nav a:nth-child(2) { animation-delay:.65s; }
+.hero-media { animation:title-enter .4s var(--out) .8s both; }
+@keyframes title-enter { from { opacity:0; transform:translateY(55px); } to { opacity:1; transform:translateY(0); } }
+@media(prefers-reduced-motion:reduce) { *,*::before,*::after { animation:none !important; transition:none !important; } [data-reveal] { opacity:1; transform:none; } }

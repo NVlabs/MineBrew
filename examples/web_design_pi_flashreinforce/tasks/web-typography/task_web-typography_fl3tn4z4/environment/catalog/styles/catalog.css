@@ -1,0 +1,30 @@
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; font-family: 'Source Sans 3'; font-size: 18px; line-height: 1.6; color: #243831; background: #fcfbf7; }
+a { color: #245c46; text-decoration: underline; text-underline-offset: .16em; }
+a:hover { color: #163727; }
+.masthead { max-width: 1160px; margin: auto; padding: 1.25rem 1.5rem; display: flex; flex-wrap: wrap; gap: 1rem 3rem; align-items: center; justify-content: space-between; border-bottom: 1px solid #ccd8cf; }
+.brand { font-size: 1.5rem; font-weight: 700; }
+nav { display: flex; flex-wrap: wrap; gap: 1.25rem; font-weight: 600; }
+main, footer { max-width: 1160px; margin: auto; padding: 0 1.5rem; }
+.intro { padding-block: 2rem; max-width: 65ch; }
+.eyebrow { font-weight: 600; margin-bottom: .5rem; }
+h1 { font-size: clamp(2rem, 1.5rem + 2vw, 3rem); font-weight: 700; line-height: 1.2; text-wrap: balance; margin: 0 0 1rem; }
+h2 { font-size: 1.5rem; line-height: 1.25; font-weight: 600; margin: 1rem 0 .5rem; }
+p { margin: 0 0 1rem; }
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 2rem; }
+.product { padding: 1.25rem; border: 1px solid #ccd8cf; border-radius: .5rem; display: flex; flex-direction: column; }
+.swatch { height: 80px; border-radius: .3rem; background: #adc4c3; }
+.linen { background: #dad2bb; } .oak { background: #bb9777; } .bowl { background: #d5cebf; } .vase { background: #acb9ad; } .tray { background: #c5bba9; }
+.price { font-weight: 700; }
+.description { flex: 1; max-width: 65ch; }
+em { font-style: italic; }
+strong { font-weight: 600; }
+button { font: inherit; font-weight: 600; padding: .6rem 1rem; background: #245c46; color: white; border: 2px solid #245c46; border-radius: .3rem; cursor: pointer; }
+button:hover { background: #163727; }
+button:disabled { opacity: .65; cursor: default; }
+a:focus-visible, button:focus-visible { outline: 3px solid #97601c; outline-offset: 4px; }
+.prose { max-width: 65ch; padding-block: 2rem; }
+footer { border-top: 1px solid #ccd8cf; padding-block: 1.5rem; }
+@media (max-width: 850px) { .grid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@media (max-width: 560px) { .grid { grid-template-columns: minmax(0,1fr); } .masthead, main, footer { padding-inline: 1rem; } }

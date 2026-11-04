@@ -1,0 +1,89 @@
+{
+  "photos": [
+    {
+      "id": "threshold",
+      "file": "/originals/threshold.jpg",
+      "width": 3600,
+      "height": 2400,
+      "caption": "Suspended amber fabric arcs in the north gallery.",
+      "alt": "Three amber fabric arcs suspended above a concrete floor beside tall warehouse windows.",
+      "focalSubject": "amber arcs"
+    },
+    {
+      "id": "folds",
+      "file": "/originals/folds.jpg",
+      "width": 2400,
+      "height": 3600,
+      "caption": "Fold study, linen and copper, 2026.",
+      "alt": "Ivory fabric folded over copper rods in soft gallery daylight.",
+      "focalSubject": "folded fabric"
+    },
+    {
+      "id": "vessels",
+      "file": "/originals/vessels.jpg",
+      "width": 3600,
+      "height": 2400,
+      "caption": "Blue vessels, cast glass, 2026.",
+      "alt": "Three cobalt glass vessels on a pale plinth against warehouse brick.",
+      "focalSubject": "cobalt vessels"
+    },
+    {
+      "id": "lightwell",
+      "file": "/originals/lightwell.jpg",
+      "width": 2400,
+      "height": 3600,
+      "caption": "Lightwell, a passage between rooms.",
+      "alt": "An amber panel illuminates the far end of a narrow concrete gallery corridor.",
+      "focalSubject": "amber panel"
+    },
+    {
+      "id": "interval",
+      "file": "/originals/interval.jpg",
+      "width": 3600,
+      "height": 2400,
+      "caption": "Interval, steel and afternoon light.",
+      "alt": "Seven black steel frames and their slanted shadows in a white gallery.",
+      "focalSubject": "steel frames"
+    },
+    {
+      "id": "residue",
+      "file": "/originals/residue.jpg",
+      "width": 3000,
+      "height": 3000,
+      "caption": "Residue, fired clay, 2026.",
+      "alt": "A textured terracotta disc mounted on a pale gallery wall.",
+      "focalSubject": "clay disc"
+    },
+    {
+      "id": "afterimage",
+      "file": "/originals/afterimage.jpg",
+      "width": 3600,
+      "height": 2400,
+      "caption": "Afterimage, the south room at dusk.",
+      "alt": "A translucent blue curtain reflected across a concrete floor at dusk.",
+      "focalSubject": "blue curtain"
+    }
+  ],
+  "protected": {
+    "src/photos.json": "6080e8045123b14ab8efc12a6f37f3e31c6b3ac0549a73807b5dc233d5d48d40",
+    "public/originals/afterimage.jpg": "d675f42f0b895969c9f22a30b854d28fb7200b5c266dfb972f32a312d01e7f60",
+    "public/originals/folds.jpg": "ea168d53ae53cb7a93a947bcf46d7bc9c4728fd4488b92b579828e65c74a3192",
+    "public/originals/interval.jpg": "23e0b58d1fee260522192bd526bcd7b81050c769d1bdd41ed6b5a704ead7f63b",
+    "public/originals/lightwell.jpg": "03fd6e5063b7834a99055fb49b97fb359e5a3842eb14cd60f48abda54557961c",
+    "public/originals/residue.jpg": "6306000ba9b097f5d2a27f9356ff6f085837e7689887f1fcee49e377d101ad4c",
+    "public/originals/threshold.jpg": "89f7744778e928fbb865acf6f95918d6fea42291490eb394d25c7179e02238d3",
+    "public/originals/vessels.jpg": "4121bf49f7bc6940d5f8d7884dda02ded561a2639fc419d2505f30077519280c"
+  },
+  "copy": [
+    "Soft Structures",
+    "An exhibition on holding space.",
+    "What remains when a room exhales?",
+    "Mara Vale works with cloth, glass and the changing light of the dock.",
+    "Nothing here is still.",
+    "Stay a little longer.",
+    "The work changes through the day.",
+    "Visit North Quay",
+    "Tuesday\u2013Sunday, 11:00\u201318:00 \u00b7 Admission free",
+    "14 Dry Dock Lane \u00b7 Press enquiries: press@northquay.example"
+  ]
+}

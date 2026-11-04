@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Evening queue · Signal Desk</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="theme.js"></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+<header>
+  <div><strong>Signal Desk</strong><span class="muted"> / Preview</span></div>
+  <div class="theme-control" role="group" aria-label="Appearance">
+    <button type="button" id="light-theme" aria-pressed="true">☀ Light</button>
+    <button type="button" id="dark-theme" aria-pressed="false">☾ Dark</button>
+  </div>
+</header>
+<main>
+  <div class="page-heading">
+    <p class="eyebrow">Evening queue</p>
+    <h1>Customer support</h1>
+    <p class="muted">A quiet place to hand off the last tickets of the day.</p>
+  </div>
+  <article id="ticket" class="ticket">
+    <div class="ticket-heading">
+      <div><p class="muted">SD-1048 · Northline Demo</p><h2>Webhook deliveries paused</h2></div>
+      <span id="waiting" class="badge warning">◷ Waiting on customer</span>
+    </div>
+    <p id="summary">The customer paused the destination while rotating credentials. Confirm the new endpoint before replaying the queued events.</p>
+    <div class="metadata"><span class="muted">Owner: Evening team</span><span class="muted">Updated 12 minutes ago</span></div>
+    <aside id="quick-actions" class="quick-actions" aria-label="Quick actions">
+      <div><h3>Quick actions</h3><p class="muted">Keep the handoff moving.</p></div>
+      <div class="actions"><button id="assign" class="primary" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12 4 4 10-10"/></svg>Assign to me</button><button id="snooze" class="secondary" type="button">Snooze 1 hour</button></div>
+    </aside>
+    <form id="note-form">
+      <label for="note">Private note</label>
+      <input id="note" name="note" placeholder="Add context for the next shift" autocomplete="off">
+      <div class="note-footer"><p class="muted">Visible to your team only.</p><button id="save-note" class="secondary" type="submit">Save note</button></div>
+    </form>
+    <p id="feedback" role="status" aria-live="polite">No changes in this preview session.</p>
+  </article>
+  <div class="details-grid">
+    <section id="diagnostics" class="ticket">
+      <h2>Delivery check</h2>
+      <p class="muted">Latest response from the sample destination.</p>
+      <div class="statuses"><span id="healthy" class="badge success">✓ Credentials accepted</span><span id="failed" class="badge error">! Replay failed</span></div>
+      <pre id="code-block"><code><span class="syntax-comment">// Replay one queued event</span>
+<span class="syntax-keyword">const</span> result = <span class="syntax-keyword">await</span> <span class="syntax-function">replay</span>({
+  destination: <span class="syntax-string">"northline-demo"</span>,
+  retries: <span class="syntax-number">3</span>
+});</code></pre>
+      <div id="loading" role="status" aria-label="Loading delivery history"><p class="muted">Loading delivery history…</p><div class="skeleton"></div><div class="skeleton short"></div></div>
+    </section>
+    <figure class="ticket" id="attachment">
+      <figcaption><h2>Customer attachment</h2><p class="muted">Destination settings · demo account</p></figcaption>
+      <img id="product-shot" src="assets/destination.svg" alt="Destination settings showing a paused webhook and three queued events" width="640" height="360">
+      <p class="muted">Uploaded by Mira · 18:42 UTC</p>
+    </figure>
+  </div>
+</main>
+</body>
+</html>

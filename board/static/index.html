@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>MineBoard</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.dataset.theme = localStorage.getItem("board.theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");</script>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <div class="nav-start">
+      <button class="icon-btn" id="sidebar-toggle" aria-label="Toggle run list" title="Toggle run list">
+        <svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2.5" y="3.5" width="15" height="13" rx="2.5"/><path d="M7.5 3.5v13"/></svg>
+      </button>
+      <span class="brand">
+        <svg class="cup" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.4 13.7C11 13.2 17.5 13.3 22.2 13.5C22.5 20 19.8 25.2 14.3 25.1C8.8 25 6.1 20.2 6.4 13.7Z"/><path d="M22.1 15.7C25.3 15 27.2 16.7 26.7 18.8C26.2 20.9 24 21.7 21.3 21.1"/><path d="M11.6 10.3C10.3 8.9 12.7 7.7 11.4 5.6"/><path d="M16.6 10.3C15.3 8.9 17.7 7.7 16.4 5.6"/></svg>
+        <span class="brand-name">MineBoard</span>
+      </span>
+    </div>
+    <nav class="tabs" id="tabs">
+      <a data-view="overview">overview</a>
+      <a data-view="metrics">metrics</a>
+      <a data-view="config">config</a>
+    </nav>
+    <div class="nav-right">
+      <div class="nav-status" id="nav-status"></div>
+      <button class="icon-btn" id="theme-toggle" aria-label="Toggle theme" title="Toggle theme">◐</button>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-head">runs<span id="run-count"></span></div>
+    <ul class="runs" id="runs"><li class="empty">brewing…</li></ul>
+  </aside>
+  <main id="main">
+    <section class="view active" id="view-overview"><div class="empty">brewing…</div></section>
+    <section class="view" id="view-metrics"></section>
+    <section class="view" id="view-config"></section>
+  </main>
+</div>
+
+<div class="modal hidden" id="modal">
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-card" role="dialog" aria-modal="true">
+    <div class="modal-head">
+      <div><div class="modal-title mono" id="modal-title"></div><div class="modal-desc" id="modal-desc"></div></div>
+      <button class="icon-btn" data-close aria-label="Close">✕</button>
+    </div>
+    <div class="modal-stats" id="modal-stats"></div>
+    <div class="modal-body" id="modal-body"></div>
+  </div>
+</div>
+
+<div class="status-pill hidden" id="status-pill">reconnecting…</div>
+
+<script src="charts.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

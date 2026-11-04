@@ -1,0 +1,41 @@
+schema_version = "1.3"
+
+[task]
+name = "skill2env/task_microinteractions_kdynw7sb"
+description = "Repair a notification preference switch that drifts out of sync"
+keywords = ["microinteractions", "quiet-hours-switch"]
+
+[[task.authors]]
+name = "skill2env"
+
+[metadata]
+source_skill = "local/microinteractions"
+source_bundle_digest = "81bf3ba0d5a0a4a8d601bbe4e5482f2c34bcd88f380d069233245f52bd7a0068"
+skill_dir = "skill"
+proposal_id = "quiet-hours-switch"
+proposal_title = "Repair a notification preference switch that drifts out of sync"
+capability = "Repair a reversible binary control using references/case-studies.md Case Study 2, references/feedback-patterns.md Optimistic UI Pattern and Feedback Accessibility, and references/rules-and-state.md State Persistence."
+tone = "first_person_ask"
+expertise = "practitioner"
+personality = "impatient"
+
+[metadata.base_image_pins]
+"mcr.microsoft.com/playwright:v1.51.1-noble" = "sha256:daa1690ea366d2d6b52ea085a59a221a6e954cd9d9c13c89bd7eccb0673e8961"
+
+[agent]
+network_mode = "no-network"
+allowed_hosts = []
+timeout_sec = 3600.0
+
+[verifier]
+network_mode = "no-network"
+allowed_hosts = []
+timeout_sec = 600.0
+
+[environment]
+network_mode = "no-network"
+allowed_hosts = []
+build_timeout_sec = 1200.0
+cpus = 2
+memory_mb = 4096
+storage_mb = 4096

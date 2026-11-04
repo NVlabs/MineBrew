@@ -1,0 +1,65 @@
+[
+  {
+    "id": "threshold",
+    "file": "/originals/threshold.jpg",
+    "width": 3600,
+    "height": 2400,
+    "caption": "Suspended amber fabric arcs in the north gallery.",
+    "alt": "Three amber fabric arcs suspended above a concrete floor beside tall warehouse windows.",
+    "focalSubject": "amber arcs"
+  },
+  {
+    "id": "folds",
+    "file": "/originals/folds.jpg",
+    "width": 2400,
+    "height": 3600,
+    "caption": "Fold study, linen and copper, 2026.",
+    "alt": "Ivory fabric folded over copper rods in soft gallery daylight.",
+    "focalSubject": "folded fabric"
+  },
+  {
+    "id": "vessels",
+    "file": "/originals/vessels.jpg",
+    "width": 3600,
+    "height": 2400,
+    "caption": "Blue vessels, cast glass, 2026.",
+    "alt": "Three cobalt glass vessels on a pale plinth against warehouse brick.",
+    "focalSubject": "cobalt vessels"
+  },
+  {
+    "id": "lightwell",
+    "file": "/originals/lightwell.jpg",
+    "width": 2400,
+    "height": 3600,
+    "caption": "Lightwell, a passage between rooms.",
+    "alt": "An amber panel illuminates the far end of a narrow concrete gallery corridor.",
+    "focalSubject": "amber panel"
+  },
+  {
+    "id": "interval",
+    "file": "/originals/interval.jpg",
+    "width": 3600,
+    "height": 2400,
+    "caption": "Interval, steel and afternoon light.",
+    "alt": "Seven black steel frames and their slanted shadows in a white gallery.",
+    "focalSubject": "steel frames"
+  },
+  {
+    "id": "residue",
+    "file": "/originals/residue.jpg",
+    "width": 3000,
+    "height": 3000,
+    "caption": "Residue, fired clay, 2026.",
+    "alt": "A textured terracotta disc mounted on a pale gallery wall.",
+    "focalSubject": "clay disc"
+  },
+  {
+    "id": "afterimage",
+    "file": "/originals/afterimage.jpg",
+    "width": 3600,
+    "height": 2400,
+    "caption": "Afterimage, the south room at dusk.",
+    "alt": "A translucent blue curtain reflected across a concrete floor at dusk.",
+    "focalSubject": "blue curtain"
+  }
+]

@@ -1,0 +1,35 @@
+{
+  "name": "Polski",
+  "title": "Muzeum Nadbrzeżne — przewodnik audio",
+  "intro": "Trzy przedmioty, trzy sposoby czytania miasta. Przewodnik jest w cenie biletu; słuchawki można wypożyczyć przy wejściu.",
+  "back": "Powrót do wejścia",
+  "stops": [
+    {
+      "id": "01",
+      "title": "Notatnik mierniczego",
+      "paragraphs": [
+        "W 1896 roku zespół mierniczych zabierał ten notatnik do starego portu. Na kartach zapisywano poziom wody, naprawy i nazwiska rodzin z nabrzeża. Dopisek „czekaj na przypływ”—krótki i stanowczy—przypomina, że rytm miasta wyznaczała rzeka.",
+        "<strong>Spójrz uważnie: skala biegnie od −2 do 8 metrów.</strong> Atrament wyblakł, lecz linie wciąż są czytelne. <em>„Zwykły dzień” mierniczego wymagał niezwykłej cierpliwości.</em>"
+      ],
+      "caption": "Notatnik, 1896–1901. Papier, atrament i grafit."
+    },
+    {
+      "id": "02",
+      "title": "Krosno z Łodzi",
+      "paragraphs": [
+        "Krosno trafiło do muzeum wraz z zapasowymi czółenkami i zeszytem napraw. Zakład Zofii dostarczał tkaniny na płaszcze, fartuchy i kolejarskie mundury. Każdą belę poprzedzały obliczenia, później przychodził rytm.",
+        "<strong>Próbka kosztowała €12—około £10—za odcinek.</strong> Na rachunku widnieje nazwisko O’Neill, kupca z sąsiedniej ulicy. <em>„Wsłuchaj się w przerwę”—mówiła tkaczka—„właśnie tam zmienia się wzór”.</em>"
+      ],
+      "caption": "Krosno ręczne, około 1920 roku. Drewno, żelazo i len."
+    },
+    {
+      "id": "03",
+      "title": "Światło w czytelni",
+      "paragraphs": [
+        "Lampa stała przy wspólnym słowniku polsko-greckim. Czytelnicy dopisywali tłumaczenia na marginesach; ślady ołówka pokazują, jak uczyli się od siebie nawzajem. Otwarta strona łączy słowa światło i φως.",
+        "<strong>Bilet obejmuje przewodnik—bez dodatkowych opłat.</strong> Prosimy pozostawić oryginały pod szkłem. <em>Zachowaliśmy „żywe” uwagi czytelników obok drukowanego tekstu.</em>"
+      ],
+      "caption": "Lampa do czytelni, 1932. Mosiądz i matowe szkło."
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+body {
+  font-feature-settings: "onum" 1, "pnum" 1;
+}
+.editorial p {
+  font-feature-settings: "onum" 1, "tnum" 1, "liga" 0, "clig" 0;
+}

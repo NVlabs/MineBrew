@@ -1,0 +1,41 @@
+schema_version = "1.3"
+
+[task]
+name = "skill2env/task_top-design_f2u61kaf"
+description = "Make a photobook gallery discoverable and reachable"
+keywords = ["top-design", "photobook-gallery"]
+
+[[task.authors]]
+name = "skill2env"
+
+[metadata]
+source_skill = "local/top-design"
+source_bundle_digest = "61db3ee32149c1a8386932420d55215877935d3ad5d3723aa4217bd6ec8f885c"
+skill_dir = "skill"
+proposal_id = "photobook-gallery"
+proposal_title = "Make a photobook gallery discoverable and reachable"
+capability = "Improve a horizontal gallery: SKILL.md Pillars 2, 5, 7; references/layout-systems.md sections 2, 4-5 and Anti-Patterns: affordance, responsive containment and user control."
+tone = "first_person_ask"
+expertise = "novice"
+personality = "meticulous"
+
+[metadata.base_image_pins]
+"mcr.microsoft.com/playwright:v1.51.1-noble" = "sha256:daa1690ea366d2d6b52ea085a59a221a6e954cd9d9c13c89bd7eccb0673e8961"
+
+[agent]
+network_mode = "no-network"
+allowed_hosts = []
+timeout_sec = 3600.0
+
+[verifier]
+network_mode = "no-network"
+allowed_hosts = []
+timeout_sec = 600.0
+
+[environment]
+network_mode = "no-network"
+allowed_hosts = []
+build_timeout_sec = 1200.0
+cpus = 2
+memory_mb = 4096
+storage_mb = 4096

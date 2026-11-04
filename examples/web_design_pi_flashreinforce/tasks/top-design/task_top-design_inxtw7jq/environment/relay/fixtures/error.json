@@ -1,0 +1,7 @@
+{
+  "status": 503,
+  "body": {
+    "code": "UPSTREAM_UNAVAILABLE",
+    "message": "The invitation service is temporarily unavailable."
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "README.md": "046901fe63c48090eaae75cf7352a110b629d3ad7c997567d300e763d99f4a78",
+  "replay.py": "a70c22100c8e463f7cc4be54790aa0235dd21bae5a727de2e0b4bdfb9aeccf8b",
+  "sessions/desk-d.json": "1fc949517f3c0f652d445e156b01f49c761b9de098304481f9553634523a5d04",
+  "sessions/desk-b.json": "9f405c733284d32aa1700a903d1aaf948794591fcd9a9f3ae96be9e11c2ef2ae",
+  "sessions/desk-a.json": "50ee4c9aa63c6f17e2d74df620c668aabac06ced590a4e298442ac99b7ed1e21",
+  "sessions/desk-e.json": "1c3c997092ac78c8efc13857e2b9587e586ece2d5c398bdd3180704dfeda9bf1",
+  "sessions/desk-c.json": "0e0b323aa217e955f7912536e6edd6b40adb928d0b575488a8b8780a459a8234",
+  "app/policy.py": "3b4de0931501e225f622ab4b87305ec4a020111449bdd4c4965926f753520623",
+  "app/MonitorPanel.py": "c5af72a7b1b17ea5a10e289ad48a039062a6ce73c3dc63df20e6b6dda2bed8a9",
+  "app/preferences.py": "9ae9c2bd045ff071f34200370650cc5f562fc5a8c05ea413897b0a95e907ef7f",
+  "config/preferences.json": "020048c80f4107847db7f9358371eba734377238a5ec5462927bed9bdf8de1f8",
+  "config/alert-policy.json": "cacbbf860b7f05a03afa919573fed5466f58b99ba1c484322a1c5dfcad819430",
+  "config/format.md": "3c5ee1f30b2272308a8b079caa65a246fd3bc9e0d430ba6d7b508af0bf1c24c7"
+}

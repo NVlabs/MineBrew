@@ -1,0 +1,13 @@
+* { box-sizing: border-box; }
+html { color: #29352f; background: #faf8f2; }
+body { margin: 0; font: 16px/1.5 Arial, sans-serif; }
+a { color: #205f50; }
+.masthead { background: #203e34; color: #fff9df; padding: 20px 24px; }
+.shell { max-width: 1180px; margin: auto; }
+.masthead .shell { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px; }
+.wordmark { font: bold 24px/1.2 Georgia, serif; letter-spacing: .02em; color: inherit; text-decoration: none; }
+.masthead nav { display: flex; flex-wrap: wrap; gap: 16px; }
+.masthead nav a { font-size: 14px; color: inherit; text-underline-offset: 3px; }
+main { padding: 28px 24px 48px; }
+footer { border-top: 1px solid #c8cabc; padding: 24px; font-size: 14px; }
+footer .shell { display: flex; flex-wrap: wrap; gap: 12px 32px; justify-content: space-between; }

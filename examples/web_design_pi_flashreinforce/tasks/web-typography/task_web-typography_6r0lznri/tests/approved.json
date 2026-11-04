@@ -1,0 +1,2354 @@
+{
+  "1280/index.html": {
+    "text": "FieldworkOverviewLessonNotesLearningworkspaceKeepyourmomentumLessonscompleted12/18Thisweek'spractice4daysNextsessionThursday,10:30ContinueyourcourseYou'rebuildingahabitofgivingusefulfeedback.Pickupwhereyouleftoff,withashortlessononobservationsandassumptions.SeparatetheobservationfromthestoryAskaquestionthatleavesroomforananswerAgreeonasmallnextstep",
+    "items": [
+      {
+        "text": "Fieldwork",
+        "style": {
+          "fontSize": "24px",
+          "lineHeight": "38.4px",
+          "color": "rgb(32, 45, 58)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "paddingTop": "0px",
+          "paddingRight": "0px",
+          "paddingBottom": "0px",
+          "paddingLeft": "0px",
+          "marginTop": "0px",
+          "marginBottom": "32px",
+          "borderRadius": "0px",
+          "transform": "none",
+          "display": "block"
+        },
+        "fallbacks": [
+          "-apple-system",
+          "blinkmacsystemfont",
+          "segoe ui",
+          "roboto",
+          "sans-serif"
+        ]
+      },
+      {
+        "text": "Overview",
+        "style": {
+          "fontSize": "16px",
+          "lineHeight": "25.6px",
+          "color": "rgb(7, 90, 119)",
+          "backgroundColor": "rgb(219, 238, 243)",
+          "paddingTop": "9.6px",
+          "paddingRight": "12.8px",
+          "paddingBottom": "9.6px",
+          "paddingLeft": "12.8px",
+          "marginTop": "0px",
+          "marginBottom": "0px",
+          "borderRadius": "8px",
+          "transform": "none",
+          "display": "block"
+        },
+        "fallbacks": [
+          "-apple-system",
+          "blinkmacsystemfont",
+          "segoe ui",
+          "roboto",
+          "sans-serif"
+        ]
+      },
+      {
+        "text": "Lesson",
+        "style": {
+          "fontSize": "16px",
+          "lineHeight": "25.6px",
+          "color": "rgb(7, 90, 119)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "paddingTop": "9.6px",
+          "paddingRight": "12.8px",
+          "paddingBottom": "9.6px",
+          "paddingLeft": "12.8px",
+          "marginTop": "0px",
+          "marginBottom": "0px",
+          "borderRadius": "8px",
+          "transform": "none",
+          "display": "block"
+        },
+        "fallbacks": [
+          "-apple-system",
+          "blinkmacsystemfont",
+          "segoe ui",
+          "roboto",
+          "sans-serif"
+        ]
+      },
+      {
+        "text": "Notes",
+        "style": {
+          "fontSize": "16px",
+          "lineHeight": "25.6px",
+          "color": "rgb(7, 90, 119)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "paddingTop": "9.6px",
+          "paddingRight": "12.8px",
+          "paddingBottom": "9.6px",
+          "paddingLeft": "12.8px",
+          "marginTop": "0px",
+          "marginBottom": "0px",
+          "borderRadius": "8px",
+          "transform": "none",
+          "display": "block"
+        },
+        "fallbacks": [
+          "-apple-system",
+          "blinkmacsystemfont",
+          "segoe ui",
+          "roboto",
+          "sans-serif"
+        ]
+      },
+      {
+        "text": "Learning workspace",
+        "style": {
+          "fontSize": "16px",
+          "lineHeight": "25.6px",
+          "color": "rgb(76, 95, 111)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "paddingTop": "0px",
+          "paddingRight": "0px",
+          "paddingBottom": "0px",
+          "paddingLeft": "0px",
+          "marginTop": "0px",
+          "marginBottom": "16px",
+          "borderRadius": "0px",
+          "transform": "none",
+          "display": "block"
+        },
+        "fallbacks": [
+          "-apple-system",
+          "blinkmacsystemfont",
+          "segoe ui",
+          "roboto",
+          "sans-serif"
+        ]
+      },
+      {
+        "text": "Keep your momentum",
+        "style": {
+          "fontSize": "43.2px",
+          "lineHeight": "49.68px",
+          "color": "rgb(32, 45, 58)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "paddingTop": "0px",
+          "paddingRight": "0px",
+          "paddingBottom": "0px",
+          "paddingLeft": "0px",
+          "marginTop": "12.96px",
+          "marginBottom": "30.24px",
+          "borderRadius": "0px",
+          "transform": "none",
+          "display": "block"
+        },
+        "fallbacks": [
+          "-apple-system",
+          "blinkmacsystemfont",
+          "segoe ui",
+          "roboto",
+          "sans-serif"
+        ]
+      },
+      {
+        "text": "Lessons completed",
+        "style": {
+          "fontSize": "16px",
+          "lineHeight": "25.6px",
+          "color": "rgb(76, 95, 111)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "paddingTop": "0px",
+          "paddingRight": "0px",
+          "paddingBottom": "0px",
+          "paddingLeft": "0px",
+          "marginTop": "0px",
+          "marginBottom": "16px",
+          "borderRadius": "0px",
+          "transform": "none",
+          "display": "block"
+        },
+        "fallbacks": [
+          "-apple-system",
+          "blinkmacsystemfont",
+          "segoe ui",
+          "roboto",
+          "sans-serif"
+        ]
+      },
+      {
+        "text": "12 / 18",
+        "style": {
+          "fontSize": "32px",
+          "lineHeight": "51.2px",
+          "color": "rgb(32, 45, 58)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "paddingTop": "0px",
+          "paddingRight": "0px",
+          "paddingBottom": "0px",
+          "paddingLeft": "0px",
+          "marginTop": "0px",
+          "marginBottom": "0px",
+          "borderRadius": "0px",
+          "transform": "none",
+          "display": "block"
+        },
+        "fallbacks": [
+          "-apple-system",
+          "blinkmacsystemfont",
+          "segoe ui",
+          "roboto",
+          "sans-serif"
+        ]
+      },
+      {
+        "text": "This week's practice",
+        "style": {
+          "fontSize": "16px",
+          "lineHeight": "25.6px",
+          "color": "rgb(76, 95, 111)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "paddingTop": "0px",
+          "paddingRight": "0px",
+          "paddingBottom": "0px",
+          "paddingLeft": "0px",
+          "marginTop": "0px",
+          "marginBottom": "16px",
+          "borderRadius": "0px",
+          "transform": "none",
+          "display": "block"
+        },
+        "fallbacks": [
+          "-apple-system",
+          "blinkmacsystemfont",
+          "segoe ui",
+          "roboto",
+          "sans-serif"
+        ]
+      },
+      {
+        "text": "4 days",
+        "style": {
+          "fontSize": "32px",
+          "lineHeight": "51.2px",
+          "color": "rgb(32, 45, 58)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "paddingTop": "0px",
+          "paddingRight": "0px",
+          "paddingBottom": "0px",
+          "paddingLeft": "0px",
+          "marginTop": "0px",
+          "marginBottom": "0px",
+          "borderRadius": "0px",
+          "transform": "none",
+          "display": "block"
+        },
+        "fallbacks": [
+          "-apple-system",
+          "blinkmacsystemfont",
+          "segoe ui",
+          "roboto",
+          "sans-serif"
+        ]
+      },
+      {
+        "text": "Next session",
+        "style": {
+          "fontSize": "16px",
+          "lineHeight": "25.6px",
+          "color": "rgb(76, 95, 111)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "paddingTop": "0px",
+          "paddingRight": "0px",
+          "paddingBottom": "0px",
+          "paddingLeft": "0px",
+          "marginTop": "0px",
+          "marginBottom": "16px",
+          "borderRadius": "0px",
+          "transform": "none",
+          "display": "block"
+        },
+        "fallbacks": [
+          "-apple-system",
+          "blinkmacsystemfont",
+          "segoe ui",
+          "roboto",
+          "sans-serif"
+        ]
+      },
+      {
+        "text": "Thursday, 10:30",
+        "style": {
+          "fontSize": "18px",
+          "lineHeight": "28.8px",
+          "color": "rgb(32, 45, 58)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "paddingTop": "0px",
+          "paddingRight": "0px",
+          "paddingBottom": "0px",
+          "paddingLeft": "0px",
+          "marginTop": "0px",
+          "marginBottom": "0px",
+          "borderRadius": "0px",
+          "transform": "none",
+          "display": "block"
+        },
+        "fallbacks": [
+          "-apple-system",
+          "blinkmacsystemfont",
+          "segoe ui",
+          "roboto",
+          "sans-serif"
+        ]
+      },
+      {
+        "text": "Continue your course",
+        "style": {
+          "fontSize": "24px",
+          "lineHeight": "30px",
+          "color": "rgb(32, 45, 58)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "paddingTop": "0px",
+          "paddingRight": "0px",
+          "paddingBottom": "0px",
+          "paddingLeft": "0px",
+          "marginTop": "0px",
+          "marginBottom": "12px",
+          "borderRadius": "0px",
+          "transform": "none",
+          "display": "block"
+        },
+        "fallbacks": [
+          "-apple-system",
+          "blinkmacsystemfont",
+          "segoe ui",
+          "roboto",
+          "sans-serif"
+        ]
+      },
+      {
+        "text": "You're building a habit of giving useful feedback. Pick up where you left off, with a short lesson on observations and assumptions.",
+        "style": {
+          "fontSize": "18px",
+          "lineHeight": "28.8px",
+          "color": "rgb(32, 45, 58)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "paddingTop": "0px",
+          "paddingRight": "0px",
+          "paddingBottom": "0px",
+          "paddingLeft": "0px",
+          "marginTop": "0px",
+          "marginBottom": "18px",
+          "borderRadius": "0px",
+          "transform": "none",
+          "display": "block"
+        },
+        "fallbacks": [
+          "-apple-system",
+          "blinkmacsystemfont",
+          "segoe ui",
+          "roboto",
+          "sans-serif"
+        ]
+      },
+      {
+        "text": "Separate the observation from the story",
+        "style": {
+          "fontSize": "18px",
+          "lineHeight": "28.8px",
+          "color": "rgb(32, 45, 58)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "paddingTop": "0px",
+          "paddingRight": "0px",
+          "paddingBottom": "0px",
+          "paddingLeft": "0px",
+          "marginTop": "0px",
+          "marginBottom": "9.6px",
+          "borderRadius": "0px",
+          "transform": "none",
+          "display": "list-item"
+        },
+        "fallbacks": [
+          "-apple-system",
+          "blinkmacsystemfont",
+          "segoe ui",
+          "roboto",
+          "sans-serif"
+        ]
+      },
+      {
+        "text": "Ask a question that leaves room for an answer",
+        "style": {
+          "fontSize": "18px",
+          "lineHeight": "28.8px",
+          "color": "rgb(32, 45, 58)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "paddingTop": "0px",
+          "paddingRight": "0px",
+          "paddingBottom": "0px",
+          "paddingLeft": "0px",
+          "marginTop": "0px",
+          "marginBottom": "9.6px",
+          "borderRadius": "0px",
+          "transform": "none",
+          "display": "list-item"
+        },
+        "fallbacks": [
+          "-apple-system",
+          "blinkmacsystemfont",
+          "segoe ui",
+          "roboto",
+          "sans-serif"
+        ]
+      },
+      {
+        "text": "Agree on a small next step",
+        "style": {
+          "fontSize": "18px",
+          "lineHeight": "28.8px",
+          "color": "rgb(32, 45, 58)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "paddingTop": "0px",
+          "paddingRight": "0px",
+          "paddingBottom": "0px",
+          "paddingLeft": "0px",
+          "marginTop": "0px",
+          "marginBottom": "9.6px",
+          "borderRadius": "0px",
+          "transform": "none",
+          "display": "list-item"
+        },
+        "fallbacks": [
+          "-apple-system",
+          "blinkmacsystemfont",
+          "segoe ui",
+          "roboto",
+          "sans-serif"
+        ]
+      }
+    ],
+    "tokens": {
+      "reading": "400",
+      "navigation": "450",
+      "label": "600",
+      "heading": "700",
+      "emphasis": "700"
+    },
+    "links": [
+      [
+        "Overview",
+        "/index.html"
+      ],
+      [
+        "Lesson",
+        "/lesson.html"
+      ],
+      [
+        "Notes",
+        "/notes.html"
+      ],
+      [
+        "Separate the observation from the story",
+        "/lesson.html"
+      ]
+    ],
+    "layout": [
+      "grid",
+      "208px 992px",
+      "32px"
+    ]
+  },
+  "1280/lesson.html": {
+    "text": "FieldworkOverviewLessonNotesLesson13·WorkingtogetherSeparatetheobservationfromthestoryStartwithwhathappenedUsefulfeedbackbeginswithsomethinganotherpersoncanrecognize.Describewhatyousaworheardbeforeyouexplainwhatitmeanttoyou.Thisgivesbothofyouasharedstartingpoint.Compare“youdon'tcareaboutthedeadline”with“thedraftarrivedtwodaysafterouragreeddate.”Thesecondstatementmakesroomforcontext.Bespecificabouttheevent.Thenexplaintheeffect:Ihadlesstimetoreviewthedraftbeforethemeeting.Thatissomethingyoucandiscusstogether.FromyourinstructorAclearobservationisnotthewholeconversation.Staycuriousaboutwhatyouhaven'tseen.MayaChen·CourseinstructorOpenyourinstructornotes",
+    "items": [
+      {
+        "text": "Fieldwork",
+        "style": {
+          "fontSize": "24px",
+          "lineHeight": "38.4px",
+          "color": "rgb(32, 45, 58)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "paddingTop": "0px",
+          "paddingRight": "0px",
+          "paddingBottom": "0px",
+          "paddingLeft": "0px",
+          "marginTop": "0px",
+          "marginBottom": "32px",
+          "borderRadius": "0px",
+          "transform": "none",
+          "display": "block"
+        },
+        "fallbacks": [
+          "-apple-system",
+          "blinkmacsystemfont",
+          "segoe ui",
+          "roboto",
+          "sans-serif"
+        ]
+      },
+      {
+        "text": "Overview",
+        "style": {
+          "fontSize": "16px",
+          "lineHeight": "25.6px",
+          "color": "rgb(7, 90, 119)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "paddingTop": "9.6px",
+          "paddingRight": "12.8px",
+          "paddingBottom": "9.6px",
+          "paddingLeft": "12.8px",
+          "marginTop": "0px",
+          "marginBottom": "0px",
+          "borderRadius": "8px",
+          "transform": "none",
+          "display": "block"
+        },
+        "fallbacks": [
+          "-apple-system",
+          "blinkmacsystemfont",
+          "segoe ui",
+          "roboto",
+          "sans-serif"
+        ]
+      },
+      {
+        "text": "Lesson",
+        "style": {
+          "fontSize": "16px",
+          "lineHeight": "25.6px",
+          "color": "rgb(7, 90, 119)",
+          "backgroundColor": "rgb(219, 238, 243)",
+          "paddingTop": "9.6px",
+          "paddingRight": "12.8px",
+          "paddingBottom": "9.6px",
+          "paddingLeft": "12.8px",
+          "marginTop": "0px",
+          "marginBottom": "0px",
+          "borderRadius": "8px",
+          "transform": "none",
+          "display": "block"
+        },
+        "fallbacks": [
+          "-apple-system",
+          "blinkmacsystemfont",
+          "segoe ui",
+          "roboto",
+          "sans-serif"
+        ]
+      },
+      {
+        "text": "Notes",
+        "style": {
+          "fontSize": "16px",
+          "lineHeight": "25.6px",
+          "color": "rgb(7, 90, 119)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "paddingTop": "9.6px",
+          "paddingRight": "12.8px",
+          "paddingBottom": "9.6px",
+          "paddingLeft": "12.8px",
+          "marginTop": "0px",
+          "marginBottom": "0px",
+          "borderRadius": "8px",
+          "transform": "none",
+          "display": "block"
+        },
+        "fallbacks": [
+          "-apple-system",
+          "blinkmacsystemfont",
+          "segoe ui",
+          "roboto",
+          "sans-serif"
+        ]
+      },
+      {
+        "text": "Lesson 13 · Working together",
+        "style": {
+          "fontSize": "16px",
+          "lineHeight": "25.6px",
+          "color": "rgb(76, 95, 111)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "paddingTop": "0px",
+          "paddingRight": "0px",
+          "paddingBottom": "0px",
+          "paddingLeft": "0px",
+          "marginTop": "0px",
+          "marginBottom": "16px",
+          "borderRadius": "0px",
+          "transform": "none",
+          "display": "block"
+        },
+        "fallbacks": [
+          "-apple-system",
+          "blinkmacsystemfont",
+          "segoe ui",
+          "roboto",
+          "sans-serif"
+        ]
+      },
+      {
+        "text": "Separate the observation from the story",
+        "style": {
+          "fontSize": "43.2px",
+          "lineHeight": "49.68px",
+          "color": "rgb(32, 45, 58)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "paddingTop": "0px",
+          "paddingRight": "0px",
+          "paddingBottom": "0px",
+          "paddingLeft": "0px",
+          "marginTop": "12.96px",
+          "marginBottom": "30.24px",
+          "borderRadius": "0px",
+          "transform": "none",
+          "display": "block"
+        },
+        "fallbacks": [
+          "-apple-system",
+          "blinkmacsystemfont",
+          "segoe ui",
+          "roboto",
+          "sans-serif"
+        ]
+      },
+      {
+        "text": "Start with what happened",
+        "style": {
+          "fontSize": "24px",
+          "lineHeight": "30px",
+          "color": "rgb(32, 45, 58)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "paddingTop": "0px",
+          "paddingRight": "0px",
+          "paddingBottom": "0px",
+          "paddingLeft": "0px",
+          "marginTop": "0px",
+          "marginBottom": "12px",
+          "borderRadius": "0px",
+          "transform": "none",
+          "display": "block"
+        },
+        "fallbacks": [
+          "-apple-system",
+          "blinkmacsystemfont",
+          "segoe ui",
+          "roboto",
+          "sans-serif"
+        ]
+      },
+      {
+        "text": "Useful feedback begins with something another person can recognize. Describe what you saw or heard before you explain what it meant to you. This gives both of you a shared starting point.",
+        "style": {
+          "fontSize": "18px",
+          "lineHeight": "28.8px",
+          "color": "rgb(32, 45, 58)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "paddingTop": "0px",
+          "paddingRight": "0px",
+          "paddingBottom": "0px",
+          "paddingLeft": "0px",
+          "marginTop": "0px",
+          "marginBottom": "18px",
+          "borderRadius": "0px",
+          "transform": "none",
+          "display": "block"
+        },
+        "fallbacks": [
+          "-apple-system",
+          "blinkmacsystemfont",
+          "segoe ui",
+          "roboto",
+          "sans-serif"
+        ]
+      },
+      {
+        "text": "Compare “you don't care about the deadline” with “the draft arrived two days after our agreed date.” The second statement makes room for context. Be specific about the event.",
+        "style": {
+          "fontSize": "18px",
+          "lineHeight": "28.8px",
+          "color": "rgb(32, 45, 58)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "paddingTop": "0px",
+          "paddingRight": "0px",
+          "paddingBottom": "0px",
+          "paddingLeft": "0px",
+          "marginTop": "0px",
+          "marginBottom": "18px",
+          "borderRadius": "0px",
+          "transform": "none",
+          "display": "block"
+        },
+        "fallbacks": [
+          "-apple-system",
+          "blinkmacsystemfont",
+          "segoe ui",
+          "roboto",
+          "sans-serif"
+        ]
+      },
+      {
+        "text": "Then explain the effect: I had less time to review the draft before the meeting. That is something you can discuss together.",
+        "style": {
+          "fontSize": "18px",
+          "lineHeight": "28.8px",
+          "color": "rgb(32, 45, 58)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "paddingTop": "0px",
+          "paddingRight": "0px",
+          "paddingBottom": "0px",
+          "paddingLeft": "0px",
+          "marginTop": "0px",
+          "marginBottom": "0px",
+          "borderRadius": "0px",
+          "transform": "none",
+          "display": "block"
+        },
+        "fallbacks": [
+          "-apple-system",
+          "blinkmacsystemfont",
+          "segoe ui",
+          "roboto",
+          "sans-serif"
+        ]
+      },
+      {
+        "text": "From your instructor",
+        "style": {
+          "fontSize": "16px",
+          "lineHeight": "25.6px",
+          "color": "rgb(76, 95, 111)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "paddingTop": "0px",
+          "paddingRight": "0px",
+          "paddingBottom": "0px",
+          "paddingLeft": "0px",
+          "marginTop": "0px",
+          "marginBottom": "16px",
+          "borderRadius": "0px",
+          "transform": "none",
+          "display": "block"
+        },
+        "fallbacks": [
+          "-apple-system",
+          "blinkmacsystemfont",
+          "segoe ui",
+          "roboto",
+          "sans-serif"
+        ]
+      },
+      {
+        "text": "A clear observation is not the whole conversation. Stay curious about what you haven't seen.",
+        "style": {
+          "fontSize": "18px",
+          "lineHeight": "28.8px",
+          "color": "rgb(32, 45, 58)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "paddingTop": "0px",
+          "paddingRight": "0px",
+          "paddingBottom": "0px",
+          "paddingLeft": "16px",
+          "marginTop": "0px",
+          "marginBottom": "18px",
+          "borderRadius": "0px",
+          "transform": "none",
+          "display": "block"
+        },
+        "fallbacks": [
+          "-apple-system",
+          "blinkmacsystemfont",
+          "segoe ui",
+          "roboto",
+          "sans-serif"
+        ]
+      },
+      {
+        "text": "Maya Chen · Course instructor",
+        "style": {
+          "fontSize": "16px",
+          "lineHeight": "25.6px",
+          "color": "rgb(76, 95, 111)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "paddingTop": "0px",
+          "paddingRight": "0px",
+          "paddingBottom": "0px",
+          "paddingLeft": "0px",
+          "marginTop": "0px",
+          "marginBottom": "0px",
+          "borderRadius": "0px",
+          "transform": "none",
+          "display": "block"
+        },
+        "fallbacks": [
+          "-apple-system",
+          "blinkmacsystemfont",
+          "segoe ui",
+          "roboto",
+          "sans-serif"
+        ]
+      },
+      {
+        "text": "Open your instructor notes",
+        "style": {
+          "fontSize": "18px",
+          "lineHeight": "28.8px",
+          "color": "rgb(32, 45, 58)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "paddingTop": "0px",
+          "paddingRight": "0px",
+          "paddingBottom": "0px",
+          "paddingLeft": "0px",
+          "marginTop": "0px",
+          "marginBottom": "0px",
+          "borderRadius": "0px",
+          "transform": "none",
+          "display": "block"
+        },
+        "fallbacks": [
+          "-apple-system",
+          "blinkmacsystemfont",
+          "segoe ui",
+          "roboto",
+          "sans-serif"
+        ]
+      }
+    ],
+    "tokens": {
+      "reading": "400",
+      "navigation": "450",
+      "label": "600",
+      "heading": "700",
+      "emphasis": "700"
+    },
+    "links": [
+      [
+        "Overview",
+        "/index.html"
+      ],
+      [
+        "Lesson",
+        "/lesson.html"
+      ],
+      [
+        "Notes",
+        "/notes.html"
+      ],
+      [
+        "Open your instructor notes",
+        "/notes.html"
+      ]
+    ],
+    "layout": [
+      "grid",
+      "208px 992px",
+      "32px"
+    ]
+  },
+  "1280/notes.html": {
+    "text": "FieldworkOverviewLessonNotesInstructornotesMakespaceforcontextBeforeyournextconversationWritedownoneobservationyoucouldbothagreehappened.Ifyoufindyourselfdescribingsomeone'smotives,tryagainwithaneventyoucouldhaverecorded.MayaChen·AddedTuesdayPracticepromptThinkofarecenthandoff.Whatarrived,whendiditarrive,andwhatchangedforyou?Keepyourfirstsentenceshortenoughthattheotherpersoncanrespond.Bringyourdrafttothenextsession.",
+    "items": [
+      {
+        "text": "Fieldwork",
+        "style": {
+          "fontSize": "24px",
+          "lineHeight": "38.4px",
+          "color": "rgb(32, 45, 58)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "paddingTop": "0px",
+          "paddingRight": "0px",
+          "paddingBottom": "0px",
+          "paddingLeft": "0px",
+          "marginTop": "0px",
+          "marginBottom": "32px",
+          "borderRadius": "0px",
+          "transform": "none",
+          "display": "block"
+        },
+        "fallbacks": [
+          "-apple-system",
+          "blinkmacsystemfont",
+          "segoe ui",
+          "roboto",
+          "sans-serif"
+        ]
+      },
+      {
+        "text": "Overview",
+        "style": {
+          "fontSize": "16px",
+          "lineHeight": "25.6px",
+          "color": "rgb(7, 90, 119)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "paddingTop": "9.6px",
+          "paddingRight": "12.8px",
+          "paddingBottom": "9.6px",
+          "paddingLeft": "12.8px",
+          "marginTop": "0px",
+          "marginBottom": "0px",
+          "borderRadius": "8px",
+          "transform": "none",
+          "display": "block"
+        },
+        "fallbacks": [
+          "-apple-system",
+          "blinkmacsystemfont",
+          "segoe ui",
+          "roboto",
+          "sans-serif"
+        ]
+      },
+      {
+        "text": "Lesson",
+        "style": {
+          "fontSize": "16px",
+          "lineHeight": "25.6px",
+          "color": "rgb(7, 90, 119)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "paddingTop": "9.6px",
+          "paddingRight": "12.8px",
+          "paddingBottom": "9.6px",
+          "paddingLeft": "12.8px",
+          "marginTop": "0px",
+          "marginBottom": "0px",
+          "borderRadius": "8px",
+          "transform": "none",
+          "display": "block"
+        },
+        "fallbacks": [
+          "-apple-system",
+          "blinkmacsystemfont",
+          "segoe ui",
+          "roboto",
+          "sans-serif"
+        ]
+      },
+      {
+        "text": "Notes",
+        "style": {
+          "fontSize": "16px",
+          "lineHeight": "25.6px",
+          "color": "rgb(7, 90, 119)",
+          "backgroundColor": "rgb(219, 238, 243)",
+          "paddingTop": "9.6px",
+          "paddingRight": "12.8px",
+          "paddingBottom": "9.6px",
+          "paddingLeft": "12.8px",
+          "marginTop": "0px",
+          "marginBottom": "0px",
+          "borderRadius": "8px",
+          "transform": "none",
+          "display": "block"
+        },
+        "fallbacks": [
+          "-apple-system",
+          "blinkmacsystemfont",
+          "segoe ui",
+          "roboto",
+          "sans-serif"
+        ]
+      },
+      {
+        "text": "Instructor notes",
+        "style": {
+          "fontSize": "16px",
+          "lineHeight": "25.6px",
+          "color": "rgb(76, 95, 111)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "paddingTop": "0px",
+          "paddingRight": "0px",
+          "paddingBottom": "0px",
+          "paddingLeft": "0px",
+          "marginTop": "0px",
+          "marginBottom": "16px",
+          "borderRadius": "0px",
+          "transform": "none",
+          "display": "block"
+        },
+        "fallbacks": [
+          "-apple-system",
+          "blinkmacsystemfont",
+          "segoe ui",
+          "roboto",
+          "sans-serif"
+        ]
+      },
+      {
+        "text": "Make space for context",
+        "style": {
+          "fontSize": "43.2px",
+          "lineHeight": "49.68px",
+          "color": "rgb(32, 45, 58)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "paddingTop": "0px",
+          "paddingRight": "0px",
+          "paddingBottom": "0px",
+          "paddingLeft": "0px",
+          "marginTop": "12.96px",
+          "marginBottom": "30.24px",
+          "borderRadius": "0px",
+          "transform": "none",
+          "display": "block"
+        },
+        "fallbacks": [
+          "-apple-system",
+          "blinkmacsystemfont",
+          "segoe ui",
+          "roboto",
+          "sans-serif"
+        ]
+      },
+      {
+        "text": "Before your next conversation",
+        "style": {
+          "fontSize": "24px",
+          "lineHeight": "30px",
+          "color": "rgb(32, 45, 58)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "paddingTop": "0px",
+          "paddingRight": "0px",
+          "paddingBottom": "0px",
+          "paddingLeft": "0px",
+          "marginTop": "0px",
+          "marginBottom": "12px",
+          "borderRadius": "0px",
+          "transform": "none",
+          "display": "block"
+        },
+        "fallbacks": [
+          "-apple-system",
+          "blinkmacsystemfont",
+          "segoe ui",
+          "roboto",
+          "sans-serif"
+        ]
+      },
+      {
+        "text": "Write down one observation you could both agree happened. If you find yourself describing someone's motives, try again with an event you could have recorded.",
+        "style": {
+          "fontSize": "18px",
+          "lineHeight": "28.8px",
+          "color": "rgb(32, 45, 58)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "paddingTop": "0px",
+          "paddingRight": "0px",
+          "paddingBottom": "0px",
+          "paddingLeft": "16px",
+          "marginTop": "0px",
+          "marginBottom": "18px",
+          "borderRadius": "0px",
+          "transform": "none",
+          "display": "block"
+        },
+        "fallbacks": [
+          "-apple-system",
+          "blinkmacsystemfont",
+          "segoe ui",
+          "roboto",
+          "sans-serif"
+        ]
+      },
+      {
+        "text": "Maya Chen · Added Tuesday",
+        "style": {
+          "fontSize": "16px",
+          "lineHeight": "25.6px",
+          "color": "rgb(76, 95, 111)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "paddingTop": "0px",
+          "paddingRight": "0px",
+          "paddingBottom": "0px",
+          "paddingLeft": "0px",
+          "marginTop": "0px",
+          "marginBottom": "0px",
+          "borderRadius": "0px",
+          "transform": "none",
+          "display": "block"
+        },
+        "fallbacks": [
+          "-apple-system",
+          "blinkmacsystemfont",
+          "segoe ui",
+          "roboto",
+          "sans-serif"
+        ]
+      },
+      {
+        "text": "Practice prompt",
+        "style": {
+          "fontSize": "24px",
+          "lineHeight": "30px",
+          "color": "rgb(32, 45, 58)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "paddingTop": "0px",
+          "paddingRight": "0px",
+          "paddingBottom": "0px",
+          "paddingLeft": "0px",
+          "marginTop": "0px",
+          "marginBottom": "12px",
+          "borderRadius": "0px",
+          "transform": "none",
+          "display": "block"
+        },
+        "fallbacks": [
+          "-apple-system",
+          "blinkmacsystemfont",
+          "segoe ui",
+          "roboto",
+          "sans-serif"
+        ]
+      },
+      {
+        "text": "Think of a recent handoff. What arrived, when did it arrive, and what changed for you? Keep your first sentence short enough that the other person can respond.",
+        "style": {
+          "fontSize": "18px",
+          "lineHeight": "28.8px",
+          "color": "rgb(32, 45, 58)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "paddingTop": "0px",
+          "paddingRight": "0px",
+          "paddingBottom": "0px",
+          "paddingLeft": "0px",
+          "marginTop": "0px",
+          "marginBottom": "18px",
+          "borderRadius": "0px",
+          "transform": "none",
+          "display": "block"
+        },
+        "fallbacks": [
+          "-apple-system",
+          "blinkmacsystemfont",
+          "segoe ui",
+          "roboto",
+          "sans-serif"
+        ]
+      },
+      {
+        "text": "Bring your draft to the next session.",
+        "style": {
+          "fontSize": "18px",
+          "lineHeight": "28.8px",
+          "color": "rgb(32, 45, 58)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "paddingTop": "0px",
+          "paddingRight": "0px",
+          "paddingBottom": "0px",
+          "paddingLeft": "0px",
+          "marginTop": "0px",
+          "marginBottom": "0px",
+          "borderRadius": "0px",
+          "transform": "none",
+          "display": "block"
+        },
+        "fallbacks": [
+          "-apple-system",
+          "blinkmacsystemfont",
+          "segoe ui",
+          "roboto",
+          "sans-serif"
+        ]
+      }
+    ],
+    "tokens": {
+      "reading": "400",
+      "navigation": "450",
+      "label": "600",
+      "heading": "700",
+      "emphasis": "700"
+    },
+    "links": [
+      [
+        "Overview",
+        "/index.html"
+      ],
+      [
+        "Lesson",
+        "/lesson.html"
+      ],
+      [
+        "Notes",
+        "/notes.html"
+      ]
+    ],
+    "layout": [
+      "grid",
+      "208px 992px",
+      "32px"
+    ]
+  },
+  "390/index.html": {
+    "text": "FieldworkOverviewLessonNotesLearningworkspaceKeepyourmomentumLessonscompleted12/18Thisweek'spractice4daysNextsessionThursday,10:30ContinueyourcourseYou'rebuildingahabitofgivingusefulfeedback.Pickupwhereyouleftoff,withashortlessononobservationsandassumptions.SeparatetheobservationfromthestoryAskaquestionthatleavesroomforananswerAgreeonasmallnextstep",
+    "items": [
+      {
+        "text": "Fieldwork",
+        "style": {
+          "fontSize": "24px",
+          "lineHeight": "38.4px",
+          "color": "rgb(32, 45, 58)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "paddingTop": "0px",
+          "paddingRight": "0px",
+          "paddingBottom": "0px",
+          "paddingLeft": "0px",
+          "marginTop": "0px",
+          "marginBottom": "8px",
+          "borderRadius": "0px",
+          "transform": "none",
+          "display": "block"
+        },
+        "fallbacks": [
+          "-apple-system",
+          "blinkmacsystemfont",
+          "segoe ui",
+          "roboto",
+          "sans-serif"
+        ]
+      },
+      {
+        "text": "Overview",
+        "style": {
+          "fontSize": "16px",
+          "lineHeight": "25.6px",
+          "color": "rgb(7, 90, 119)",
+          "backgroundColor": "rgb(219, 238, 243)",
+          "paddingTop": "9.6px",
+          "paddingRight": "12.8px",
+          "paddingBottom": "9.6px",
+          "paddingLeft": "12.8px",
+          "marginTop": "0px",
+          "marginBottom": "0px",
+          "borderRadius": "8px",
+          "transform": "none",
+          "display": "block"
+        },
+        "fallbacks": [
+          "-apple-system",
+          "blinkmacsystemfont",
+          "segoe ui",
+          "roboto",
+          "sans-serif"
+        ]
+      },
+      {
+        "text": "Lesson",
+        "style": {
+          "fontSize": "16px",
+          "lineHeight": "25.6px",
+          "color": "rgb(7, 90, 119)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "paddingTop": "9.6px",
+          "paddingRight": "12.8px",
+          "paddingBottom": "9.6px",
+          "paddingLeft": "12.8px",
+          "marginTop": "0px",
+          "marginBottom": "0px",
+          "borderRadius": "8px",
+          "transform": "none",
+          "display": "block"
+        },
+        "fallbacks": [
+          "-apple-system",
+          "blinkmacsystemfont",
+          "segoe ui",
+          "roboto",
+          "sans-serif"
+        ]
+      },
+      {
+        "text": "Notes",
+        "style": {
+          "fontSize": "16px",
+          "lineHeight": "25.6px",
+          "color": "rgb(7, 90, 119)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "paddingTop": "9.6px",
+          "paddingRight": "12.8px",
+          "paddingBottom": "9.6px",
+          "paddingLeft": "12.8px",
+          "marginTop": "0px",
+          "marginBottom": "0px",
+          "borderRadius": "8px",
+          "transform": "none",
+          "display": "block"
+        },
+        "fallbacks": [
+          "-apple-system",
+          "blinkmacsystemfont",
+          "segoe ui",
+          "roboto",
+          "sans-serif"
+        ]
+      },
+      {
+        "text": "Learning workspace",
+        "style": {
+          "fontSize": "16px",
+          "lineHeight": "25.6px",
+          "color": "rgb(76, 95, 111)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "paddingTop": "0px",
+          "paddingRight": "0px",
+          "paddingBottom": "0px",
+          "paddingLeft": "0px",
+          "marginTop": "0px",
+          "marginBottom": "16px",
+          "borderRadius": "0px",
+          "transform": "none",
+          "display": "block"
+        },
+        "fallbacks": [
+          "-apple-system",
+          "blinkmacsystemfont",
+          "segoe ui",
+          "roboto",
+          "sans-serif"
+        ]
+      },
+      {
+        "text": "Keep your momentum",
+        "style": {
+          "fontSize": "32px",
+          "lineHeight": "36.8px",
+          "color": "rgb(32, 45, 58)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "paddingTop": "0px",
+          "paddingRight": "0px",
+          "paddingBottom": "0px",
+          "paddingLeft": "0px",
+          "marginTop": "9.6px",
+          "marginBottom": "22.4px",
+          "borderRadius": "0px",
+          "transform": "none",
+          "display": "block"
+        },
+        "fallbacks": [
+          "-apple-system",
+          "blinkmacsystemfont",
+          "segoe ui",
+          "roboto",
+          "sans-serif"
+        ]
+      },
+      {
+        "text": "Lessons completed",
+        "style": {
+          "fontSize": "16px",
+          "lineHeight": "25.6px",
+          "color": "rgb(76, 95, 111)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "paddingTop": "0px",
+          "paddingRight": "0px",
+          "paddingBottom": "0px",
+          "paddingLeft": "0px",
+          "marginTop": "0px",
+          "marginBottom": "16px",
+          "borderRadius": "0px",
+          "transform": "none",
+          "display": "block"
+        },
+        "fallbacks": [
+          "-apple-system",
+          "blinkmacsystemfont",
+          "segoe ui",
+          "roboto",
+          "sans-serif"
+        ]
+      },
+      {
+        "text": "12 / 18",
+        "style": {
+          "fontSize": "32px",
+          "lineHeight": "51.2px",
+          "color": "rgb(32, 45, 58)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "paddingTop": "0px",
+          "paddingRight": "0px",
+          "paddingBottom": "0px",
+          "paddingLeft": "0px",
+          "marginTop": "0px",
+          "marginBottom": "0px",
+          "borderRadius": "0px",
+          "transform": "none",
+          "display": "block"
+        },
+        "fallbacks": [
+          "-apple-system",
+          "blinkmacsystemfont",
+          "segoe ui",
+          "roboto",
+          "sans-serif"
+        ]
+      },
+      {
+        "text": "This week's practice",
+        "style": {
+          "fontSize": "16px",
+          "lineHeight": "25.6px",
+          "color": "rgb(76, 95, 111)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "paddingTop": "0px",
+          "paddingRight": "0px",
+          "paddingBottom": "0px",
+          "paddingLeft": "0px",
+          "marginTop": "0px",
+          "marginBottom": "16px",
+          "borderRadius": "0px",
+          "transform": "none",
+          "display": "block"
+        },
+        "fallbacks": [
+          "-apple-system",
+          "blinkmacsystemfont",
+          "segoe ui",
+          "roboto",
+          "sans-serif"
+        ]
+      },
+      {
+        "text": "4 days",
+        "style": {
+          "fontSize": "32px",
+          "lineHeight": "51.2px",
+          "color": "rgb(32, 45, 58)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "paddingTop": "0px",
+          "paddingRight": "0px",
+          "paddingBottom": "0px",
+          "paddingLeft": "0px",
+          "marginTop": "0px",
+          "marginBottom": "0px",
+          "borderRadius": "0px",
+          "transform": "none",
+          "display": "block"
+        },
+        "fallbacks": [
+          "-apple-system",
+          "blinkmacsystemfont",
+          "segoe ui",
+          "roboto",
+          "sans-serif"
+        ]
+      },
+      {
+        "text": "Next session",
+        "style": {
+          "fontSize": "16px",
+          "lineHeight": "25.6px",
+          "color": "rgb(76, 95, 111)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "paddingTop": "0px",
+          "paddingRight": "0px",
+          "paddingBottom": "0px",
+          "paddingLeft": "0px",
+          "marginTop": "0px",
+          "marginBottom": "16px",
+          "borderRadius": "0px",
+          "transform": "none",
+          "display": "block"
+        },
+        "fallbacks": [
+          "-apple-system",
+          "blinkmacsystemfont",
+          "segoe ui",
+          "roboto",
+          "sans-serif"
+        ]
+      },
+      {
+        "text": "Thursday, 10:30",
+        "style": {
+          "fontSize": "18px",
+          "lineHeight": "28.8px",
+          "color": "rgb(32, 45, 58)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "paddingTop": "0px",
+          "paddingRight": "0px",
+          "paddingBottom": "0px",
+          "paddingLeft": "0px",
+          "marginTop": "0px",
+          "marginBottom": "0px",
+          "borderRadius": "0px",
+          "transform": "none",
+          "display": "block"
+        },
+        "fallbacks": [
+          "-apple-system",
+          "blinkmacsystemfont",
+          "segoe ui",
+          "roboto",
+          "sans-serif"
+        ]
+      },
+      {
+        "text": "Continue your course",
+        "style": {
+          "fontSize": "24px",
+          "lineHeight": "30px",
+          "color": "rgb(32, 45, 58)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "paddingTop": "0px",
+          "paddingRight": "0px",
+          "paddingBottom": "0px",
+          "paddingLeft": "0px",
+          "marginTop": "0px",
+          "marginBottom": "12px",
+          "borderRadius": "0px",
+          "transform": "none",
+          "display": "block"
+        },
+        "fallbacks": [
+          "-apple-system",
+          "blinkmacsystemfont",
+          "segoe ui",
+          "roboto",
+          "sans-serif"
+        ]
+      },
+      {
+        "text": "You're building a habit of giving useful feedback. Pick up where you left off, with a short lesson on observations and assumptions.",
+        "style": {
+          "fontSize": "18px",
+          "lineHeight": "28.8px",
+          "color": "rgb(32, 45, 58)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "paddingTop": "0px",
+          "paddingRight": "0px",
+          "paddingBottom": "0px",
+          "paddingLeft": "0px",
+          "marginTop": "0px",
+          "marginBottom": "18px",
+          "borderRadius": "0px",
+          "transform": "none",
+          "display": "block"
+        },
+        "fallbacks": [
+          "-apple-system",
+          "blinkmacsystemfont",
+          "segoe ui",
+          "roboto",
+          "sans-serif"
+        ]
+      },
+      {
+        "text": "Separate the observation from the story",
+        "style": {
+          "fontSize": "18px",
+          "lineHeight": "28.8px",
+          "color": "rgb(32, 45, 58)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "paddingTop": "0px",
+          "paddingRight": "0px",
+          "paddingBottom": "0px",
+          "paddingLeft": "0px",
+          "marginTop": "0px",
+          "marginBottom": "9.6px",
+          "borderRadius": "0px",
+          "transform": "none",
+          "display": "list-item"
+        },
+        "fallbacks": [
+          "-apple-system",
+          "blinkmacsystemfont",
+          "segoe ui",
+          "roboto",
+          "sans-serif"
+        ]
+      },
+      {
+        "text": "Ask a question that leaves room for an answer",
+        "style": {
+          "fontSize": "18px",
+          "lineHeight": "28.8px",
+          "color": "rgb(32, 45, 58)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "paddingTop": "0px",
+          "paddingRight": "0px",
+          "paddingBottom": "0px",
+          "paddingLeft": "0px",
+          "marginTop": "0px",
+          "marginBottom": "9.6px",
+          "borderRadius": "0px",
+          "transform": "none",
+          "display": "list-item"
+        },
+        "fallbacks": [
+          "-apple-system",
+          "blinkmacsystemfont",
+          "segoe ui",
+          "roboto",
+          "sans-serif"
+        ]
+      },
+      {
+        "text": "Agree on a small next step",
+        "style": {
+          "fontSize": "18px",
+          "lineHeight": "28.8px",
+          "color": "rgb(32, 45, 58)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "paddingTop": "0px",
+          "paddingRight": "0px",
+          "paddingBottom": "0px",
+          "paddingLeft": "0px",
+          "marginTop": "0px",
+          "marginBottom": "9.6px",
+          "borderRadius": "0px",
+          "transform": "none",
+          "display": "list-item"
+        },
+        "fallbacks": [
+          "-apple-system",
+          "blinkmacsystemfont",
+          "segoe ui",
+          "roboto",
+          "sans-serif"
+        ]
+      }
+    ],
+    "tokens": {
+      "reading": "400",
+      "navigation": "450",
+      "label": "600",
+      "heading": "700",
+      "emphasis": "700"
+    },
+    "links": [
+      [
+        "Overview",
+        "/index.html"
+      ],
+      [
+        "Lesson",
+        "/lesson.html"
+      ],
+      [
+        "Notes",
+        "/notes.html"
+      ],
+      [
+        "Separate the observation from the story",
+        "/lesson.html"
+      ]
+    ],
+    "layout": [
+      "grid",
+      "358px",
+      "24px"
+    ]
+  },
+  "390/lesson.html": {
+    "text": "FieldworkOverviewLessonNotesLesson13·WorkingtogetherSeparatetheobservationfromthestoryStartwithwhathappenedUsefulfeedbackbeginswithsomethinganotherpersoncanrecognize.Describewhatyousaworheardbeforeyouexplainwhatitmeanttoyou.Thisgivesbothofyouasharedstartingpoint.Compare“youdon'tcareaboutthedeadline”with“thedraftarrivedtwodaysafterouragreeddate.”Thesecondstatementmakesroomforcontext.Bespecificabouttheevent.Thenexplaintheeffect:Ihadlesstimetoreviewthedraftbeforethemeeting.Thatissomethingyoucandiscusstogether.FromyourinstructorAclearobservationisnotthewholeconversation.Staycuriousaboutwhatyouhaven'tseen.MayaChen·CourseinstructorOpenyourinstructornotes",
+    "items": [
+      {
+        "text": "Fieldwork",
+        "style": {
+          "fontSize": "24px",
+          "lineHeight": "38.4px",
+          "color": "rgb(32, 45, 58)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "paddingTop": "0px",
+          "paddingRight": "0px",
+          "paddingBottom": "0px",
+          "paddingLeft": "0px",
+          "marginTop": "0px",
+          "marginBottom": "8px",
+          "borderRadius": "0px",
+          "transform": "none",
+          "display": "block"
+        },
+        "fallbacks": [
+          "-apple-system",
+          "blinkmacsystemfont",
+          "segoe ui",
+          "roboto",
+          "sans-serif"
+        ]
+      },
+      {
+        "text": "Overview",
+        "style": {
+          "fontSize": "16px",
+          "lineHeight": "25.6px",
+          "color": "rgb(7, 90, 119)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "paddingTop": "9.6px",
+          "paddingRight": "12.8px",
+          "paddingBottom": "9.6px",
+          "paddingLeft": "12.8px",
+          "marginTop": "0px",
+          "marginBottom": "0px",
+          "borderRadius": "8px",
+          "transform": "none",
+          "display": "block"
+        },
+        "fallbacks": [
+          "-apple-system",
+          "blinkmacsystemfont",
+          "segoe ui",
+          "roboto",
+          "sans-serif"
+        ]
+      },
+      {
+        "text": "Lesson",
+        "style": {
+          "fontSize": "16px",
+          "lineHeight": "25.6px",
+          "color": "rgb(7, 90, 119)",
+          "backgroundColor": "rgb(219, 238, 243)",
+          "paddingTop": "9.6px",
+          "paddingRight": "12.8px",
+          "paddingBottom": "9.6px",
+          "paddingLeft": "12.8px",
+          "marginTop": "0px",
+          "marginBottom": "0px",
+          "borderRadius": "8px",
+          "transform": "none",
+          "display": "block"
+        },
+        "fallbacks": [
+          "-apple-system",
+          "blinkmacsystemfont",
+          "segoe ui",
+          "roboto",
+          "sans-serif"
+        ]
+      },
+      {
+        "text": "Notes",
+        "style": {
+          "fontSize": "16px",
+          "lineHeight": "25.6px",
+          "color": "rgb(7, 90, 119)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "paddingTop": "9.6px",
+          "paddingRight": "12.8px",
+          "paddingBottom": "9.6px",
+          "paddingLeft": "12.8px",
+          "marginTop": "0px",
+          "marginBottom": "0px",
+          "borderRadius": "8px",
+          "transform": "none",
+          "display": "block"
+        },
+        "fallbacks": [
+          "-apple-system",
+          "blinkmacsystemfont",
+          "segoe ui",
+          "roboto",
+          "sans-serif"
+        ]
+      },
+      {
+        "text": "Lesson 13 · Working together",
+        "style": {
+          "fontSize": "16px",
+          "lineHeight": "25.6px",
+          "color": "rgb(76, 95, 111)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "paddingTop": "0px",
+          "paddingRight": "0px",
+          "paddingBottom": "0px",
+          "paddingLeft": "0px",
+          "marginTop": "0px",
+          "marginBottom": "16px",
+          "borderRadius": "0px",
+          "transform": "none",
+          "display": "block"
+        },
+        "fallbacks": [
+          "-apple-system",
+          "blinkmacsystemfont",
+          "segoe ui",
+          "roboto",
+          "sans-serif"
+        ]
+      },
+      {
+        "text": "Separate the observation from the story",
+        "style": {
+          "fontSize": "32px",
+          "lineHeight": "36.8px",
+          "color": "rgb(32, 45, 58)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "paddingTop": "0px",
+          "paddingRight": "0px",
+          "paddingBottom": "0px",
+          "paddingLeft": "0px",
+          "marginTop": "9.6px",
+          "marginBottom": "22.4px",
+          "borderRadius": "0px",
+          "transform": "none",
+          "display": "block"
+        },
+        "fallbacks": [
+          "-apple-system",
+          "blinkmacsystemfont",
+          "segoe ui",
+          "roboto",
+          "sans-serif"
+        ]
+      },
+      {
+        "text": "Start with what happened",
+        "style": {
+          "fontSize": "24px",
+          "lineHeight": "30px",
+          "color": "rgb(32, 45, 58)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "paddingTop": "0px",
+          "paddingRight": "0px",
+          "paddingBottom": "0px",
+          "paddingLeft": "0px",
+          "marginTop": "0px",
+          "marginBottom": "12px",
+          "borderRadius": "0px",
+          "transform": "none",
+          "display": "block"
+        },
+        "fallbacks": [
+          "-apple-system",
+          "blinkmacsystemfont",
+          "segoe ui",
+          "roboto",
+          "sans-serif"
+        ]
+      },
+      {
+        "text": "Useful feedback begins with something another person can recognize. Describe what you saw or heard before you explain what it meant to you. This gives both of you a shared starting point.",
+        "style": {
+          "fontSize": "18px",
+          "lineHeight": "28.8px",
+          "color": "rgb(32, 45, 58)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "paddingTop": "0px",
+          "paddingRight": "0px",
+          "paddingBottom": "0px",
+          "paddingLeft": "0px",
+          "marginTop": "0px",
+          "marginBottom": "18px",
+          "borderRadius": "0px",
+          "transform": "none",
+          "display": "block"
+        },
+        "fallbacks": [
+          "-apple-system",
+          "blinkmacsystemfont",
+          "segoe ui",
+          "roboto",
+          "sans-serif"
+        ]
+      },
+      {
+        "text": "Compare “you don't care about the deadline” with “the draft arrived two days after our agreed date.” The second statement makes room for context. Be specific about the event.",
+        "style": {
+          "fontSize": "18px",
+          "lineHeight": "28.8px",
+          "color": "rgb(32, 45, 58)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "paddingTop": "0px",
+          "paddingRight": "0px",
+          "paddingBottom": "0px",
+          "paddingLeft": "0px",
+          "marginTop": "0px",
+          "marginBottom": "18px",
+          "borderRadius": "0px",
+          "transform": "none",
+          "display": "block"
+        },
+        "fallbacks": [
+          "-apple-system",
+          "blinkmacsystemfont",
+          "segoe ui",
+          "roboto",
+          "sans-serif"
+        ]
+      },
+      {
+        "text": "Then explain the effect: I had less time to review the draft before the meeting. That is something you can discuss together.",
+        "style": {
+          "fontSize": "18px",
+          "lineHeight": "28.8px",
+          "color": "rgb(32, 45, 58)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "paddingTop": "0px",
+          "paddingRight": "0px",
+          "paddingBottom": "0px",
+          "paddingLeft": "0px",
+          "marginTop": "0px",
+          "marginBottom": "0px",
+          "borderRadius": "0px",
+          "transform": "none",
+          "display": "block"
+        },
+        "fallbacks": [
+          "-apple-system",
+          "blinkmacsystemfont",
+          "segoe ui",
+          "roboto",
+          "sans-serif"
+        ]
+      },
+      {
+        "text": "From your instructor",
+        "style": {
+          "fontSize": "16px",
+          "lineHeight": "25.6px",
+          "color": "rgb(76, 95, 111)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "paddingTop": "0px",
+          "paddingRight": "0px",
+          "paddingBottom": "0px",
+          "paddingLeft": "0px",
+          "marginTop": "0px",
+          "marginBottom": "16px",
+          "borderRadius": "0px",
+          "transform": "none",
+          "display": "block"
+        },
+        "fallbacks": [
+          "-apple-system",
+          "blinkmacsystemfont",
+          "segoe ui",
+          "roboto",
+          "sans-serif"
+        ]
+      },
+      {
+        "text": "A clear observation is not the whole conversation. Stay curious about what you haven't seen.",
+        "style": {
+          "fontSize": "18px",
+          "lineHeight": "28.8px",
+          "color": "rgb(32, 45, 58)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "paddingTop": "0px",
+          "paddingRight": "0px",
+          "paddingBottom": "0px",
+          "paddingLeft": "16px",
+          "marginTop": "0px",
+          "marginBottom": "18px",
+          "borderRadius": "0px",
+          "transform": "none",
+          "display": "block"
+        },
+        "fallbacks": [
+          "-apple-system",
+          "blinkmacsystemfont",
+          "segoe ui",
+          "roboto",
+          "sans-serif"
+        ]
+      },
+      {
+        "text": "Maya Chen · Course instructor",
+        "style": {
+          "fontSize": "16px",
+          "lineHeight": "25.6px",
+          "color": "rgb(76, 95, 111)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "paddingTop": "0px",
+          "paddingRight": "0px",
+          "paddingBottom": "0px",
+          "paddingLeft": "0px",
+          "marginTop": "0px",
+          "marginBottom": "0px",
+          "borderRadius": "0px",
+          "transform": "none",
+          "display": "block"
+        },
+        "fallbacks": [
+          "-apple-system",
+          "blinkmacsystemfont",
+          "segoe ui",
+          "roboto",
+          "sans-serif"
+        ]
+      },
+      {
+        "text": "Open your instructor notes",
+        "style": {
+          "fontSize": "18px",
+          "lineHeight": "28.8px",
+          "color": "rgb(32, 45, 58)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "paddingTop": "0px",
+          "paddingRight": "0px",
+          "paddingBottom": "0px",
+          "paddingLeft": "0px",
+          "marginTop": "0px",
+          "marginBottom": "0px",
+          "borderRadius": "0px",
+          "transform": "none",
+          "display": "block"
+        },
+        "fallbacks": [
+          "-apple-system",
+          "blinkmacsystemfont",
+          "segoe ui",
+          "roboto",
+          "sans-serif"
+        ]
+      }
+    ],
+    "tokens": {
+      "reading": "400",
+      "navigation": "450",
+      "label": "600",
+      "heading": "700",
+      "emphasis": "700"
+    },
+    "links": [
+      [
+        "Overview",
+        "/index.html"
+      ],
+      [
+        "Lesson",
+        "/lesson.html"
+      ],
+      [
+        "Notes",
+        "/notes.html"
+      ],
+      [
+        "Open your instructor notes",
+        "/notes.html"
+      ]
+    ],
+    "layout": [
+      "grid",
+      "358px",
+      "24px"
+    ]
+  },
+  "390/notes.html": {
+    "text": "FieldworkOverviewLessonNotesInstructornotesMakespaceforcontextBeforeyournextconversationWritedownoneobservationyoucouldbothagreehappened.Ifyoufindyourselfdescribingsomeone'smotives,tryagainwithaneventyoucouldhaverecorded.MayaChen·AddedTuesdayPracticepromptThinkofarecenthandoff.Whatarrived,whendiditarrive,andwhatchangedforyou?Keepyourfirstsentenceshortenoughthattheotherpersoncanrespond.Bringyourdrafttothenextsession.",
+    "items": [
+      {
+        "text": "Fieldwork",
+        "style": {
+          "fontSize": "24px",
+          "lineHeight": "38.4px",
+          "color": "rgb(32, 45, 58)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "paddingTop": "0px",
+          "paddingRight": "0px",
+          "paddingBottom": "0px",
+          "paddingLeft": "0px",
+          "marginTop": "0px",
+          "marginBottom": "8px",
+          "borderRadius": "0px",
+          "transform": "none",
+          "display": "block"
+        },
+        "fallbacks": [
+          "-apple-system",
+          "blinkmacsystemfont",
+          "segoe ui",
+          "roboto",
+          "sans-serif"
+        ]
+      },
+      {
+        "text": "Overview",
+        "style": {
+          "fontSize": "16px",
+          "lineHeight": "25.6px",
+          "color": "rgb(7, 90, 119)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "paddingTop": "9.6px",
+          "paddingRight": "12.8px",
+          "paddingBottom": "9.6px",
+          "paddingLeft": "12.8px",
+          "marginTop": "0px",
+          "marginBottom": "0px",
+          "borderRadius": "8px",
+          "transform": "none",
+          "display": "block"
+        },
+        "fallbacks": [
+          "-apple-system",
+          "blinkmacsystemfont",
+          "segoe ui",
+          "roboto",
+          "sans-serif"
+        ]
+      },
+      {
+        "text": "Lesson",
+        "style": {
+          "fontSize": "16px",
+          "lineHeight": "25.6px",
+          "color": "rgb(7, 90, 119)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "paddingTop": "9.6px",
+          "paddingRight": "12.8px",
+          "paddingBottom": "9.6px",
+          "paddingLeft": "12.8px",
+          "marginTop": "0px",
+          "marginBottom": "0px",
+          "borderRadius": "8px",
+          "transform": "none",
+          "display": "block"
+        },
+        "fallbacks": [
+          "-apple-system",
+          "blinkmacsystemfont",
+          "segoe ui",
+          "roboto",
+          "sans-serif"
+        ]
+      },
+      {
+        "text": "Notes",
+        "style": {
+          "fontSize": "16px",
+          "lineHeight": "25.6px",
+          "color": "rgb(7, 90, 119)",
+          "backgroundColor": "rgb(219, 238, 243)",
+          "paddingTop": "9.6px",
+          "paddingRight": "12.8px",
+          "paddingBottom": "9.6px",
+          "paddingLeft": "12.8px",
+          "marginTop": "0px",
+          "marginBottom": "0px",
+          "borderRadius": "8px",
+          "transform": "none",
+          "display": "block"
+        },
+        "fallbacks": [
+          "-apple-system",
+          "blinkmacsystemfont",
+          "segoe ui",
+          "roboto",
+          "sans-serif"
+        ]
+      },
+      {
+        "text": "Instructor notes",
+        "style": {
+          "fontSize": "16px",
+          "lineHeight": "25.6px",
+          "color": "rgb(76, 95, 111)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "paddingTop": "0px",
+          "paddingRight": "0px",
+          "paddingBottom": "0px",
+          "paddingLeft": "0px",
+          "marginTop": "0px",
+          "marginBottom": "16px",
+          "borderRadius": "0px",
+          "transform": "none",
+          "display": "block"
+        },
+        "fallbacks": [
+          "-apple-system",
+          "blinkmacsystemfont",
+          "segoe ui",
+          "roboto",
+          "sans-serif"
+        ]
+      },
+      {
+        "text": "Make space for context",
+        "style": {
+          "fontSize": "32px",
+          "lineHeight": "36.8px",
+          "color": "rgb(32, 45, 58)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "paddingTop": "0px",
+          "paddingRight": "0px",
+          "paddingBottom": "0px",
+          "paddingLeft": "0px",
+          "marginTop": "9.6px",
+          "marginBottom": "22.4px",
+          "borderRadius": "0px",
+          "transform": "none",
+          "display": "block"
+        },
+        "fallbacks": [
+          "-apple-system",
+          "blinkmacsystemfont",
+          "segoe ui",
+          "roboto",
+          "sans-serif"
+        ]
+      },
+      {
+        "text": "Before your next conversation",
+        "style": {
+          "fontSize": "24px",
+          "lineHeight": "30px",
+          "color": "rgb(32, 45, 58)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "paddingTop": "0px",
+          "paddingRight": "0px",
+          "paddingBottom": "0px",
+          "paddingLeft": "0px",
+          "marginTop": "0px",
+          "marginBottom": "12px",
+          "borderRadius": "0px",
+          "transform": "none",
+          "display": "block"
+        },
+        "fallbacks": [
+          "-apple-system",
+          "blinkmacsystemfont",
+          "segoe ui",
+          "roboto",
+          "sans-serif"
+        ]
+      },
+      {
+        "text": "Write down one observation you could both agree happened. If you find yourself describing someone's motives, try again with an event you could have recorded.",
+        "style": {
+          "fontSize": "18px",
+          "lineHeight": "28.8px",
+          "color": "rgb(32, 45, 58)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "paddingTop": "0px",
+          "paddingRight": "0px",
+          "paddingBottom": "0px",
+          "paddingLeft": "16px",
+          "marginTop": "0px",
+          "marginBottom": "18px",
+          "borderRadius": "0px",
+          "transform": "none",
+          "display": "block"
+        },
+        "fallbacks": [
+          "-apple-system",
+          "blinkmacsystemfont",
+          "segoe ui",
+          "roboto",
+          "sans-serif"
+        ]
+      },
+      {
+        "text": "Maya Chen · Added Tuesday",
+        "style": {
+          "fontSize": "16px",
+          "lineHeight": "25.6px",
+          "color": "rgb(76, 95, 111)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "paddingTop": "0px",
+          "paddingRight": "0px",
+          "paddingBottom": "0px",
+          "paddingLeft": "0px",
+          "marginTop": "0px",
+          "marginBottom": "0px",
+          "borderRadius": "0px",
+          "transform": "none",
+          "display": "block"
+        },
+        "fallbacks": [
+          "-apple-system",
+          "blinkmacsystemfont",
+          "segoe ui",
+          "roboto",
+          "sans-serif"
+        ]
+      },
+      {
+        "text": "Practice prompt",
+        "style": {
+          "fontSize": "24px",
+          "lineHeight": "30px",
+          "color": "rgb(32, 45, 58)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "paddingTop": "0px",
+          "paddingRight": "0px",
+          "paddingBottom": "0px",
+          "paddingLeft": "0px",
+          "marginTop": "0px",
+          "marginBottom": "12px",
+          "borderRadius": "0px",
+          "transform": "none",
+          "display": "block"
+        },
+        "fallbacks": [
+          "-apple-system",
+          "blinkmacsystemfont",
+          "segoe ui",
+          "roboto",
+          "sans-serif"
+        ]
+      },
+      {
+        "text": "Think of a recent handoff. What arrived, when did it arrive, and what changed for you? Keep your first sentence short enough that the other person can respond.",
+        "style": {
+          "fontSize": "18px",
+          "lineHeight": "28.8px",
+          "color": "rgb(32, 45, 58)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "paddingTop": "0px",
+          "paddingRight": "0px",
+          "paddingBottom": "0px",
+          "paddingLeft": "0px",
+          "marginTop": "0px",
+          "marginBottom": "18px",
+          "borderRadius": "0px",
+          "transform": "none",
+          "display": "block"
+        },
+        "fallbacks": [
+          "-apple-system",
+          "blinkmacsystemfont",
+          "segoe ui",
+          "roboto",
+          "sans-serif"
+        ]
+      },
+      {
+        "text": "Bring your draft to the next session.",
+        "style": {
+          "fontSize": "18px",
+          "lineHeight": "28.8px",
+          "color": "rgb(32, 45, 58)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "paddingTop": "0px",
+          "paddingRight": "0px",
+          "paddingBottom": "0px",
+          "paddingLeft": "0px",
+          "marginTop": "0px",
+          "marginBottom": "0px",
+          "borderRadius": "0px",
+          "transform": "none",
+          "display": "block"
+        },
+        "fallbacks": [
+          "-apple-system",
+          "blinkmacsystemfont",
+          "segoe ui",
+          "roboto",
+          "sans-serif"
+        ]
+      }
+    ],
+    "tokens": {
+      "reading": "400",
+      "navigation": "450",
+      "label": "600",
+      "heading": "700",
+      "emphasis": "700"
+    },
+    "links": [
+      [
+        "Overview",
+        "/index.html"
+      ],
+      [
+        "Lesson",
+        "/lesson.html"
+      ],
+      [
+        "Notes",
+        "/notes.html"
+      ]
+    ],
+    "layout": [
+      "grid",
+      "358px",
+      "24px"
+    ]
+  }
+}

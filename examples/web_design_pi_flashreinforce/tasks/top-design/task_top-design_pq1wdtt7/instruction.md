@@ -1,0 +1,1 @@
+Remake just the hero of Kiln House in `/home/mara/kiln-house`. It still feels like a store template; I need an opening that feels like my ceramics studio has a point of view. Keep “Form Made By Fire”, the introduction, and the collection link. Make it work on phones, tablets, and a big screen. Leave the navigation and the rest of the page as they are.

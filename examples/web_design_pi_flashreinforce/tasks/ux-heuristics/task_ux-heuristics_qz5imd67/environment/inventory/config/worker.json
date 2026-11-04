@@ -1,0 +1,22 @@
+{
+  "receipt_delay_seconds": 3,
+  "tick_seconds": 1,
+  "profiles": {
+    "alder.csv": {
+      "queued_ticks": 1,
+      "running_ticks": 3
+    },
+    "birch.csv": {
+      "queued_ticks": 3,
+      "running_ticks": 16
+    },
+    "cedar.csv": {
+      "queued_ticks": 8,
+      "running_ticks": 4
+    }
+  },
+  "default": {
+    "queued_ticks": 1,
+    "running_ticks": 4
+  }
+}

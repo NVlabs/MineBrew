@@ -1,0 +1,43 @@
+@font-face { font-family: 'Instrument Serif'; src: url('/fonts/InstrumentSerif-Regular.ttf'); font-display: swap; }
+:root { --paper: #f0eee7; --ink: #28382f; --muted: #59645d; --accent: #8d3e2e; --line: #c7ccc3; --gutter: clamp(22px, 4vw, 60px); }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: Georgia, serif; line-height: 1.6; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .25em; }
+a:hover { color: var(--accent); }
+:where(a):focus { outline: none; }
+::selection { background: #d3d9b4; color: var(--ink); }
+.site-header { display: flex; justify-content: space-between; align-items: baseline; padding: 25px var(--gutter); border-bottom: 1px solid var(--line); gap: 24px; }
+.wordmark { font-family: 'Instrument Serif', Georgia, serif; font-size: 30px; text-decoration: none; }
+nav { display: flex; gap: clamp(12px, 3vw, 40px); font-size: 15px; }
+.project, .journal { max-width: 1240px; margin: auto; padding: 70px var(--gutter) 0; }
+.eyebrow { font-size: 13px; text-transform: uppercase; letter-spacing: .1em; }
+h1 { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: clamp(72px, 11vw, 160px); line-height: .95; letter-spacing: -.035em; margin: 36px 0 45px; }
+h2 { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 32px; line-height: 1.2; }
+.book-intro { display: grid; grid-template-columns: 1.3fr 1fr; gap: 12%; margin-bottom: 80px; }
+.book-intro p { margin: 0; max-width: 40ch; font-size: 19px; }
+.book-intro .edition { font-size: 15px; color: var(--muted); align-self: end; }
+.section-label { display: flex; justify-content: space-between; gap: 20px; align-items: baseline; margin-bottom: 22px; }
+.section-label h2 { font-size: 24px; margin: 0; }
+.section-label span { color: var(--muted); font-size: 14px; }
+.afterword { margin: 100px 0 110px 30%; max-width: 520px; }
+.afterword p { font-size: 19px; }
+.inquiry { border-top: 1px solid var(--line); padding: 60px var(--gutter) 45px; }
+.inquiry p { color: var(--muted); }
+.inquiry a { display: inline-block; font-family: 'Instrument Serif', Georgia, serif; font-size: clamp(27px, 4vw, 52px); line-height: 1.3; }
+.inquiry small { display: block; margin-top: 60px; color: var(--muted); }
+.journal h1 { max-width: 9ch; }
+.journal-columns { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 8%; margin: 60px 0 100px; }
+article { max-width: 48ch; font-size: 19px; }
+.lead { font-size: 30px; line-height: 1.35; }
+aside { border-top: 1px solid var(--line); }
+aside > p { font-size: 16px; }
+aside .preview { margin-top: 36px; }
+aside .section-label { display: block; }
+.book-link { display: inline-block; margin-top: 26px; }
+.contact { padding: 60px var(--gutter); max-width: 1000px; }
+@media (max-width: 700px) {
+  .project, .journal { padding-top: 40px; }
+  .book-intro { grid-template-columns: 1fr; gap: 24px; margin-bottom: 55px; }
+  .afterword { margin: 70px 0; }
+  .journal-columns { grid-template-columns: minmax(0, 1fr); gap: 50px; }
+}

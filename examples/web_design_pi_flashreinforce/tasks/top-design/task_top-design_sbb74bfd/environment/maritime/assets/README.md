@@ -1,0 +1,3 @@
+The collection and museum are fictional. The producer made these prop reproductions and their scan facsimiles for concept development; the museum owns the resulting imagery and text. Accession numbers refer to the exhibition story, not a real collection. sounding.svg is our own interpretation diagram. Vessel's meshes are schematic inspection aids, not measured reconstructions.
+
+The full-size WebP captures are 1000 × 760; -small variants are 500 × 380. Font licenses are beside the font files. Instrument Serif and DM Sans are distributed under the SIL Open Font License. Vendor licenses and exact release numbers are in ../vendor/.

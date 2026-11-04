@@ -1,0 +1,790 @@
+[
+  {
+    "event": "Network.requestWillBeSent",
+    "data": {
+      "requestId": "38BB40B81F81F19C15C1CBB92F59EB13",
+      "loaderId": "38BB40B81F81F19C15C1CBB92F59EB13",
+      "documentURL": "http://127.0.0.1:38893/",
+      "request": {
+        "url": "http://127.0.0.1:38893/",
+        "method": "GET",
+        "headers": {
+          "Upgrade-Insecure-Requests": "1",
+          "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/141.0.7390.37 Safari/537.36",
+          "sec-ch-ua": "\"HeadlessChrome\";v=\"141\", \"Not?A_Brand\";v=\"8\", \"Chromium\";v=\"141\"",
+          "sec-ch-ua-mobile": "?0",
+          "sec-ch-ua-platform": "\"Linux\""
+        },
+        "mixedContentType": "none",
+        "initialPriority": "VeryHigh",
+        "referrerPolicy": "unsafe-url",
+        "isSameSite": true
+      },
+      "timestamp": 1248249.493198,
+      "wallTime": 1793710622.593625,
+      "initiator": {
+        "type": "other"
+      },
+      "redirectHasExtraInfo": false,
+      "type": "Document",
+      "frameId": "C0E4FC1E519043F404E0EB51C7B17F38",
+      "hasUserGesture": false
+    }
+  },
+  {
+    "event": "Network.responseReceived",
+    "data": {
+      "requestId": "38BB40B81F81F19C15C1CBB92F59EB13",
+      "loaderId": "38BB40B81F81F19C15C1CBB92F59EB13",
+      "timestamp": 1248249.501853,
+      "type": "Document",
+      "response": {
+        "url": "http://127.0.0.1:38893/",
+        "status": 200,
+        "statusText": "OK",
+        "headers": {
+          "Content-Length": "3794",
+          "Content-type": "text/html",
+          "Date": "Tue, 03 Nov 2026 12:57:02 GMT",
+          "Last-Modified": "Tue, 03 Nov 2026 12:55:51 GMT",
+          "Server": "SimpleHTTP/0.6 Python/3.11.2"
+        },
+        "mimeType": "text/html",
+        "charset": "",
+        "connectionReused": false,
+        "connectionId": 21,
+        "remoteIPAddress": "127.0.0.1",
+        "remotePort": 38893,
+        "fromDiskCache": false,
+        "fromServiceWorker": false,
+        "fromPrefetchCache": false,
+        "encodedDataLength": 187,
+        "timing": {
+          "requestTime": 1248249.496283,
+          "proxyStart": -1,
+          "proxyEnd": -1,
+          "dnsStart": 0.253,
+          "dnsEnd": 0.257,
+          "connectStart": 0.257,
+          "connectEnd": 0.369,
+          "sslStart": -1,
+          "sslEnd": -1,
+          "workerStart": -1,
+          "workerReady": -1,
+          "workerFetchStart": -1,
+          "workerRespondWithSettled": -1,
+          "sendStart": 0.463,
+          "sendEnd": 0.5,
+          "pushStart": 0,
+          "pushEnd": 0,
+          "receiveHeadersStart": 4.69,
+          "receiveHeadersEnd": 4.774
+        },
+        "responseTime": 1793710622601.372,
+        "protocol": "http/1.0",
+        "alternateProtocolUsage": "unspecifiedReason",
+        "securityState": "secure",
+        "isIpProtectionUsed": false
+      },
+      "hasExtraInfo": true,
+      "frameId": "C0E4FC1E519043F404E0EB51C7B17F38"
+    }
+  },
+  {
+    "event": "Network.requestWillBeSent",
+    "data": {
+      "requestId": "1187.2",
+      "loaderId": "38BB40B81F81F19C15C1CBB92F59EB13",
+      "documentURL": "http://127.0.0.1:38893/",
+      "request": {
+        "url": "http://127.0.0.1:38893/fonts/inter-roman.woff2",
+        "method": "GET",
+        "headers": {
+          "Origin": "http://127.0.0.1:38893",
+          "sec-ch-ua-platform": "\"Linux\"",
+          "Referer": "http://127.0.0.1:38893/",
+          "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/141.0.7390.37 Safari/537.36",
+          "sec-ch-ua": "\"HeadlessChrome\";v=\"141\", \"Not?A_Brand\";v=\"8\", \"Chromium\";v=\"141\"",
+          "sec-ch-ua-mobile": "?0"
+        },
+        "mixedContentType": "none",
+        "initialPriority": "High",
+        "referrerPolicy": "strict-origin-when-cross-origin",
+        "isLinkPreload": true,
+        "isSameSite": true
+      },
+      "timestamp": 1248249.503894,
+      "wallTime": 1793710622.604338,
+      "initiator": {
+        "type": "parser",
+        "url": "http://127.0.0.1:38893/",
+        "lineNumber": 6,
+        "columnNumber": 93
+      },
+      "redirectHasExtraInfo": false,
+      "type": "Font",
+      "frameId": "C0E4FC1E519043F404E0EB51C7B17F38",
+      "hasUserGesture": false
+    }
+  },
+  {
+    "event": "Network.requestWillBeSent",
+    "data": {
+      "requestId": "1187.3",
+      "loaderId": "38BB40B81F81F19C15C1CBB92F59EB13",
+      "documentURL": "http://127.0.0.1:38893/",
+      "request": {
+        "url": "http://127.0.0.1:38893/fonts/inter-italic.woff2",
+        "method": "GET",
+        "headers": {
+          "Origin": "http://127.0.0.1:38893",
+          "sec-ch-ua-platform": "\"Linux\"",
+          "Referer": "http://127.0.0.1:38893/",
+          "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/141.0.7390.37 Safari/537.36",
+          "sec-ch-ua": "\"HeadlessChrome\";v=\"141\", \"Not?A_Brand\";v=\"8\", \"Chromium\";v=\"141\"",
+          "sec-ch-ua-mobile": "?0"
+        },
+        "mixedContentType": "none",
+        "initialPriority": "High",
+        "referrerPolicy": "strict-origin-when-cross-origin",
+        "isLinkPreload": true,
+        "isSameSite": true
+      },
+      "timestamp": 1248249.50405,
+      "wallTime": 1793710622.604466,
+      "initiator": {
+        "type": "parser",
+        "url": "http://127.0.0.1:38893/",
+        "lineNumber": 7,
+        "columnNumber": 94
+      },
+      "redirectHasExtraInfo": false,
+      "type": "Font",
+      "frameId": "C0E4FC1E519043F404E0EB51C7B17F38",
+      "hasUserGesture": false
+    }
+  },
+  {
+    "event": "Network.requestWillBeSent",
+    "data": {
+      "requestId": "1187.4",
+      "loaderId": "38BB40B81F81F19C15C1CBB92F59EB13",
+      "documentURL": "http://127.0.0.1:38893/",
+      "request": {
+        "url": "http://127.0.0.1:38893/fonts/serif-headline.woff2",
+        "method": "GET",
+        "headers": {
+          "Origin": "http://127.0.0.1:38893",
+          "sec-ch-ua-platform": "\"Linux\"",
+          "Referer": "http://127.0.0.1:38893/",
+          "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/141.0.7390.37 Safari/537.36",
+          "sec-ch-ua": "\"HeadlessChrome\";v=\"141\", \"Not?A_Brand\";v=\"8\", \"Chromium\";v=\"141\"",
+          "sec-ch-ua-mobile": "?0"
+        },
+        "mixedContentType": "none",
+        "initialPriority": "High",
+        "referrerPolicy": "strict-origin-when-cross-origin",
+        "isLinkPreload": true,
+        "isSameSite": true
+      },
+      "timestamp": 1248249.504089,
+      "wallTime": 1793710622.60451,
+      "initiator": {
+        "type": "parser",
+        "url": "http://127.0.0.1:38893/",
+        "lineNumber": 8,
+        "columnNumber": 96
+      },
+      "redirectHasExtraInfo": false,
+      "type": "Font",
+      "frameId": "C0E4FC1E519043F404E0EB51C7B17F38",
+      "hasUserGesture": false
+    }
+  },
+  {
+    "event": "Network.requestWillBeSent",
+    "data": {
+      "requestId": "1187.5",
+      "loaderId": "38BB40B81F81F19C15C1CBB92F59EB13",
+      "documentURL": "http://127.0.0.1:38893/",
+      "request": {
+        "url": "http://127.0.0.1:38893/fonts/serif-notes.woff2",
+        "method": "GET",
+        "headers": {
+          "Origin": "http://127.0.0.1:38893",
+          "sec-ch-ua-platform": "\"Linux\"",
+          "Referer": "http://127.0.0.1:38893/",
+          "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/141.0.7390.37 Safari/537.36",
+          "sec-ch-ua": "\"HeadlessChrome\";v=\"141\", \"Not?A_Brand\";v=\"8\", \"Chromium\";v=\"141\"",
+          "sec-ch-ua-mobile": "?0"
+        },
+        "mixedContentType": "none",
+        "initialPriority": "High",
+        "referrerPolicy": "strict-origin-when-cross-origin",
+        "isLinkPreload": true,
+        "isSameSite": true
+      },
+      "timestamp": 1248249.504137,
+      "wallTime": 1793710622.604549,
+      "initiator": {
+        "type": "parser",
+        "url": "http://127.0.0.1:38893/",
+        "lineNumber": 9,
+        "columnNumber": 93
+      },
+      "redirectHasExtraInfo": false,
+      "type": "Font",
+      "frameId": "C0E4FC1E519043F404E0EB51C7B17F38",
+      "hasUserGesture": false
+    }
+  },
+  {
+    "event": "Network.requestWillBeSent",
+    "data": {
+      "requestId": "1187.6",
+      "loaderId": "38BB40B81F81F19C15C1CBB92F59EB13",
+      "documentURL": "http://127.0.0.1:38893/",
+      "request": {
+        "url": "http://127.0.0.1:38893/fonts/serif-ornament.woff2",
+        "method": "GET",
+        "headers": {
+          "Origin": "http://127.0.0.1:38893",
+          "sec-ch-ua-platform": "\"Linux\"",
+          "Referer": "http://127.0.0.1:38893/",
+          "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/141.0.7390.37 Safari/537.36",
+          "sec-ch-ua": "\"HeadlessChrome\";v=\"141\", \"Not?A_Brand\";v=\"8\", \"Chromium\";v=\"141\"",
+          "sec-ch-ua-mobile": "?0"
+        },
+        "mixedContentType": "none",
+        "initialPriority": "High",
+        "referrerPolicy": "strict-origin-when-cross-origin",
+        "isLinkPreload": true,
+        "isSameSite": true
+      },
+      "timestamp": 1248249.50417,
+      "wallTime": 1793710622.604583,
+      "initiator": {
+        "type": "parser",
+        "url": "http://127.0.0.1:38893/",
+        "lineNumber": 10,
+        "columnNumber": 96
+      },
+      "redirectHasExtraInfo": false,
+      "type": "Font",
+      "frameId": "C0E4FC1E519043F404E0EB51C7B17F38",
+      "hasUserGesture": false
+    }
+  },
+  {
+    "event": "Network.requestWillBeSent",
+    "data": {
+      "requestId": "1187.7",
+      "loaderId": "38BB40B81F81F19C15C1CBB92F59EB13",
+      "documentURL": "http://127.0.0.1:38893/",
+      "request": {
+        "url": "http://127.0.0.1:38893/fonts.css",
+        "method": "GET",
+        "headers": {
+          "sec-ch-ua-platform": "\"Linux\"",
+          "Referer": "http://127.0.0.1:38893/",
+          "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/141.0.7390.37 Safari/537.36",
+          "sec-ch-ua": "\"HeadlessChrome\";v=\"141\", \"Not?A_Brand\";v=\"8\", \"Chromium\";v=\"141\"",
+          "sec-ch-ua-mobile": "?0"
+        },
+        "mixedContentType": "none",
+        "initialPriority": "VeryHigh",
+        "referrerPolicy": "strict-origin-when-cross-origin",
+        "isSameSite": true
+      },
+      "timestamp": 1248249.50422,
+      "wallTime": 1793710622.604636,
+      "initiator": {
+        "type": "parser",
+        "url": "http://127.0.0.1:38893/",
+        "lineNumber": 11,
+        "columnNumber": 42
+      },
+      "redirectHasExtraInfo": false,
+      "type": "Stylesheet",
+      "frameId": "C0E4FC1E519043F404E0EB51C7B17F38",
+      "hasUserGesture": false
+    }
+  },
+  {
+    "event": "Network.loadingFinished",
+    "data": {
+      "requestId": "38BB40B81F81F19C15C1CBB92F59EB13",
+      "timestamp": 1248249.501447,
+      "encodedDataLength": 3981
+    }
+  },
+  {
+    "event": "Network.responseReceived",
+    "data": {
+      "requestId": "1187.7",
+      "loaderId": "38BB40B81F81F19C15C1CBB92F59EB13",
+      "timestamp": 1248249.511298,
+      "type": "Stylesheet",
+      "response": {
+        "url": "http://127.0.0.1:38893/fonts.css",
+        "status": 200,
+        "statusText": "OK",
+        "headers": {
+          "Content-Length": "2341",
+          "Date": "Tue, 03 Nov 2026 12:57:02 GMT",
+          "Content-type": "text/css",
+          "Last-Modified": "Tue, 03 Nov 2026 12:55:51 GMT",
+          "Server": "SimpleHTTP/0.6 Python/3.11.2"
+        },
+        "mimeType": "text/css",
+        "charset": "",
+        "connectionReused": false,
+        "connectionId": 32,
+        "remoteIPAddress": "127.0.0.1",
+        "remotePort": 38893,
+        "fromDiskCache": false,
+        "fromServiceWorker": false,
+        "fromPrefetchCache": false,
+        "encodedDataLength": 186,
+        "timing": {
+          "requestTime": 1248249.507895,
+          "proxyStart": -1,
+          "proxyEnd": -1,
+          "dnsStart": 0.059,
+          "dnsEnd": 0.06,
+          "connectStart": 0.06,
+          "connectEnd": 0.123,
+          "sslStart": -1,
+          "sslEnd": -1,
+          "workerStart": -1,
+          "workerReady": -1,
+          "workerFetchStart": -1,
+          "workerRespondWithSettled": -1,
+          "sendStart": 0.151,
+          "sendEnd": 0.177,
+          "pushStart": 0,
+          "pushEnd": 0,
+          "receiveHeadersStart": 2.018,
+          "receiveHeadersEnd": 2.081
+        },
+        "responseTime": 1793710622610.311,
+        "protocol": "http/1.0",
+        "alternateProtocolUsage": "unspecifiedReason",
+        "securityState": "secure",
+        "isIpProtectionUsed": false
+      },
+      "hasExtraInfo": true,
+      "frameId": "C0E4FC1E519043F404E0EB51C7B17F38"
+    }
+  },
+  {
+    "event": "Network.loadingFinished",
+    "data": {
+      "requestId": "1187.7",
+      "timestamp": 1248249.510407,
+      "encodedDataLength": 2527
+    }
+  },
+  {
+    "event": "Network.responseReceived",
+    "data": {
+      "requestId": "1187.3",
+      "loaderId": "38BB40B81F81F19C15C1CBB92F59EB13",
+      "timestamp": 1248250.225727,
+      "type": "Font",
+      "response": {
+        "url": "http://127.0.0.1:38893/fonts/inter-italic.woff2",
+        "status": 200,
+        "statusText": "OK",
+        "headers": {
+          "Content-Length": "37756",
+          "Date": "Tue, 03 Nov 2026 12:57:03 GMT",
+          "Content-type": "font/woff2",
+          "Last-Modified": "Tue, 03 Nov 2026 12:56:07 GMT",
+          "Server": "SimpleHTTP/0.6 Python/3.11.2"
+        },
+        "mimeType": "font/woff2",
+        "charset": "",
+        "connectionReused": false,
+        "connectionId": 42,
+        "remoteIPAddress": "127.0.0.1",
+        "remotePort": 38893,
+        "fromDiskCache": false,
+        "fromServiceWorker": false,
+        "fromPrefetchCache": false,
+        "encodedDataLength": 189,
+        "timing": {
+          "requestTime": 1248250.167964,
+          "proxyStart": -1,
+          "proxyEnd": -1,
+          "dnsStart": 0.055,
+          "dnsEnd": 0.056,
+          "connectStart": 0.056,
+          "connectEnd": 0.383,
+          "sslStart": -1,
+          "sslEnd": -1,
+          "workerStart": -1,
+          "workerReady": -1,
+          "workerFetchStart": -1,
+          "workerRespondWithSettled": -1,
+          "sendStart": 0.485,
+          "sendEnd": 0.498,
+          "pushStart": 0,
+          "pushEnd": 0,
+          "receiveHeadersStart": 2.296,
+          "receiveHeadersEnd": 2.341
+        },
+        "responseTime": 1793710623270.659,
+        "protocol": "http/1.0",
+        "alternateProtocolUsage": "unspecifiedReason",
+        "securityState": "secure",
+        "isIpProtectionUsed": false
+      },
+      "hasExtraInfo": true,
+      "frameId": "C0E4FC1E519043F404E0EB51C7B17F38"
+    }
+  },
+  {
+    "event": "Network.loadingFinished",
+    "data": {
+      "requestId": "1187.3",
+      "timestamp": 1248250.202436,
+      "encodedDataLength": 37945
+    }
+  },
+  {
+    "event": "Network.responseReceived",
+    "data": {
+      "requestId": "1187.5",
+      "loaderId": "38BB40B81F81F19C15C1CBB92F59EB13",
+      "timestamp": 1248250.226022,
+      "type": "Font",
+      "response": {
+        "url": "http://127.0.0.1:38893/fonts/serif-notes.woff2",
+        "status": 200,
+        "statusText": "OK",
+        "headers": {
+          "Content-Length": "16208",
+          "Date": "Tue, 03 Nov 2026 12:57:03 GMT",
+          "Content-type": "font/woff2",
+          "Last-Modified": "Tue, 03 Nov 2026 12:56:10 GMT",
+          "Server": "SimpleHTTP/0.6 Python/3.11.2"
+        },
+        "mimeType": "font/woff2",
+        "charset": "",
+        "connectionReused": false,
+        "connectionId": 52,
+        "remoteIPAddress": "127.0.0.1",
+        "remotePort": 38893,
+        "fromDiskCache": false,
+        "fromServiceWorker": false,
+        "fromPrefetchCache": false,
+        "encodedDataLength": 189,
+        "timing": {
+          "requestTime": 1248250.168178,
+          "proxyStart": -1,
+          "proxyEnd": -1,
+          "dnsStart": 0.03,
+          "dnsEnd": 0.031,
+          "connectStart": 0.031,
+          "connectEnd": 0.174,
+          "sslStart": -1,
+          "sslEnd": -1,
+          "workerStart": -1,
+          "workerReady": -1,
+          "workerFetchStart": -1,
+          "workerRespondWithSettled": -1,
+          "sendStart": 0.322,
+          "sendEnd": 0.359,
+          "pushStart": 0,
+          "pushEnd": 0,
+          "receiveHeadersStart": 33.814,
+          "receiveHeadersEnd": 33.834
+        },
+        "responseTime": 1793710623302.391,
+        "protocol": "http/1.0",
+        "alternateProtocolUsage": "unspecifiedReason",
+        "securityState": "secure",
+        "isIpProtectionUsed": false
+      },
+      "hasExtraInfo": true,
+      "frameId": "C0E4FC1E519043F404E0EB51C7B17F38"
+    }
+  },
+  {
+    "event": "Network.loadingFinished",
+    "data": {
+      "requestId": "1187.5",
+      "timestamp": 1248250.21829,
+      "encodedDataLength": 16397
+    }
+  },
+  {
+    "event": "Network.responseReceived",
+    "data": {
+      "requestId": "1187.4",
+      "loaderId": "38BB40B81F81F19C15C1CBB92F59EB13",
+      "timestamp": 1248250.226147,
+      "type": "Font",
+      "response": {
+        "url": "http://127.0.0.1:38893/fonts/serif-headline.woff2",
+        "status": 200,
+        "statusText": "OK",
+        "headers": {
+          "Content-Length": "17008",
+          "Date": "Tue, 03 Nov 2026 12:57:03 GMT",
+          "Content-type": "font/woff2",
+          "Last-Modified": "Tue, 03 Nov 2026 12:56:08 GMT",
+          "Server": "SimpleHTTP/0.6 Python/3.11.2"
+        },
+        "mimeType": "font/woff2",
+        "charset": "",
+        "connectionReused": false,
+        "connectionId": 47,
+        "remoteIPAddress": "127.0.0.1",
+        "remotePort": 38893,
+        "fromDiskCache": false,
+        "fromServiceWorker": false,
+        "fromPrefetchCache": false,
+        "encodedDataLength": 189,
+        "timing": {
+          "requestTime": 1248250.16809,
+          "proxyStart": -1,
+          "proxyEnd": -1,
+          "dnsStart": 0.029,
+          "dnsEnd": 0.03,
+          "connectStart": 0.03,
+          "connectEnd": 0.259,
+          "sslStart": -1,
+          "sslEnd": -1,
+          "workerStart": -1,
+          "workerReady": -1,
+          "workerFetchStart": -1,
+          "workerRespondWithSettled": -1,
+          "sendStart": 0.386,
+          "sendEnd": 0.396,
+          "pushStart": 0,
+          "pushEnd": 0,
+          "receiveHeadersStart": 33.713,
+          "receiveHeadersEnd": 33.736
+        },
+        "responseTime": 1793710623302.202,
+        "protocol": "http/1.0",
+        "alternateProtocolUsage": "unspecifiedReason",
+        "securityState": "secure",
+        "isIpProtectionUsed": false
+      },
+      "hasExtraInfo": true,
+      "frameId": "C0E4FC1E519043F404E0EB51C7B17F38"
+    }
+  },
+  {
+    "event": "Network.loadingFinished",
+    "data": {
+      "requestId": "1187.4",
+      "timestamp": 1248250.218043,
+      "encodedDataLength": 17197
+    }
+  },
+  {
+    "event": "Network.responseReceived",
+    "data": {
+      "requestId": "1187.6",
+      "loaderId": "38BB40B81F81F19C15C1CBB92F59EB13",
+      "timestamp": 1248250.226261,
+      "type": "Font",
+      "response": {
+        "url": "http://127.0.0.1:38893/fonts/serif-ornament.woff2",
+        "status": 200,
+        "statusText": "OK",
+        "headers": {
+          "Content-Length": "17560",
+          "Date": "Tue, 03 Nov 2026 12:57:03 GMT",
+          "Content-type": "font/woff2",
+          "Last-Modified": "Tue, 03 Nov 2026 12:56:10 GMT",
+          "Server": "SimpleHTTP/0.6 Python/3.11.2"
+        },
+        "mimeType": "font/woff2",
+        "charset": "",
+        "connectionReused": false,
+        "connectionId": 57,
+        "remoteIPAddress": "127.0.0.1",
+        "remotePort": 38893,
+        "fromDiskCache": false,
+        "fromServiceWorker": false,
+        "fromPrefetchCache": false,
+        "encodedDataLength": 189,
+        "timing": {
+          "requestTime": 1248250.168279,
+          "proxyStart": -1,
+          "proxyEnd": -1,
+          "dnsStart": 0.026,
+          "dnsEnd": 0.027,
+          "connectStart": 0.027,
+          "connectEnd": 0.076,
+          "sslStart": -1,
+          "sslEnd": -1,
+          "workerStart": -1,
+          "workerReady": -1,
+          "workerFetchStart": -1,
+          "workerRespondWithSettled": -1,
+          "sendStart": 0.272,
+          "sendEnd": 0.282,
+          "pushStart": 0,
+          "pushEnd": 0,
+          "receiveHeadersStart": 33.979,
+          "receiveHeadersEnd": 33.987
+        },
+        "responseTime": 1793710623302.657,
+        "protocol": "http/1.0",
+        "alternateProtocolUsage": "unspecifiedReason",
+        "securityState": "secure",
+        "isIpProtectionUsed": false
+      },
+      "hasExtraInfo": true,
+      "frameId": "C0E4FC1E519043F404E0EB51C7B17F38"
+    }
+  },
+  {
+    "event": "Network.loadingFinished",
+    "data": {
+      "requestId": "1187.6",
+      "timestamp": 1248250.218381,
+      "encodedDataLength": 17749
+    }
+  },
+  {
+    "event": "Network.responseReceived",
+    "data": {
+      "requestId": "1187.2",
+      "loaderId": "38BB40B81F81F19C15C1CBB92F59EB13",
+      "timestamp": 1248250.226378,
+      "type": "Font",
+      "response": {
+        "url": "http://127.0.0.1:38893/fonts/inter-roman.woff2",
+        "status": 200,
+        "statusText": "OK",
+        "headers": {
+          "Content-Length": "34952",
+          "Date": "Tue, 03 Nov 2026 12:57:03 GMT",
+          "Content-type": "font/woff2",
+          "Last-Modified": "Tue, 03 Nov 2026 12:56:06 GMT",
+          "Server": "SimpleHTTP/0.6 Python/3.11.2"
+        },
+        "mimeType": "font/woff2",
+        "charset": "",
+        "connectionReused": false,
+        "connectionId": 37,
+        "remoteIPAddress": "127.0.0.1",
+        "remotePort": 38893,
+        "fromDiskCache": false,
+        "fromServiceWorker": false,
+        "fromPrefetchCache": false,
+        "encodedDataLength": 189,
+        "timing": {
+          "requestTime": 1248250.167704,
+          "proxyStart": -1,
+          "proxyEnd": -1,
+          "dnsStart": 0.113,
+          "dnsEnd": 0.115,
+          "connectStart": 0.115,
+          "connectEnd": 0.64,
+          "sslStart": -1,
+          "sslEnd": -1,
+          "workerStart": -1,
+          "workerReady": -1,
+          "workerFetchStart": -1,
+          "workerRespondWithSettled": -1,
+          "sendStart": 0.697,
+          "sendEnd": 0.728,
+          "pushStart": 0,
+          "pushEnd": 0,
+          "receiveHeadersStart": 34.424,
+          "receiveHeadersEnd": 34.435
+        },
+        "responseTime": 1793710623302.527,
+        "protocol": "http/1.0",
+        "alternateProtocolUsage": "unspecifiedReason",
+        "securityState": "secure",
+        "isIpProtectionUsed": false
+      },
+      "hasExtraInfo": true,
+      "frameId": "C0E4FC1E519043F404E0EB51C7B17F38"
+    }
+  },
+  {
+    "event": "Network.loadingFinished",
+    "data": {
+      "requestId": "1187.2",
+      "timestamp": 1248250.218335,
+      "encodedDataLength": 35141
+    }
+  },
+  {
+    "event": "Network.responseReceived",
+    "data": {
+      "requestId": "1187.20",
+      "loaderId": "38BB40B81F81F19C15C1CBB92F59EB13",
+      "timestamp": 1248250.610959,
+      "type": "Other",
+      "response": {
+        "url": "http://127.0.0.1:38893/",
+        "status": 200,
+        "statusText": "OK",
+        "headers": {
+          "Content-Length": "3794",
+          "Date": "Tue, 03 Nov 2026 12:57:02 GMT",
+          "Content-type": "text/html",
+          "Last-Modified": "Tue, 03 Nov 2026 12:55:51 GMT",
+          "Server": "SimpleHTTP/0.6 Python/3.11.2"
+        },
+        "mimeType": "text/html",
+        "charset": "",
+        "connectionReused": false,
+        "connectionId": 0,
+        "remoteIPAddress": "127.0.0.1",
+        "remotePort": 38893,
+        "fromDiskCache": true,
+        "fromServiceWorker": false,
+        "fromPrefetchCache": false,
+        "encodedDataLength": 0,
+        "timing": {
+          "requestTime": 1248250.609673,
+          "proxyStart": -1,
+          "proxyEnd": -1,
+          "dnsStart": -1,
+          "dnsEnd": -1,
+          "connectStart": -1,
+          "connectEnd": -1,
+          "sslStart": -1,
+          "sslEnd": -1,
+          "workerStart": -1,
+          "workerReady": -1,
+          "workerFetchStart": -1,
+          "workerRespondWithSettled": -1,
+          "sendStart": 0.098,
+          "sendEnd": 0.098,
+          "pushStart": 0,
+          "pushEnd": 0,
+          "receiveHeadersStart": 0.127,
+          "receiveHeadersEnd": 0.15
+        },
+        "responseTime": 1793710622601.372,
+        "protocol": "http/1.0",
+        "alternateProtocolUsage": "unspecifiedReason",
+        "securityState": "unknown",
+        "isIpProtectionUsed": false
+      },
+      "hasExtraInfo": false,
+      "frameId": "C0E4FC1E519043F404E0EB51C7B17F38"
+    }
+  },
+  {
+    "event": "Network.loadingFinished",
+    "data": {
+      "requestId": "1187.20",
+      "timestamp": 1248250.610138,
+      "encodedDataLength": 0
+    }
+  }
+]

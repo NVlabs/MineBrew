@@ -1,0 +1,11 @@
+* { box-sizing: border-box; }
+body { margin: 0; background: #edf0ed; }
+.masthead { padding: 20px; border-bottom: 1px solid #b9c4bc; }
+.masthead h1 { font-size: 22px; }
+.masthead p { margin-bottom: 0; }
+.gallery { padding: 16px; display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start; }
+.placement { width: var(--slot-width); max-width: 100%; min-width: 0; }
+.toolbar { margin-bottom: 12px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font: 14px/1.5 system-ui, sans-serif; }
+.toolbar label { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.toolbar input { width: 120px; }
+.cards { display: grid; gap: 24px; }

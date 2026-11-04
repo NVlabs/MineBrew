@@ -1,0 +1,15 @@
+* { box-sizing: border-box; } body { margin: 0; color: #173238; background: #f3f5f1; font: 16px/1.5 system-ui; }
+header { position: sticky; top: 0; z-index: 10; display: flex; gap: 24px; align-items: center; background: #fff; border-bottom: 1px solid #ccd6cd; padding: 18px 28px; min-height: 82px; }
+header strong { margin-right: auto; } button { min-width: 36px; min-height: 36px; padding: 9px 16px; border: 1px solid #759286; border-radius: 5px; font: inherit; cursor: pointer; background: white; color: #173238; }
+.trigger { background: #176452; color: white; border-color: #176452; }
+.trigger.hover, .trigger:hover { background: #104739; }
+.trigger.pressed, .trigger:active { background: #092e25; transform: translateY(2px); }
+.trigger.disabled { background: #dce1df; color: #66736e; border-style: dashed; cursor: not-allowed; }
+.trigger.loading { background: #315a51; cursor: progress; }
+.spinner { display: inline-block; animation: spin 1s linear infinite; } @keyframes spin { to { transform: rotate(360deg); } }
+:focus-visible { outline: 3px solid #006deb; outline-offset: 3px; }
+main { max-width: 850px; margin: 48px auto; background: white; padding: 48px; min-height: 900px; }
+h1 { font: 42px/1.2 Georgia, serif; } .block { padding: 12px; border: 2px solid transparent; }
+.block.selected { border-color: #176452; background: #edf8f2; } .selection-note { font-size: 12px; color: #176452; }
+#mode-notice, #mode-switch { background: #fff2bd; padding: 6px 14px; font-weight: 600; }
+aside { padding: 20px; } #editor-tip { background: #e0eafa; } #field-panel { position: fixed; right: 0; bottom: 0; width: 320px; background: #fff; border: 1px solid #a0b2a5; } textarea { width: 100%; min-height: 100px; }

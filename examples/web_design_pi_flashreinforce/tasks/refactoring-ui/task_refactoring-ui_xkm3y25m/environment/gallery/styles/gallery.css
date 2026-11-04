@@ -1,0 +1,33 @@
+* { box-sizing: border-box; }
+body { margin: 0; background: #f7f7f7; color: #202020; font: 16px/1.5 system-ui,sans-serif; }
+header { display: flex; justify-content: space-between; align-items: center; padding: 21px 37px; border-bottom: 1px solid #ccc; }
+main { max-width: 1120px; margin: auto; padding: 37px; }
+h1 { font-size: 30px; line-height: 1.2; margin: 0 0 13px; }
+h2 { font-size: 14px; font-weight: 600; margin: 0 0 17px; }
+h3 { font-size: 18px; line-height: 1.25; margin: 0 0 7px; }
+p { margin: 0 0 13px; }
+a { color: #4667be; }
+.eyebrow,.caption,footer { color: #686868; font-size: 14px; }
+.intro { margin-bottom: 29px; }
+.gallery-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 27px 31px; }
+.row { display: flex; align-items: center; flex-wrap: wrap; gap: 11px; }
+.caption { margin-top: 9px; }
+button { font: inherit; cursor: pointer; }
+.button { background: #3e71ce; color: #fff; border: 0; padding: 9px 19px; border-radius: 19px; }
+.secondary { background: #ebebeb; color: #373737; border-radius: 1px; }
+.badge { font-size: 14px; padding: 3px 11px; border-radius: 999px; }
+.success { background: #d5efce; color: #24712c; }
+.danger { background: #ffd1c4; color: #ab2500; }
+.card { padding: 19px; background: #fffdf9; border-radius: 17px; box-shadow: 0 8px 12px #999; }
+.inset-card { margin-top: 21px; padding: 11px; border-radius: 17px; background: #e7e3ed; }
+.inset { background: #fcfcfc; border-radius: 19px; padding: 15px; }
+.menu { display: flex; flex-direction: column; padding: 7px; max-width: 290px; background: #f3f3f3; border-radius: 3px; box-shadow: 0 8px 12px #999; }
+.menu button { text-align: left; padding: 9px 13px; border: 0; background: transparent; color: #333; }
+.menu hr { width: 100%; border: 0; border-top: 1px solid #ccc; margin: 5px 0; }
+.menu .destructive { color: #bf3510; }
+.dialog-sample { grid-column: 1/-1; }
+.dialog { max-width: 500px; padding: 23px; background: #fff; border-radius: 23px; box-shadow: 0 8px 12px #999; }
+.dialog-actions { justify-content: flex-end; margin-top: 19px; }
+.confirm { background: #ff503f; color: #fff; border-radius: 7px; }
+footer { padding: 21px 37px; }
+@media(max-width:700px) { .gallery-grid { grid-template-columns: 1fr; } main { padding: 19px; } }

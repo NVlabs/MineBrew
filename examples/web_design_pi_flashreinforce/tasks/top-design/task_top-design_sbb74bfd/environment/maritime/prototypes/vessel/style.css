@@ -1,0 +1,37 @@
+@font-face { font-family:Instrument; src:url('../../assets/fonts/InstrumentSerif-Regular.ttf'); font-display:swap; }
+@font-face { font-family:DM; src:url('../../assets/fonts/DMSans.ttf'); font-weight:100 1000; font-display:swap; }
+:root { --deep:#112c35; --pale:#e4dfd0; --signal:#dfab6a; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--deep); color:var(--pale); font:18px/1.6 DM,sans-serif; }
+header { position:relative; z-index:4; padding:1.5rem 4vw; display:flex; justify-content:space-between; gap:1rem; }
+nav { display:flex; gap:2rem; }
+a { color:inherit; text-underline-offset:.3em; }
+a:hover { color:var(--signal); }
+a:focus-visible,button:focus-visible,input:focus-visible { outline:3px solid var(--signal); outline-offset:4px; }
+.skip { position:absolute; transform:translateY(-200%); }
+.skip:focus { transform:none; z-index:10; background:var(--deep); }
+#hero { height:100svh; position:relative; }
+#scene { position:absolute; inset:0; overflow:hidden; }
+#scene canvas { display:block; width:100%; height:100%; }
+.hero-copy { position:relative; z-index:1; padding:4vw; pointer-events:none; text-shadow:0 1px 12px #112c35; }
+.hero-copy a { pointer-events:auto; }
+h1 { font:clamp(5rem,12vw,13rem)/.85 Instrument,serif; letter-spacing:-.03em; margin:3rem 0; }
+h2 { font:clamp(2.5rem,5vw,5rem)/1 Instrument,serif; }
+#inspector { padding:4rem 5vw; }
+#inspection-stage { height:65svh; touch-action:pan-y; }
+#inspection-stage canvas { width:100%; height:100%; display:block; }
+button,.button { font:inherit; color:var(--pale); background:transparent; border:1px solid #83a69e; padding:.75rem 1rem; cursor:pointer; }
+button:hover,button[aria-pressed=true] { background:#32594f; }
+label { display:block; padding:1rem 0; }
+.object { min-height:110svh; padding:4rem 5vw; display:grid; grid-template-columns:3fr 2fr; gap:4rem; align-items:center; overflow:hidden; }
+figure { margin:0; }
+img { width:100%; height:auto; display:block; }
+.drifting-caption { will-change:transform; }
+#visit { padding:6rem 8vw; max-width:70ch; }
+footer { padding:2rem 5vw; }
+@media(max-width:700px) { header { flex-wrap:wrap; } .object { display:block; } h1 { font-size:5.5rem; } .object > div { margin-top:2rem; } }
+@media(prefers-reduced-motion:reduce) {
+ #scene { display:none; }
+ .drifting-caption { transform:none !important; }
+ .motion-story { display:none; }
+}

@@ -1,0 +1,20 @@
+{
+  "normal": {
+    "companyName": "Juniper Bicycle Repair",
+    "billingEmail": "billing@juniper.example",
+    "phone": "503-555-0142",
+    "street": "1847 Alder Street, Suite 2",
+    "city": "Portland",
+    "state": "OR",
+    "zip": "97205"
+  },
+  "invalid": {
+    "companyName": "Juniper Bicycle Repair",
+    "billingEmail": "accounts at juniper",
+    "phone": "503-555-0142",
+    "street": "1847 Alder Street, Suite 2",
+    "city": "Portland",
+    "state": "OR",
+    "zip": "972"
+  }
+}

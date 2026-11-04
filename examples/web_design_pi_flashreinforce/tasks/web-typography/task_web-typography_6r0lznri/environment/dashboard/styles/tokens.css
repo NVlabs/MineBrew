@@ -1,0 +1,21 @@
+:root {
+  --family-text: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --weight-reading: 400;
+  --weight-navigation: 450;
+  --weight-label: 600;
+  --weight-heading: 700;
+  --weight-emphasis: 700;
+  --size-body: 1.125rem;
+  --size-nav: 1rem;
+  --size-label: 1rem;
+  --size-heading: clamp(2rem, 1.5rem + 1.5vw, 2.75rem);
+  --size-section: 1.5rem;
+  --leading-body: 1.6;
+  --measure: 64ch;
+  --ink: #202d3a;
+  --muted: #4c5f6f;
+  --accent: #075a77;
+  --surface: #ffffff;
+  --canvas: #f3f6f7;
+  --border: #cfdae0;
+}

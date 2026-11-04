@@ -1,0 +1,41 @@
+schema_version = "1.3"
+
+[task]
+name = "skill2env/task_microinteractions_ckjyb5md"
+description = "Review the editing interaction before a CMS preview ships"
+keywords = ["microinteractions", "cms-mode-review"]
+
+[[task.authors]]
+name = "skill2env"
+
+[metadata]
+source_skill = "local/microinteractions"
+source_bundle_digest = "81bf3ba0d5a0a4a8d601bbe4e5482f2c34bcd88f380d069233245f52bd7a0068"
+skill_dir = "skill"
+proposal_id = "cms-mode-review"
+proposal_title = "Review the editing interaction before a CMS preview ships"
+capability = "Audit and score a mode-dependent interaction using SKILL.md Scoring and Quick Diagnostic, references/loops-modes.md Mode Design Guidelines and Avoiding Mode Errors, and references/trigger-design.md state communication."
+tone = "chat_message"
+expertise = "expert"
+personality = "meticulous"
+
+[metadata.base_image_pins]
+"node:22.14.0-bookworm-slim" = "sha256:745403dc46b5ab4c998502b07a12cbf020cf2c30645427a68ec0718f02d647de"
+
+[agent]
+network_mode = "no-network"
+allowed_hosts = []
+timeout_sec = 3600.0
+
+[verifier]
+network_mode = "no-network"
+allowed_hosts = []
+timeout_sec = 600.0
+
+[environment]
+network_mode = "no-network"
+allowed_hosts = []
+build_timeout_sec = 1200.0
+cpus = 2
+memory_mb = 4096
+storage_mb = 4096

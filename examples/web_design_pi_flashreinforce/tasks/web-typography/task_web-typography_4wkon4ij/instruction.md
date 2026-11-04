@@ -1,0 +1,3 @@
+Please make the shared story-card typography hold up wherever we place it. The long library story is a good example: it looks fine in the feature slot, but overwhelms the related rail, and the latest phone fix makes the feature feel flat. I want readable descriptions and a clear title/subheading relationship across those placements. The next change needs to hold up across the gallery.
+
+The demo is in `/work/story-gallery`. Keep the stories, artwork, and independent width controls working. Check it with the placements side by side, on a phone-sized page, and when zoomed in before calling it done.

@@ -1,0 +1,16 @@
+{
+  "name": "Booking name",
+  "country": "Country",
+  "street": "Street address",
+  "city": "Town or city",
+  "region": "State",
+  "postal": "ZIP code",
+  "phone": "Phone number",
+  "submit": "Book training",
+  "heading": "Attendee details",
+  "confirmation": "Booking confirmed",
+  "date": "Event date",
+  "total": "Booking total",
+  "edit": "Back to details",
+  "available": "✓ Places available"
+}

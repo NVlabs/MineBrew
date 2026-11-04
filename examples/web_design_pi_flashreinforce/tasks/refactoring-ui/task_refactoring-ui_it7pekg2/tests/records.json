@@ -1,0 +1,68 @@
+[
+  {
+    "id": "ws-1",
+    "title": "Facilitation for cross-functional teams",
+    "host": "Maya Chen",
+    "hostType": "person",
+    "portrait": "assets/host-1.png",
+    "image": "assets/workshop-1.png",
+    "date": "12 Nov",
+    "duration": "3 hours",
+    "summary": "A practical studio session for people who lead collaborative work."
+  },
+  {
+    "id": "ws-2",
+    "title": "Mapping services from the customer’s perspective",
+    "host": "Owen Grant",
+    "hostType": "person",
+    "portrait": "assets/host-2.png",
+    "image": "assets/workshop-2.png",
+    "date": "14 Nov",
+    "duration": "2 hours",
+    "summary": "Make the invisible parts of a service visible and actionable."
+  },
+  {
+    "id": "ws-3",
+    "title": "Prototyping conversations that move decisions forward",
+    "host": "Leila Haddad",
+    "hostType": "person",
+    "portrait": "assets/host-3.png",
+    "image": "assets/workshop-3.png",
+    "date": "18 Nov",
+    "duration": "Half day",
+    "summary": "Practice lightweight ways to test an idea with your team."
+  },
+  {
+    "id": "ws-4",
+    "title": "Research synthesis: from scattered observations to a shared direction for your next product release",
+    "host": "Sam Rivera",
+    "hostType": "person",
+    "portrait": "assets/host-4.png",
+    "image": "assets/workshop-4.png",
+    "date": "20 Nov",
+    "duration": "Full day",
+    "summary": "Build a coherent picture from field notes and interviews."
+  },
+  {
+    "id": "ws-5",
+    "title": "Visual thinking for everyday strategy",
+    "host": "Fieldwork Studio",
+    "hostType": "company",
+    "portrait": "assets/fieldwork.png",
+    "image": "assets/workshop-5.png",
+    "date": "24 Nov",
+    "duration": "3 hours",
+    "summary": "Use simple drawings to make complex work easier to discuss."
+  },
+  {
+    "id": "ws-6",
+    "title": "Planning a useful team retrospective",
+    "host": "Iris Park",
+    "hostType": "person",
+    "portrait": null,
+    "image": "assets/workshop-6.png",
+    "date": "26 Nov",
+    "duration": "2 hours",
+    "summary": "Turn reflection into a small set of next steps."
+  }
+]

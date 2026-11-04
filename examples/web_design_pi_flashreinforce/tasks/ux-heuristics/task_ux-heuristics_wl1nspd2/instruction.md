@@ -1,0 +1,3 @@
+Please review our membership journey before I open the next cohort, and leave the scored issue list in `review.json` using our planning board's `review-format.json`. We've had refund requests from people who say they didn't mean to buy what they ended up with, and others say leaving is a hassle. I need evidence for the issues and fair alternatives we can act on, while still being able to sell the limited workshop places.
+
+The local preview, billing and capacity data, and support excerpts are in this folder; the README explains how to run it. Please leave the app and its data unchanged while you review it. This is an interface review for our planning meeting, not a legal opinion.

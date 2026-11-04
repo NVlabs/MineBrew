@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Release notes | Relay</title>
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/cards.css">
+</head>
+<body>
+<header class="site-header"><a class="brand" href="index.html">Relay</a><nav aria-label="Main"><a href="guide.html">Documentation</a><a href="release-notes.html" aria-current="page">Release notes</a></nav></header>
+<main>
+  <div class="page-intro"><span class="page-title">Release notes</span><p>Product updates for teams moving data with Relay.</p><a href="downloads/changelog.txt" download>Download the changelog</a></div>
+  <div class="docs-layout">
+    <nav class="contents" aria-label="On this page"><div class="contents-label">On this page</div><ul>
+<li><a class="nav-label" href="#v4-8-0">4.8.0 — Durable delivery</a></li>
+<li><a class="nav-label" href="#v4-7-2">4.7.2 — Retry ordering</a></li>
+<li><a class="nav-label" href="#v4-7-1">4.7.1 — Certificate refresh</a></li>
+<li><a class="nav-label" href="#v4-7-0">4.7.0 — Export windows</a></li>
+<li><a class="nav-label" href="#v4-6-3">4.6.3 — Small fixes</a></li>
+<li><a class="nav-label" href="#v4-6-2">4.6.2 — Audit retention</a></li>
+<li><a class="nav-label" href="#v4-6-1">4.6.1 — Connection diagnostics</a></li>
+<li><a class="nav-label" href="#v4-6-0">4.6.0 — Workspace destinations</a></li>
+</ul></nav><article class="release-feed" aria-label="Release history">
+<section class="release-entry" id="v4-8-0"><span class="release-title">4.8.0 — Durable delivery</span><p class="release-date"><time>October 28, 2026</time></p><div class="release-body">
+<p class="">Relay now keeps a delivery receipt for every completed export. Receipts include the destination, the number of accepted records, and the configuration revision used by the worker. You can compare receipts across retries without opening worker logs or inferring success from the time a job left the queue.</p>
+<span class="section-title">Migration notice</span>
+<aside class="migration-warning" aria-label="Migration notice">
+<p class="card-summary">Before upgrading a self-hosted cluster from 4.6 or 4.7, pause scheduled exports and let active deliveries finish. Run relay migrate receipts on the primary database, then deploy the API nodes before restarting workers. The migration creates the receipt index in the background; it can take several minutes on a busy installation. Do not resume schedules until the command reports that the index is ready. Older workers do not understand receipt ownership and may acknowledge a delivery before its receipt has been committed. If you need to roll back, keep schedules paused, restore the database snapshot taken before the migration, and redeploy the previous API and worker versions together. Rolling back only the application binaries is not sufficient.</p>
+</aside>
+<p class="">Hosted workspaces have already completed this migration. Their schedules continue normally, and no action is required from workspace administrators. The new receipt view appears after the first delivery completes on the updated worker pool.</p>
+<p class="">We also made retry progress visible in the export detail panel. The panel shows the last destination response and the time of the next attempt; it does not include credentials or record payloads.</p>
+</div></section>
+<section class="release-entry" id="v4-7-2"><h2 class="release-title">4.7.2 — Retry ordering</h2><p class="release-date"><time>October 14, 2026</time></p><div class="release-body">
+<p class="">This patch fixes an ordering error when a destination times out after accepting a batch. It applies to installations using ordered exports with more than one worker; single-worker installations were not affected.</p>
+<span class="section-title">Why a batch could appear twice</span>
+<p class="card-summary">When an acknowledgement arrived after the worker lease had expired, the replacement worker could send the same batch while the original worker was still writing its checkpoint. Both requests used the correct idempotency key, but our checkpoint comparison discarded the destination revision when the responses arrived in reverse order. On the next attempt, the scheduler treated the older checkpoint as authoritative and replayed the batch with a new key. We now compare the lease generation and destination revision together before accepting a checkpoint. A response from an expired lease can complete its receipt, but it cannot move the scheduler checkpoint backwards. Existing duplicate records are not removed automatically: check the destination audit trail before deleting anything, because two records with matching payloads can still represent separate events. For affected exports, the delivery history identifies the replayed batch and its original receipt so that an administrator can reconcile it safely.</p>
+<p class="">The fix does not change retry intervals or the maximum number of attempts. No configuration update is needed.</p>
+</div></section>
+<section class="release-entry" id="v4-7-1"><span class="release-title">4.7.1 — Certificate refresh</span><p class="release-date"><time>September 30, 2026</time></p><div class="release-body">
+<p class="">Workers now reload destination certificates after a successful renewal without waiting for a process restart. Connections already in flight complete with the previous certificate; new connections use the renewed certificate. Failed renewals continue to leave the current certificate in place and produce an alert in the workspace activity log.</p>
+</div></section>
+<section class="release-entry" id="v4-7-0"><span class="release-title">4.7.0 — Export windows</span><p class="release-date"><time>September 16, 2026</time></p><div class="release-body">
+<p class="card-summary">Export windows let teams reserve a predictable period for large transfers. A schedule can have a preferred start time and a latest completion time in the workspace time zone. Jobs that cannot start inside the window remain queued for the next window rather than starting a transfer that would overlap business hours.</p>
+<span class="section-title">Scheduling behavior</span>
+<p class="">A window is evaluated when a job becomes eligible to run. Changing a window does not stop a running transfer, and a manual export still starts immediately. Daylight-saving changes follow the workspace time zone: a missing local start time moves to the next valid minute, while a repeated start time runs once. The schedule preview shows the next three actual start times before you save.</p>
+<p class="">Administrators can download the schedule history from the activity panel. Each row records the evaluated window and the reason a job waited, including destination backpressure and workspace concurrency limits.</p>
+</div></section>
+<section class="release-entry" id="v4-6-3"><h2 class="release-title">4.6.3 — Small fixes</h2><p class="release-date"><time>August 26, 2026</time></p><div class="release-body">
+<p class="">Fixed an empty-state message that appeared while a saved destination was still loading. We also corrected the CSV receipt download so that commas in destination names are quoted consistently.</p>
+</div></section>
+<section class="release-entry" id="v4-6-2"><span class="release-title">4.6.2 — Audit retention</span><p class="release-date"><time>August 12, 2026</time></p><div class="release-body">
+<p class="">Audit retention settings now apply consistently to workspace activity and delivery receipts. The retention job uses the completion time of an export, rather than the time it was first scheduled, so that a delayed export keeps its full investigation window.</p>
+<p class="">Changing retention does not immediately erase older records. The confirmation screen lists the earliest removal date, and the next maintenance run applies the new policy. Legal holds continue to take precedence. Workspace owners can inspect pending removals in the audit settings before the maintenance run begins.</p>
+</div></section>
+<section class="release-entry" id="v4-6-1"><h2 class="release-title">4.6.1 — Connection diagnostics</h2><p class="release-date"><time>July 29, 2026</time></p><div class="release-body">
+<p class="">Connection diagnostics now distinguish a DNS lookup failure from a TLS handshake failure. The result includes the hostname that was resolved and the certificate issuer, but never the authorization header. This makes it easier to compare a workstation test with the worker environment without sharing a credential.</p>
+<p class="">The diagnostic request uses the destination timeout configured for the export. It does not send a sample record, create a delivery receipt, or consume one of the scheduled export attempts.</p>
+</div></section>
+<section class="release-entry" id="v4-6-0"><span class="release-title">4.6.0 — Workspace destinations</span><p class="release-date"><time>July 15, 2026</time></p><div class="release-body">
+<p class="">Destinations can now be shared across exports in a workspace. Owners can rotate a credential once and have the next attempt of each linked export use the updated value. Each export still keeps its own field mapping, delivery window, and retry policy.</p>
+<span class="section-title">Existing exports</span>
+<p class="card-summary">Existing exports retain their embedded destination until an owner chooses a shared destination in export settings. The preview compares the endpoint and authentication method before the change is saved. A running attempt keeps the configuration it started with; the following attempt uses the shared destination. Removing a shared destination is blocked while any export references it.</p>
+<p class="">The activity log records who connected an export to a destination and which configuration revision was selected. Credentials remain write-only and cannot be recovered from the log or the downloadable changelog.</p>
+</div></section>
+</article></div>
+<p class="help-note">For deployment commands, see the <a href="guide.html#upgrade">upgrade guide</a>.</p>
+</main><footer>Relay documentation · Maintained by the developer experience team</footer>
+</body></html>

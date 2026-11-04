@@ -1,0 +1,24 @@
+@font-face {
+  font-family: "Source Sans 3";
+  src: url("/fonts/guide-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: block;
+  unicode-range: U+0000-00FF, U+2000-206F;
+}
+@font-face {
+  font-family: "Source Sans 3";
+  src: url("/fonts/guide-east.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: block;
+  unicode-range: U+0100-03FF, U+20A0-20CF, U+2200-22FF;
+}
+@font-face {
+  font-family: "Source Sans 3";
+  src: url("/fonts/guide-italic.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 400;
+  font-display: block;
+  unicode-range: U+0000-00FF;
+}

@@ -1,0 +1,15 @@
+{
+  "description": "Planning board review import; review.json goes beside this file.",
+  "fields": {
+    "score": "Current overall score out of ten (number).",
+    "findings": [
+      {
+        "location": "Exact view id, URL plus fragment, file:line, or exact quoted source span. Multiple locations may be listed.",
+        "criterion": "Recognised usability or design-pattern category; string or list.",
+        "severity": "Numeric priority from the audit severity scale.",
+        "evidence": "What happens and what supports the finding.",
+        "recommendation": "Proposed alternative and why it helps."
+      }
+    ]
+  }
+}

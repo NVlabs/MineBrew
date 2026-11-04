@@ -1,0 +1,41 @@
+schema_version = "1.3"
+
+[task]
+name = "skill2env/task_refactoring-ui_it7pekg2"
+description = "Polish workshop cards and the catalog's first-visit state"
+keywords = ["refactoring-ui", "workshop-catalog-polish"]
+
+[[task.authors]]
+name = "skill2env"
+
+[metadata]
+source_skill = "local/refactoring-ui"
+source_bundle_digest = "76292a1bab9a5fda1a5efe3a07acd4ac5be5c77a6a3c0cbb368450ec2faf8b69"
+skill_dir = "skill"
+proposal_id = "workshop-catalog-polish"
+proposal_title = "Polish workshop cards and the catalog's first-visit state"
+capability = "Media-rich component polish using SKILL.md / Images & Icons and Layout & Composition, with advanced-patterns.md / Empty States, Image Treatment, Icon Usage and Text Wrapping & Truncation."
+tone = "first_person_ask"
+expertise = "expert"
+personality = "terse"
+
+[metadata.base_image_pins]
+"mcr.microsoft.com/playwright:v1.56.1-noble" = "sha256:42f02d323c310069b4d54c94bd91a608966a486c3492c48ae0b1cea747ec5ca2"
+
+[agent]
+network_mode = "no-network"
+allowed_hosts = []
+timeout_sec = 3600.0
+
+[verifier]
+network_mode = "no-network"
+allowed_hosts = []
+timeout_sec = 600.0
+
+[environment]
+network_mode = "no-network"
+allowed_hosts = []
+build_timeout_sec = 1200.0
+cpus = 2
+memory_mb = 4096
+storage_mb = 4096

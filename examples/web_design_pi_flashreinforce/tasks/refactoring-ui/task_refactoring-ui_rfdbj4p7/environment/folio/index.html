@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Collections | Folio</title>
+  <link rel="stylesheet" href="/src/styles.css">
+</head>
+<body>
+  <header class="site-header"><span class="wordmark">Folio</span><span>Personal library</span></header>
+  <main>
+    <div class="page-intro"><p class="eyebrow">Your workspace</p><h1>Collections</h1><p>Keep related documents together.</p></div>
+    <div class="library-summary">All documents <strong id="document-total">0</strong></div>
+    <div class="toolbar">
+      <label>Find a collection <input id="search" type="search" autocomplete="off"></label>
+      <label>Sort by <select id="sort"><option value="name">Name</option><option value="count">Document count</option></select></label>
+    </div>
+    <section id="collection-list" aria-label="Collections"></section>
+    <p class="library-note">Documents stay in your library when a collection is removed.</p>
+  </main>
+  <div id="dialog-root"></div>
+  <script type="module" src="/src/app.js"></script>
+</body>
+</html>

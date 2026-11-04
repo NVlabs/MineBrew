@@ -1,0 +1,35 @@
+{
+  "name": "English",
+  "title": "Rivergate Museum — audio companion",
+  "intro": "Three objects, three ways of reading the city. The guide is included with your ticket; headphones are available at the desk.",
+  "back": "Back to the entrance",
+  "stops": [
+    {
+      "id": "01",
+      "title": "The surveyor’s notebook",
+      "paragraphs": [
+        "In 1896, the river survey team carried this notebook through the old harbour. Its pages record water levels, repairs and the names of families living along the quay. A pencilled note reads “wait for the tide”—a reminder that the city’s clock was once the river.",
+        "<strong>Look closely: the scale runs from −2 to 8 metres.</strong> The ink has faded, but the ruled lines remain visible. <em>The surveyor’s “ordinary day” involved extraordinary patience.</em>"
+      ],
+      "caption": "Notebook, 1896–1901. Paper, ink and graphite."
+    },
+    {
+      "id": "02",
+      "title": "A loom from Łódź",
+      "paragraphs": [
+        "This loom arrived in the museum with a box of spare shuttles and a handwritten repair book. Zofia’s workshop supplied cloth for coats, aprons and railway uniforms; each length began with a calculation, then a rhythm.",
+        "<strong>The workshop charged €12—roughly £10—for a sample length.</strong> The invoice’s apostrophe and careful figures are as revealing as the fabric. <em>“Listen to the pause,” the weaver said; “that’s where the pattern turns.”</em>"
+      ],
+      "caption": "Hand loom, about 1920. Wood, iron and linen."
+    },
+    {
+      "id": "03",
+      "title": "Light in the reading room",
+      "paragraphs": [
+        "The lamp stood beside a shared dictionary of Greek and Polish. Visitors wrote translations in the margins, making a record of people learning from one another. The page open today begins with światło and φως: two words for light.",
+        "<strong>Admission includes this guide—there is no extra charge.</strong> Please leave the original pages under glass. <em>We’ve kept the readers’ notes beside the printed text.</em>"
+      ],
+      "caption": "Reading lamp, 1932. Brass and frosted glass."
+    }
+  ]
+}

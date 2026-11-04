@@ -1,0 +1,57 @@
+[
+  {
+    "name": "伊藤 翔太",
+    "country": "JP",
+    "street": "神南1丁目19-11",
+    "city": "渋谷区",
+    "region": "東京都",
+    "postal": "150-0041",
+    "phone": "+81 90 1234 5678",
+    "locale": "ja-JP",
+    "event": "facilitation-au"
+  },
+  {
+    "name": "Siân Mary O’Neill",
+    "country": "GB",
+    "street": "14 Market Street",
+    "city": "York",
+    "region": "North Yorkshire",
+    "postal": "YO1 8ST",
+    "phone": "+44 7911 123456",
+    "locale": "en-GB",
+    "event": "facilitation-ca"
+  },
+  {
+    "name": "Maria Eduarda de Albuquerque Vasconcelos e Costa Pereira da Silva",
+    "country": "BR",
+    "street": "Rua das Flores 120",
+    "city": "Curitiba",
+    "region": "Paraná",
+    "postal": "80020-220",
+    "phone": "+55 (41) 91234-5678",
+    "locale": "en-US",
+    "event": "facilitation-ca"
+  },
+  {
+    "name": "Ahmed Al Mansoori",
+    "country": "AE",
+    "street": "Villa 18, Al Wasl Road, Jumeirah 1",
+    "city": "Dubai",
+    "region": "Dubai",
+    "postal": "",
+    "phone": "+971 50 123 4567",
+    "locale": "en-GB",
+    "event": "facilitation-au"
+  },
+  {
+    "name": "Taylor Morgan",
+    "country": "US",
+    "street": "418 Pine Street",
+    "city": "Seattle",
+    "region": "WA",
+    "postal": "98101",
+    "phone": "2065550199",
+    "locale": "en-US",
+    "event": "facilitation-au"
+  }
+]

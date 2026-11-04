@@ -1,0 +1,705 @@
+{
+  "attempts": [
+    {
+      "axes": {
+        "expertise": "practitioner",
+        "personality": "terse",
+        "tone": "imperative_brief"
+      },
+      "digest": "06486acf6b4bc06882958c98ac87d61319fad193d44fc4fd23c50d93667b59cc",
+      "path": "microinteractions/task_microinteractions_z4sxuktn",
+      "proposal_id": "booking-submit",
+      "reason_code": null,
+      "status": "retained",
+      "task_name": "task_microinteractions_z4sxuktn",
+      "variant": 0
+    },
+    {
+      "axes": {
+        "expertise": "practitioner",
+        "personality": "impatient",
+        "tone": "first_person_ask"
+      },
+      "digest": "c95f3f0b07e800e1c55c517bb00b4b94083c0da45a8f5a1baba722772a58fc7b",
+      "path": "microinteractions/task_microinteractions_kdynw7sb",
+      "proposal_id": "quiet-hours-switch",
+      "reason_code": null,
+      "status": "retained",
+      "task_name": "task_microinteractions_kdynw7sb",
+      "variant": 1
+    },
+    {
+      "axes": {
+        "expertise": "practitioner",
+        "personality": "impatient",
+        "tone": "imperative_brief"
+      },
+      "digest": "0e8e43c75fd1fb67c9ca1e29b8e679c2887cd1642d45c2435c5db2e8e71de6fb",
+      "path": "microinteractions/task_microinteractions_k4vo1697",
+      "proposal_id": "archive-upload",
+      "reason_code": null,
+      "status": "retained",
+      "task_name": "task_microinteractions_k4vo1697",
+      "variant": 2
+    },
+    {
+      "axes": {
+        "expertise": "practitioner",
+        "personality": "impatient",
+        "tone": "example_driven"
+      },
+      "digest": "a60d77153d578b1dde2ebcfdcf28aab8939eada2ca4445306c176497868491b7",
+      "path": "microinteractions/task_microinteractions_b2sk381g",
+      "proposal_id": "reading-skeleton",
+      "reason_code": null,
+      "status": "retained",
+      "task_name": "task_microinteractions_b2sk381g",
+      "variant": 3
+    },
+    {
+      "axes": {
+        "expertise": "practitioner",
+        "personality": "meticulous",
+        "tone": "chat_message"
+      },
+      "digest": "acdddfa5577edbe201d2fc04f2632775ed500f82aa0c3f8045760eab585495da",
+      "path": "microinteractions/task_microinteractions_hbj9z9hs",
+      "proposal_id": "asset-snackbars",
+      "reason_code": null,
+      "status": "retained",
+      "task_name": "task_microinteractions_hbj9z9hs",
+      "variant": 4
+    },
+    {
+      "axes": {
+        "expertise": "expert",
+        "personality": "friendly",
+        "tone": "imperative_brief"
+      },
+      "digest": "287a5e7629bb7c59dab7c01647ccbe50d42a59a8319cbf5ffd330b1bbb4dd379",
+      "path": "microinteractions/task_microinteractions_un3iqy5u",
+      "proposal_id": "field-feed-refresh",
+      "reason_code": null,
+      "status": "retained",
+      "task_name": "task_microinteractions_un3iqy5u",
+      "variant": 5
+    },
+    {
+      "axes": {
+        "expertise": "practitioner",
+        "personality": "impatient",
+        "tone": "first_person_ask"
+      },
+      "digest": "022c6cad006484f06b2b4ea4626b6180401b0b5131e016f6d2e8a54b4e0abc45",
+      "path": "microinteractions/task_microinteractions_706awam2",
+      "proposal_id": "recipe-coaching",
+      "reason_code": null,
+      "status": "retained",
+      "task_name": "task_microinteractions_706awam2",
+      "variant": 6
+    },
+    {
+      "axes": {
+        "expertise": "expert",
+        "personality": "meticulous",
+        "tone": "chat_message"
+      },
+      "digest": "7aba0eefad73f0be3c815dc167db933abde129e6773ca8b74816e8241f9276f0",
+      "path": "microinteractions/task_microinteractions_ckjyb5md",
+      "proposal_id": "cms-mode-review",
+      "reason_code": null,
+      "status": "retained",
+      "task_name": "task_microinteractions_ckjyb5md",
+      "variant": 7
+    },
+    {
+      "axes": {
+        "expertise": "practitioner",
+        "personality": "terse",
+        "tone": "context_dump"
+      },
+      "digest": "a1ab726554093c879c3d8d4d90a286c6010fd959aedd0ddc6806fd0488d92d09",
+      "path": "microinteractions/task_microinteractions_urr5fxia",
+      "proposal_id": "disk-alert-review",
+      "reason_code": null,
+      "status": "retained",
+      "task_name": "task_microinteractions_urr5fxia",
+      "variant": 8
+    },
+    {
+      "axes": {
+        "expertise": "practitioner",
+        "personality": "meticulous",
+        "tone": "chat_message"
+      },
+      "digest": "7d5ccd91fc3a0735fe0ce79d691895a3dd6ad5bad85e761f23f973589dbee059",
+      "path": "microinteractions/task_microinteractions_fnxb15lk",
+      "proposal_id": "invoice-signature-choice",
+      "reason_code": null,
+      "status": "retained",
+      "task_name": "task_microinteractions_fnxb15lk",
+      "variant": 9
+    },
+    {
+      "axes": {
+        "expertise": "novice",
+        "personality": "skeptical",
+        "tone": "first_person_ask"
+      },
+      "digest": "e81bcd0487aacb96fcfc63dd16c0e2cc041f859e0fc34f1a11c1463fa295c8b0",
+      "path": "web-typography/task_web-typography_2ct5go39",
+      "proposal_id": "reading-comfort",
+      "reason_code": null,
+      "status": "retained",
+      "task_name": "task_web-typography_2ct5go39",
+      "variant": 0
+    },
+    {
+      "axes": {
+        "expertise": "practitioner",
+        "personality": "skeptical",
+        "tone": "example_driven"
+      },
+      "digest": "3fee29a5f71ac3d5b90c493d74278fb5d91cd6925eb0311e71095cc3c0976179",
+      "path": "web-typography/task_web-typography_4wkon4ij",
+      "proposal_id": "reusable-cards",
+      "reason_code": null,
+      "status": "retained",
+      "task_name": "task_web-typography_4wkon4ij",
+      "variant": 1
+    },
+    {
+      "axes": {
+        "expertise": "novice",
+        "personality": "meticulous",
+        "tone": "first_person_ask"
+      },
+      "digest": "2ea31bda24d03544a6020168bff99c00e44bd4ca159795c94a297cebd63f363b",
+      "path": "web-typography/task_web-typography_fl3tn4z4",
+      "proposal_id": "catalog-font-loading",
+      "reason_code": null,
+      "status": "retained",
+      "task_name": "task_web-typography_fl3tn4z4",
+      "variant": 2
+    },
+    {
+      "axes": {
+        "expertise": "expert",
+        "personality": "friendly",
+        "tone": "context_dump"
+      },
+      "digest": "25037701c7661b97829f295a6a4a995ee106531bf15782f6b4f874a5d9f33ae0",
+      "path": "web-typography/task_web-typography_jcfhpa0m",
+      "proposal_id": "museum-language-fonts",
+      "reason_code": null,
+      "status": "retained",
+      "task_name": "task_web-typography_jcfhpa0m",
+      "variant": 3
+    },
+    {
+      "axes": {
+        "expertise": "expert",
+        "personality": "impatient",
+        "tone": "chat_message"
+      },
+      "digest": "93aab66c3211ae5482080174140cbec5e5a3ea78a7a4262e8afee61c73bbe79c",
+      "path": "web-typography/task_web-typography_om4y8x4j",
+      "proposal_id": "live-financial-figures",
+      "reason_code": null,
+      "status": "retained",
+      "task_name": "task_web-typography_om4y8x4j",
+      "variant": 4
+    },
+    {
+      "axes": {
+        "expertise": "practitioner",
+        "personality": "impatient",
+        "tone": "chat_message"
+      },
+      "digest": "d4ab06bfd48bf89134ff061692c6e69680219166221054ee8ef600ccdd5426a0",
+      "path": "web-typography/task_web-typography_6r0lznri",
+      "proposal_id": "variable-family-repair",
+      "reason_code": null,
+      "status": "retained",
+      "task_name": "task_web-typography_6r0lznri",
+      "variant": 5
+    },
+    {
+      "axes": {
+        "expertise": "practitioner",
+        "personality": "meticulous",
+        "tone": "imperative_brief"
+      },
+      "digest": "8738cd7c3acc513fe8d2a1d440a215f7a4e63fb40ed18b50e386204045a19fa9",
+      "path": "web-typography/task_web-typography_w11d4kxs",
+      "proposal_id": "portal-font-choice",
+      "reason_code": null,
+      "status": "retained",
+      "task_name": "task_web-typography_w11d4kxs",
+      "variant": 6
+    },
+    {
+      "axes": {
+        "expertise": "expert",
+        "personality": "friendly",
+        "tone": "imperative_brief"
+      },
+      "digest": "112d9d3bf5fa6c8b14282b20f220dea9e7f8d86969de924f795dc8b056fe11e8",
+      "path": "web-typography/task_web-typography_s6vts1yg",
+      "proposal_id": "journal-heading-choice",
+      "reason_code": null,
+      "status": "retained",
+      "task_name": "task_web-typography_s6vts1yg",
+      "variant": 7
+    },
+    {
+      "axes": {
+        "expertise": "practitioner",
+        "personality": "impatient",
+        "tone": "imperative_brief"
+      },
+      "digest": "476daad7716e97a38488fd93b18c78ebf4bb5807a5e6513841cd6472abc9ac24",
+      "path": "web-typography/task_web-typography_udvxsm7h",
+      "proposal_id": "article-launch-review",
+      "reason_code": null,
+      "status": "retained",
+      "task_name": "task_web-typography_udvxsm7h",
+      "variant": 8
+    },
+    {
+      "axes": {
+        "expertise": "expert",
+        "personality": "skeptical",
+        "tone": "imperative_brief"
+      },
+      "digest": "b9a9a058c622c3a0b17aa04e29bb820b4801cd4095cfbb640f2d09c28b54b3bd",
+      "path": "web-typography/task_web-typography_dxokv2mh",
+      "proposal_id": "font-integration-review",
+      "reason_code": null,
+      "status": "retained",
+      "task_name": "task_web-typography_dxokv2mh",
+      "variant": 9
+    },
+    {
+      "axes": {
+        "expertise": "practitioner",
+        "personality": "skeptical",
+        "tone": "context_dump"
+      },
+      "digest": "c4f33dd27c5da289705b02801e5a324448d236bc8c817220c6c82cfec6ef7652",
+      "path": "refactoring-ui/task_refactoring-ui_kpcgps8q",
+      "proposal_id": "billing-summary-hierarchy",
+      "reason_code": null,
+      "status": "retained",
+      "task_name": "task_refactoring-ui_kpcgps8q",
+      "variant": 0
+    },
+    {
+      "axes": {
+        "expertise": "expert",
+        "personality": "friendly",
+        "tone": "first_person_ask"
+      },
+      "digest": "dd82619a5695f697a389e4a1c9a28f56702de61abe68811bb23f89289b93eaa3",
+      "path": "refactoring-ui/task_refactoring-ui_p4v1zxs0",
+      "proposal_id": "release-notes-reading-layout",
+      "reason_code": null,
+      "status": "retained",
+      "task_name": "task_refactoring-ui_p4v1zxs0",
+      "variant": 1
+    },
+    {
+      "axes": {
+        "expertise": "novice",
+        "personality": "terse",
+        "tone": "chat_message"
+      },
+      "digest": "52f4d12885dc19c13b8ccfee5d4b65da52cb8b32d6733ab0e9610d365766a692",
+      "path": "refactoring-ui/task_refactoring-ui_rj7p5pib",
+      "proposal_id": "company-address-form",
+      "reason_code": null,
+      "status": "retained",
+      "task_name": "task_refactoring-ui_rj7p5pib",
+      "variant": 2
+    },
+    {
+      "axes": {
+        "expertise": "expert",
+        "personality": "meticulous",
+        "tone": "first_person_ask"
+      },
+      "digest": "8b0beb21536f376b86e0f12e74604fc014e37cacc7d638ae07b104da06e4337c",
+      "path": "refactoring-ui/task_refactoring-ui_20o93khb",
+      "proposal_id": "support-console-dark-theme",
+      "reason_code": null,
+      "status": "retained",
+      "task_name": "task_refactoring-ui_20o93khb",
+      "variant": 3
+    },
+    {
+      "axes": {
+        "expertise": "expert",
+        "personality": "friendly",
+        "tone": "chat_message"
+      },
+      "digest": "1f4c96408b6f2fe118a2712dd9b966c59d7ed16c0dc0c6a85af321c67e451b1c",
+      "path": "refactoring-ui/task_refactoring-ui_xkm3y25m",
+      "proposal_id": "shared-component-tokens",
+      "reason_code": null,
+      "status": "retained",
+      "task_name": "task_refactoring-ui_xkm3y25m",
+      "variant": 4
+    },
+    {
+      "axes": {
+        "expertise": "expert",
+        "personality": "terse",
+        "tone": "first_person_ask"
+      },
+      "digest": "acbdab40482cf7e0ba578b6204500ecb2e7b810e8f481b882d48c1e0efb54f0d",
+      "path": "refactoring-ui/task_refactoring-ui_it7pekg2",
+      "proposal_id": "workshop-catalog-polish",
+      "reason_code": null,
+      "status": "retained",
+      "task_name": "task_refactoring-ui_it7pekg2",
+      "variant": 5
+    },
+    {
+      "axes": {
+        "expertise": "expert",
+        "personality": "meticulous",
+        "tone": "context_dump"
+      },
+      "digest": "f6b6b83217dd2bb61747573ce170a947ce01509232151b0c10f47ff934f0384d",
+      "path": "refactoring-ui/task_refactoring-ui_4r3k9y9w",
+      "proposal_id": "attachment-upload-feedback",
+      "reason_code": null,
+      "status": "retained",
+      "task_name": "task_refactoring-ui_4r3k9y9w",
+      "variant": 6
+    },
+    {
+      "axes": {
+        "expertise": "expert",
+        "personality": "terse",
+        "tone": "context_dump"
+      },
+      "digest": "06944d02a99214c5b3bb594bcee3ca4e9a1a8e88c881408cbad7e4453d01795a",
+      "path": "refactoring-ui/task_refactoring-ui_rfdbj4p7",
+      "proposal_id": "collection-delete-dialog",
+      "reason_code": null,
+      "status": "retained",
+      "task_name": "task_refactoring-ui_rfdbj4p7",
+      "variant": 7
+    },
+    {
+      "axes": {
+        "expertise": "expert",
+        "personality": "friendly",
+        "tone": "first_person_ask"
+      },
+      "digest": "0b712479920b17f0c8f22d8361093a5326ad21f15e4b0ac99234b92e7cb63e26",
+      "path": "refactoring-ui/task_refactoring-ui_d5e7oy1i",
+      "proposal_id": "returns-reason-report",
+      "reason_code": null,
+      "status": "retained",
+      "task_name": "task_refactoring-ui_d5e7oy1i",
+      "variant": 8
+    },
+    {
+      "axes": {
+        "expertise": "practitioner",
+        "personality": "impatient",
+        "tone": "context_dump"
+      },
+      "digest": "809aa8d1dc05f5d2e6979d9fd3150c3c88faaa0171766e0cc11ad2f47df0b79b",
+      "path": "refactoring-ui/task_refactoring-ui_7iao2gv5",
+      "proposal_id": "checkout-release-audit",
+      "reason_code": null,
+      "status": "retained",
+      "task_name": "task_refactoring-ui_7iao2gv5",
+      "variant": 9
+    },
+    {
+      "axes": {
+        "expertise": "expert",
+        "personality": "meticulous",
+        "tone": "chat_message"
+      },
+      "digest": "f64ef7631961e59fdac18be66f5132464a458b8046d28d72c2d89ca2b4a187fd",
+      "path": "ux-heuristics/task_ux-heuristics_qz5imd67",
+      "proposal_id": "import-feedback",
+      "reason_code": null,
+      "status": "retained",
+      "task_name": "task_ux-heuristics_qz5imd67",
+      "variant": 0
+    },
+    {
+      "axes": {
+        "expertise": "expert",
+        "personality": "impatient",
+        "tone": "imperative_brief"
+      },
+      "digest": "8737864bebbe3ea9888d633929af49bede7efb6e0c0573244f6c1bb2ae9b204d",
+      "path": "ux-heuristics/task_ux-heuristics_7lnbeef6",
+      "proposal_id": "deep-link-navigation",
+      "reason_code": null,
+      "status": "retained",
+      "task_name": "task_ux-heuristics_7lnbeef6",
+      "variant": 1
+    },
+    {
+      "axes": {
+        "expertise": "practitioner",
+        "personality": "skeptical",
+        "tone": "first_person_ask"
+      },
+      "digest": "f34f27a3167f8a0c3c549969872ac79123fab005f0bcbb6a5862893d4c9fd20a",
+      "path": "ux-heuristics/task_ux-heuristics_dbs7e4rc",
+      "proposal_id": "application-form",
+      "reason_code": null,
+      "status": "retained",
+      "task_name": "task_ux-heuristics_dbs7e4rc",
+      "variant": 2
+    },
+    {
+      "axes": {
+        "expertise": "practitioner",
+        "personality": "meticulous",
+        "tone": "first_person_ask"
+      },
+      "digest": "23c501acde0c53b81cb000c9091689480d2a4a182b3cd620ab12a91a10b04ba8",
+      "path": "ux-heuristics/task_ux-heuristics_wl1nspd2",
+      "proposal_id": "membership-trust",
+      "reason_code": null,
+      "status": "retained",
+      "task_name": "task_ux-heuristics_wl1nspd2",
+      "variant": 3
+    },
+    {
+      "axes": {
+        "expertise": "novice",
+        "personality": "impatient",
+        "tone": "context_dump"
+      },
+      "digest": "30653e962bfa32f9cfc18750eba8da04f92daa2ffb130d03739c00b5a347582a",
+      "path": "ux-heuristics/task_ux-heuristics_85vmio26",
+      "proposal_id": "lesson-accessibility",
+      "reason_code": null,
+      "status": "retained",
+      "task_name": "task_ux-heuristics_85vmio26",
+      "variant": 4
+    },
+    {
+      "axes": {
+        "expertise": "novice",
+        "personality": "impatient",
+        "tone": "chat_message"
+      },
+      "digest": "d2a38f20665d83c3431d0f79a9c1c8fecd7cfc8799cbb77156f0ada2c5f7fb41",
+      "path": "ux-heuristics/task_ux-heuristics_dl98e2qg",
+      "proposal_id": "international-booking",
+      "reason_code": null,
+      "status": "retained",
+      "task_name": "task_ux-heuristics_dl98e2qg",
+      "variant": 5
+    },
+    {
+      "axes": {
+        "expertise": "practitioner",
+        "personality": "meticulous",
+        "tone": "first_person_ask"
+      },
+      "digest": "5ad7244f37fcb7e8b716df5fb8e770585b5639a8b3a32258f7cb3a1b7bc08bb3",
+      "path": "ux-heuristics/task_ux-heuristics_j484uilg",
+      "proposal_id": "directory-homepage",
+      "reason_code": null,
+      "status": "retained",
+      "task_name": "task_ux-heuristics_j484uilg",
+      "variant": 6
+    },
+    {
+      "axes": {
+        "expertise": "practitioner",
+        "personality": "impatient",
+        "tone": "chat_message"
+      },
+      "digest": "568e2fe18aa5da3bd93f69bb1415502b9e2eb644ed1f5f391db07ee92a3a0314",
+      "path": "ux-heuristics/task_ux-heuristics_7cuhu02j",
+      "proposal_id": "asset-console-choice",
+      "reason_code": null,
+      "status": "retained",
+      "task_name": "task_ux-heuristics_7cuhu02j",
+      "variant": 7
+    },
+    {
+      "axes": {
+        "expertise": "expert",
+        "personality": "meticulous",
+        "tone": "first_person_ask"
+      },
+      "digest": "07da8723b799f16baf48f6600107c5d755a3944c911dec6b94a3167b2dc15b11",
+      "path": "ux-heuristics/task_ux-heuristics_733qqgvc",
+      "proposal_id": "field-mobile-navigation",
+      "reason_code": null,
+      "status": "retained",
+      "task_name": "task_ux-heuristics_733qqgvc",
+      "variant": 8
+    },
+    {
+      "axes": {
+        "expertise": "practitioner",
+        "personality": "skeptical",
+        "tone": "first_person_ask"
+      },
+      "digest": "150e691eb79948ad57313ddf13d3c9667dfa19b9e8aadab4d16c2db18ea0f85a",
+      "path": "ux-heuristics/task_ux-heuristics_3eib4yf7",
+      "proposal_id": "arabic-ticket-layout",
+      "reason_code": null,
+      "status": "retained",
+      "task_name": "task_ux-heuristics_3eib4yf7",
+      "variant": 9
+    },
+    {
+      "axes": {
+        "expertise": "practitioner",
+        "personality": "impatient",
+        "tone": "imperative_brief"
+      },
+      "digest": "03c6efe4d99a17e545c359d2cd0abea38acb233a9b93d81402782ddf55dbcc55",
+      "path": "top-design/task_top-design_pq1wdtt7",
+      "proposal_id": "kiln-hero",
+      "reason_code": null,
+      "status": "retained",
+      "task_name": "task_top-design_pq1wdtt7",
+      "variant": 0
+    },
+    {
+      "axes": {
+        "expertise": "practitioner",
+        "personality": "terse",
+        "tone": "imperative_brief"
+      },
+      "digest": "c7c6d703ea6388deddabcd6238fa12ca6ec4dafc5007b7f7a2357bf16ae55c21",
+      "path": "top-design/task_top-design_ke50or1y",
+      "proposal_id": "architecture-case-study",
+      "reason_code": null,
+      "status": "retained",
+      "task_name": "task_top-design_ke50or1y",
+      "variant": 1
+    },
+    {
+      "axes": {
+        "expertise": "practitioner",
+        "personality": "meticulous",
+        "tone": "first_person_ask"
+      },
+      "digest": "ff8e873d535469cdc00e0eae74832c40f148fda3c79a52710c58d0c5759c0078",
+      "path": "top-design/task_top-design_k06xhu8g",
+      "proposal_id": "festival-opening",
+      "reason_code": null,
+      "status": "retained",
+      "task_name": "task_top-design_k06xhu8g",
+      "variant": 2
+    },
+    {
+      "axes": {
+        "expertise": "expert",
+        "personality": "meticulous",
+        "tone": "example_driven"
+      },
+      "digest": "342d783385667d8328e2c1858a4a1bedd4d02c50b4f488054fbf1e5d2ca032a9",
+      "path": "top-design/task_top-design_m96vno0m",
+      "proposal_id": "river-story-scroll",
+      "reason_code": null,
+      "status": "retained",
+      "task_name": "task_top-design_m96vno0m",
+      "variant": 3
+    },
+    {
+      "axes": {
+        "expertise": "novice",
+        "personality": "meticulous",
+        "tone": "first_person_ask"
+      },
+      "digest": "3409b60139e6579161ae268a6cd3fbfa3eb385b628d7f3d43b67f2993bde7457",
+      "path": "top-design/task_top-design_f2u61kaf",
+      "proposal_id": "photobook-gallery",
+      "reason_code": null,
+      "status": "retained",
+      "task_name": "task_top-design_f2u61kaf",
+      "variant": 4
+    },
+    {
+      "axes": {
+        "expertise": "novice",
+        "personality": "impatient",
+        "tone": "chat_message"
+      },
+      "digest": "fe1acff82da7e967aca89b8dc2353d53445761a376290b0b47b0c7358b3f2f18",
+      "path": "top-design/task_top-design_a2ubv0e0",
+      "proposal_id": "archive-color-system",
+      "reason_code": null,
+      "status": "retained",
+      "task_name": "task_top-design_a2ubv0e0",
+      "variant": 5
+    },
+    {
+      "axes": {
+        "expertise": "practitioner",
+        "personality": "skeptical",
+        "tone": "chat_message"
+      },
+      "digest": "6f517ae3833d816bc41ad3549041da7853883054d2b3b05f8abd612bcc64986c",
+      "path": "top-design/task_top-design_ubvjkglu",
+      "proposal_id": "catalog-font-loading",
+      "reason_code": null,
+      "status": "retained",
+      "task_name": "task_top-design_ubvjkglu",
+      "variant": 6
+    },
+    {
+      "axes": {
+        "expertise": "expert",
+        "personality": "meticulous",
+        "tone": "chat_message"
+      },
+      "digest": "d339e644dee00ea87609bb687eea863027f88c082cb69cf11fa802e324bb3813",
+      "path": "top-design/task_top-design_apjzx7gp",
+      "proposal_id": "exhibition-image-loading",
+      "reason_code": null,
+      "status": "retained",
+      "task_name": "task_top-design_apjzx7gp",
+      "variant": 7
+    },
+    {
+      "axes": {
+        "expertise": "expert",
+        "personality": "skeptical",
+        "tone": "context_dump"
+      },
+      "digest": "584e1a47d86f6eeb20eff856282cbf3d98dcb7af9a67b0d40759d979085fba89",
+      "path": "top-design/task_top-design_inxtw7jq",
+      "proposal_id": "product-launch-audit",
+      "reason_code": null,
+      "status": "retained",
+      "task_name": "task_top-design_inxtw7jq",
+      "variant": 8
+    },
+    {
+      "axes": {
+        "expertise": "practitioner",
+        "personality": "meticulous",
+        "tone": "chat_message"
+      },
+      "digest": "9dafd6f1db442eb479a28c798be3e68c477a177a601b33a11725121e40b5d715",
+      "path": "top-design/task_top-design_sbb74bfd",
+      "proposal_id": "museum-concept-choice",
+      "reason_code": null,
+      "status": "retained",
+      "task_name": "task_top-design_sbb74bfd",
+      "variant": 9
+    }
+  ],
+  "schema_version": "2.0"
+}

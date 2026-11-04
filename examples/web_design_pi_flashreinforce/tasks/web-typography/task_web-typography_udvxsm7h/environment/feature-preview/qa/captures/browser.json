@@ -1,0 +1,22 @@
+{
+  "engine": "Chromium",
+  "version": "141.0.7390.37",
+  "platform": "linux",
+  "captures": [
+    "desktop",
+    "phone",
+    "desktop-zoom"
+  ],
+  "zoomMethod": "chrome.tabs.setZoom / chrome.tabs.getZoom",
+  "viewportSet": {
+    "desktop": [
+      1440,
+      1000
+    ],
+    "phone": [
+      390,
+      844
+    ]
+  },
+  "scope": "Linux Chromium only"
+}

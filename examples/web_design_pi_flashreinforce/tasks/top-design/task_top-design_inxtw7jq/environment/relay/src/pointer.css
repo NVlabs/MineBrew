@@ -1,0 +1,6 @@
+@media (pointer:fine) {
+  html, body, a, button, input { cursor: none; }
+  #pointer { position:fixed; top:0; left:0; z-index:1000; pointer-events:none; }
+  #pointer span { display:block; width:18px; height:18px; border:1px solid var(--accent); border-radius:50%; transform:translate(-50%,-50%); }
+}
+@media (pointer:coarse) { #pointer { display:none; } }

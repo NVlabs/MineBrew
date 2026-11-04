@@ -1,0 +1,288 @@
+{
+  "origin": "2026-10-21T12:00:00Z",
+  "destination": "Travel SSD",
+  "events": [
+    {
+      "id": "C01",
+      "t": 0,
+      "kind": "sample",
+      "used_percent": 70
+    },
+    {
+      "id": "C02",
+      "t": 10,
+      "kind": "sample",
+      "used_percent": 94
+    },
+    {
+      "id": "C02i",
+      "t": 11,
+      "kind": "ignore"
+    },
+    {
+      "id": "C03",
+      "t": 20,
+      "kind": "sample",
+      "used_percent": 94
+    },
+    {
+      "id": "C03i",
+      "t": 21,
+      "kind": "ignore"
+    },
+    {
+      "id": "C04",
+      "t": 30,
+      "kind": "sample",
+      "used_percent": 94
+    },
+    {
+      "id": "C04i",
+      "t": 31,
+      "kind": "ignore"
+    },
+    {
+      "id": "C05",
+      "t": 40,
+      "kind": "sample",
+      "used_percent": 94
+    },
+    {
+      "id": "C05i",
+      "t": 41,
+      "kind": "ignore"
+    },
+    {
+      "id": "C06",
+      "t": 50,
+      "kind": "sample",
+      "used_percent": 94
+    },
+    {
+      "id": "C06i",
+      "t": 51,
+      "kind": "ignore"
+    },
+    {
+      "id": "C07",
+      "t": 60,
+      "kind": "sample",
+      "used_percent": 94
+    },
+    {
+      "id": "C07i",
+      "t": 61,
+      "kind": "ignore"
+    },
+    {
+      "id": "C08",
+      "t": 70,
+      "kind": "sample",
+      "used_percent": 94
+    },
+    {
+      "id": "C08i",
+      "t": 71,
+      "kind": "ignore"
+    },
+    {
+      "id": "C09",
+      "t": 80,
+      "kind": "sample",
+      "used_percent": 94
+    },
+    {
+      "id": "C09i",
+      "t": 81,
+      "kind": "ignore"
+    },
+    {
+      "id": "C10",
+      "t": 90,
+      "kind": "sample",
+      "used_percent": 94
+    },
+    {
+      "id": "C10i",
+      "t": 91,
+      "kind": "ignore"
+    },
+    {
+      "id": "C11",
+      "t": 100,
+      "kind": "sample",
+      "used_percent": 94
+    },
+    {
+      "id": "C11i",
+      "t": 101,
+      "kind": "ignore"
+    },
+    {
+      "id": "C12",
+      "t": 110,
+      "kind": "sample",
+      "used_percent": 94
+    },
+    {
+      "id": "C12i",
+      "t": 111,
+      "kind": "ignore"
+    },
+    {
+      "id": "C13",
+      "t": 120,
+      "kind": "sample",
+      "used_percent": 94
+    },
+    {
+      "id": "C13i",
+      "t": 121,
+      "kind": "ignore"
+    },
+    {
+      "id": "C14",
+      "t": 130,
+      "kind": "sample",
+      "used_percent": 94
+    },
+    {
+      "id": "C14i",
+      "t": 131,
+      "kind": "ignore"
+    },
+    {
+      "id": "C15",
+      "t": 140,
+      "kind": "sample",
+      "used_percent": 94
+    },
+    {
+      "id": "C15i",
+      "t": 141,
+      "kind": "ignore"
+    },
+    {
+      "id": "C16",
+      "t": 150,
+      "kind": "sample",
+      "used_percent": 94
+    },
+    {
+      "id": "C16i",
+      "t": 151,
+      "kind": "ignore"
+    },
+    {
+      "id": "C17",
+      "t": 160,
+      "kind": "sample",
+      "used_percent": 94
+    },
+    {
+      "id": "C17i",
+      "t": 161,
+      "kind": "ignore"
+    },
+    {
+      "id": "C18",
+      "t": 170,
+      "kind": "sample",
+      "used_percent": 94
+    },
+    {
+      "id": "C18i",
+      "t": 171,
+      "kind": "ignore"
+    },
+    {
+      "id": "C19",
+      "t": 180,
+      "kind": "sample",
+      "used_percent": 94
+    },
+    {
+      "id": "C19i",
+      "t": 181,
+      "kind": "ignore"
+    },
+    {
+      "id": "C20",
+      "t": 190,
+      "kind": "sample",
+      "used_percent": 94
+    },
+    {
+      "id": "C20i",
+      "t": 191,
+      "kind": "ignore"
+    },
+    {
+      "id": "C21",
+      "t": 200,
+      "kind": "sample",
+      "used_percent": 94
+    },
+    {
+      "id": "C21i",
+      "t": 201,
+      "kind": "ignore"
+    },
+    {
+      "id": "C22",
+      "t": 210,
+      "kind": "sample",
+      "used_percent": 94
+    },
+    {
+      "id": "C22i",
+      "t": 211,
+      "kind": "ignore"
+    },
+    {
+      "id": "C23",
+      "t": 220,
+      "kind": "sample",
+      "used_percent": 94
+    },
+    {
+      "id": "C23i",
+      "t": 221,
+      "kind": "ignore"
+    },
+    {
+      "id": "C24",
+      "t": 230,
+      "kind": "sample",
+      "used_percent": 94
+    },
+    {
+      "id": "C24i",
+      "t": 231,
+      "kind": "ignore"
+    },
+    {
+      "id": "C25",
+      "t": 240,
+      "kind": "sample",
+      "used_percent": 94
+    },
+    {
+      "id": "C25i",
+      "t": 241,
+      "kind": "ignore"
+    },
+    {
+      "id": "C26",
+      "t": 260,
+      "kind": "sample",
+      "used_percent": 60
+    },
+    {
+      "id": "C27",
+      "t": 280,
+      "kind": "sample",
+      "used_percent": 94
+    }
+  ]
+}

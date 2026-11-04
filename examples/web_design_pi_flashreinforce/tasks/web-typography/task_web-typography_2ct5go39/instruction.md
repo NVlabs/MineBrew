@@ -1,0 +1,3 @@
+Can you make our longer history articles comfortable to finish on a phone and a laptop? Readers tell me they lose their place and give up halfway through. I’ve had a few quick touch-ups already, and I’m still hearing the same complaints, so please check the actual articles after the changes.
+
+The site is in /home/editor/alder-ward; `npm run preview` opens the local preview. Please keep all the article wording, links and photos, including the correction on the bridge piece. Keep our masthead and footer as they are, and use fonts already on this computer. I’d appreciate a brief account of what changed and how it held up when you checked it.

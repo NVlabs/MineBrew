@@ -1,0 +1,54 @@
+.story {
+  min-width: 0;
+  max-width: 56ch;
+  margin-inline: auto;
+  font-family: "Liberation Serif", Georgia, serif;
+  font-size: 1.125rem;
+  line-height: 1.6;
+  color: #29352f;
+}
+.story h1, .story h2, .story h3 {
+  font-family: "Liberation Serif", Georgia, serif;
+  line-height: 1.2;
+  text-wrap: balance;
+  margin: 1.5em 0 .5em;
+}
+.story h1 {
+  font-size: clamp(1.75rem, 1.3rem + 1.8vw, 2.625rem);
+  margin-top: 0;
+}
+.story h2 { font-size: 1.5em; }
+.story h3 { font-size: 1.25em; }
+.story p { margin: 0 0 1em; }
+.story p + p { margin-top: 1.3em; }
+.story .byline {
+  font: 13px/1.5 Arial, sans-serif;
+  color: #59655e;
+  margin: 0 0 1.5rem;
+}
+.story ul, .story ol {
+  padding-left: 1.5em;
+  margin: 1em 0 1.5em;
+}
+.story li { margin-bottom: .5em; }
+.story blockquote {
+  margin: 1.5em 0;
+  border-left: 3px solid #9caf9c;
+  padding-left: 1em;
+  font-style: italic;
+}
+.story blockquote p { margin: 0; }
+.story a { color: #205f50; text-decoration: underline; text-underline-offset: .12em; }
+.story a:hover { color: #163f35; }
+.story figure { margin: 1.5em 0; }
+.story img { display: block; width: 100%; max-width: 550px; height: auto; }
+.story figcaption { font: 12px/1.4 Arial, sans-serif; color: #59655e; margin-top: .5em; }
+.story .correction {
+  font: inherit;
+  color: inherit;
+  background: #eef2e7;
+  border: 1px solid #9caf9c;
+  padding: 1em;
+  margin: 1.5em 0;
+}
+.story .correction p { margin: 0; }

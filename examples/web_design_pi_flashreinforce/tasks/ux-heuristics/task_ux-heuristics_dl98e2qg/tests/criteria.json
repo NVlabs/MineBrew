@@ -1,0 +1,4934 @@
+{
+  "uxheuristicsframework": [
+    "other"
+  ],
+  "coreprinciple": [
+    "other"
+  ],
+  "scoring": [
+    "other"
+  ],
+  "krugsusabilityprinciples": [
+    "krug",
+    "other"
+  ],
+  "1dontmakemethink": [
+    "krug"
+  ],
+  "dontmakemethink": [
+    "krug"
+  ],
+  "clevernameslosetoclearnameseverytime": [
+    "krug"
+  ],
+  "marketingspeakcreatesfrictionplainlanguageremovesit": [
+    "krug"
+  ],
+  "unfamiliarcategoriesforceuserstostopandinterpret": [
+    "krug"
+  ],
+  "ambiguouslinksandbuttonscausehesitation": [
+    "krug"
+  ],
+  "context": [
+    "conflicts",
+    "krug"
+  ],
+  "navigationlabels": [
+    "krug"
+  ],
+  "ctas": [
+    "krug"
+  ],
+  "errorstates": [
+    "krug"
+  ],
+  "actionorientedbuttonsverbnouncreateaccountdownloadreport": [
+    "krug"
+  ],
+  "avoidjargonsavenotpersistremovenotdisassociate": [
+    "krug"
+  ],
+  "ifalabelneedsexplanationsimplifythelabel": [
+    "krug"
+  ],
+  "2itdoesntmatterhowmanyclicks": [
+    "krug"
+  ],
+  "itdoesntmatterhowmanyclicks": [
+    "krug"
+  ],
+  "eachclickshouldbepainlessobviousandconfidencebuilding": [
+    "krug"
+  ],
+  "threemindlessclicksbeatoneclickthatrequiresdeliberation": [
+    "krug"
+  ],
+  "shallownavwithclearlabelsbeatsdeepnavwithvagueones": [
+    "krug"
+  ],
+  "checkoutflows": [
+    "krug"
+  ],
+  "settings": [
+    "culture",
+    "krug"
+  ],
+  "onboarding": [
+    "krug"
+  ],
+  "progressindicatorsstep2of4shippingdetails": [
+    "krug"
+  ],
+  "confirmationsateachstepgreatyouremailisverifiednowletssetupyourprofile": [
+    "krug"
+  ],
+  "clearlinktextviewallrunningshoesnotclickhere": [
+    "krug"
+  ],
+  "3getridofhalfthewords": [
+    "krug"
+  ],
+  "getridofhalfthewords": [
+    "krug"
+  ],
+  "happytalkwelcometoourwebsitewastesspace": [
+    "krug"
+  ],
+  "instructionsnobodyreadsshouldberemoved": [
+    "krug"
+  ],
+  "pleaseandkindlyandpolitefluffaddnoise": [
+    "krug"
+  ],
+  "shorterpagesmeanlessscrollingandfasterscanning": [
+    "krug"
+  ],
+  "landingpages": [
+    "krug"
+  ],
+  "errormessages": [
+    "krug"
+  ],
+  "emptystates": [
+    "krug"
+  ],
+  "beforepleasekindlynotethatyouwillneedtoenteryourpasswordinordertoproceedtothenextstepafterenteryourpasswordtocontinue": [
+    "krug"
+  ],
+  "beforewevereceivedyourmessageandwillgetbacktoyouassoonaspossibleaftermessagesentwellreplywithin24hours": [
+    "krug"
+  ],
+  "4thetrunktest": [
+    "krug"
+  ],
+  "thetrunktest": [
+    "krug"
+  ],
+  "nielsens10usabilityheuristics": [
+    "other"
+  ],
+  "1visibilityofsystemstatus": [
+    "n1"
+  ],
+  "visibilityofsystemstatus": [
+    "n1"
+  ],
+  "nielsen1": [
+    "n1"
+  ],
+  "nielsen1visibilityofsystemstatus": [
+    "n1"
+  ],
+  "nielsenheuristic1": [
+    "n1"
+  ],
+  "nielsenheuristic1visibilityofsystemstatus": [
+    "n1"
+  ],
+  "nielsenh1": [
+    "n1"
+  ],
+  "nielsenh1visibilityofsystemstatus": [
+    "n1"
+  ],
+  "h1": [
+    "n1"
+  ],
+  "h1visibilityofsystemstatus": [
+    "n1"
+  ],
+  "1": [
+    "n1",
+    "other"
+  ],
+  "2matchbetweensystemandrealworld": [
+    "n2"
+  ],
+  "matchbetweensystemandrealworld": [
+    "n2"
+  ],
+  "nielsen2": [
+    "n2"
+  ],
+  "nielsen2matchbetweensystemandrealworld": [
+    "n2"
+  ],
+  "nielsenheuristic2": [
+    "n2"
+  ],
+  "nielsenheuristic2matchbetweensystemandrealworld": [
+    "n2"
+  ],
+  "nielsenh2": [
+    "n2"
+  ],
+  "nielsenh2matchbetweensystemandrealworld": [
+    "n2"
+  ],
+  "h2": [
+    "n2"
+  ],
+  "h2matchbetweensystemandrealworld": [
+    "n2"
+  ],
+  "2": [
+    "n2",
+    "other"
+  ],
+  "3usercontrolandfreedom": [
+    "n3"
+  ],
+  "usercontrolandfreedom": [
+    "n3"
+  ],
+  "nielsen3": [
+    "n3"
+  ],
+  "nielsen3usercontrolandfreedom": [
+    "n3"
+  ],
+  "nielsenheuristic3": [
+    "n3"
+  ],
+  "nielsenheuristic3usercontrolandfreedom": [
+    "n3"
+  ],
+  "nielsenh3": [
+    "n3"
+  ],
+  "nielsenh3usercontrolandfreedom": [
+    "n3"
+  ],
+  "h3": [
+    "n3"
+  ],
+  "h3usercontrolandfreedom": [
+    "n3"
+  ],
+  "3": [
+    "n3",
+    "other"
+  ],
+  "4consistencyandstandards": [
+    "n4"
+  ],
+  "consistencyandstandards": [
+    "n4"
+  ],
+  "nielsen4": [
+    "n4"
+  ],
+  "nielsen4consistencyandstandards": [
+    "n4"
+  ],
+  "nielsenheuristic4": [
+    "n4"
+  ],
+  "nielsenheuristic4consistencyandstandards": [
+    "n4"
+  ],
+  "nielsenh4": [
+    "n4"
+  ],
+  "nielsenh4consistencyandstandards": [
+    "n4"
+  ],
+  "h4": [
+    "n4"
+  ],
+  "h4consistencyandstandards": [
+    "n4"
+  ],
+  "4": [
+    "n4",
+    "other"
+  ],
+  "5errorprevention": [
+    "n5"
+  ],
+  "errorprevention": [
+    "n5"
+  ],
+  "nielsen5": [
+    "n5"
+  ],
+  "nielsen5errorprevention": [
+    "n5"
+  ],
+  "nielsenheuristic5": [
+    "n5"
+  ],
+  "nielsenheuristic5errorprevention": [
+    "n5"
+  ],
+  "nielsenh5": [
+    "n5"
+  ],
+  "nielsenh5errorprevention": [
+    "n5"
+  ],
+  "h5": [
+    "n5"
+  ],
+  "h5errorprevention": [
+    "n5"
+  ],
+  "5": [
+    "n5",
+    "other"
+  ],
+  "6recognitionratherthanrecall": [
+    "n6"
+  ],
+  "recognitionratherthanrecall": [
+    "n6"
+  ],
+  "nielsen6": [
+    "n6"
+  ],
+  "nielsen6recognitionratherthanrecall": [
+    "n6"
+  ],
+  "nielsenheuristic6": [
+    "n6"
+  ],
+  "nielsenheuristic6recognitionratherthanrecall": [
+    "n6"
+  ],
+  "nielsenh6": [
+    "n6"
+  ],
+  "nielsenh6recognitionratherthanrecall": [
+    "n6"
+  ],
+  "h6": [
+    "n6"
+  ],
+  "h6recognitionratherthanrecall": [
+    "n6"
+  ],
+  "6": [
+    "n6"
+  ],
+  "7flexibilityandefficiencyofuse": [
+    "n7"
+  ],
+  "flexibilityandefficiencyofuse": [
+    "n7"
+  ],
+  "nielsen7": [
+    "n7"
+  ],
+  "nielsen7flexibilityandefficiencyofuse": [
+    "n7"
+  ],
+  "nielsenheuristic7": [
+    "n7"
+  ],
+  "nielsenheuristic7flexibilityandefficiencyofuse": [
+    "n7"
+  ],
+  "nielsenh7": [
+    "n7"
+  ],
+  "nielsenh7flexibilityandefficiencyofuse": [
+    "n7"
+  ],
+  "h7": [
+    "n7"
+  ],
+  "h7flexibilityandefficiencyofuse": [
+    "n7"
+  ],
+  "7": [
+    "n7"
+  ],
+  "8aestheticandminimalistdesign": [
+    "n8"
+  ],
+  "aestheticandminimalistdesign": [
+    "n8"
+  ],
+  "nielsen8": [
+    "n8"
+  ],
+  "nielsen8aestheticandminimalistdesign": [
+    "n8"
+  ],
+  "nielsenheuristic8": [
+    "n8"
+  ],
+  "nielsenheuristic8aestheticandminimalistdesign": [
+    "n8"
+  ],
+  "nielsenh8": [
+    "n8"
+  ],
+  "nielsenh8aestheticandminimalistdesign": [
+    "n8"
+  ],
+  "h8": [
+    "n8"
+  ],
+  "h8aestheticandminimalistdesign": [
+    "n8"
+  ],
+  "8": [
+    "n8"
+  ],
+  "9helpusersrecognizediagnoseandrecoverfromerrors": [
+    "n9"
+  ],
+  "helpusersrecognizediagnoseandrecoverfromerrors": [
+    "n9"
+  ],
+  "nielsen9": [
+    "n9"
+  ],
+  "nielsen9helpusersrecognizediagnoseandrecoverfromerrors": [
+    "n9"
+  ],
+  "nielsenheuristic9": [
+    "n9"
+  ],
+  "nielsenheuristic9helpusersrecognizediagnoseandrecoverfromerrors": [
+    "n9"
+  ],
+  "nielsenh9": [
+    "n9"
+  ],
+  "nielsenh9helpusersrecognizediagnoseandrecoverfromerrors": [
+    "n9"
+  ],
+  "h9": [
+    "n9"
+  ],
+  "h9helpusersrecognizediagnoseandrecoverfromerrors": [
+    "n9"
+  ],
+  "9": [
+    "n9"
+  ],
+  "10helpanddocumentation": [
+    "n10"
+  ],
+  "helpanddocumentation": [
+    "n10"
+  ],
+  "nielsen10": [
+    "n10"
+  ],
+  "nielsen10helpanddocumentation": [
+    "n10"
+  ],
+  "nielsenheuristic10": [
+    "n10"
+  ],
+  "nielsenheuristic10helpanddocumentation": [
+    "n10"
+  ],
+  "nielsenh10": [
+    "n10"
+  ],
+  "nielsenh10helpanddocumentation": [
+    "n10"
+  ],
+  "h10": [
+    "n10"
+  ],
+  "h10helpanddocumentation": [
+    "n10"
+  ],
+  "10": [
+    "n10"
+  ],
+  "severityratingscale": [
+    "other"
+  ],
+  "severity": [
+    "other"
+  ],
+  "0": [
+    "other"
+  ],
+  "commonmistakes": [
+    "other"
+  ],
+  "mistake": [
+    "other"
+  ],
+  "mysterymeatnavigation": [
+    "other"
+  ],
+  "toomanychoices": [
+    "other"
+  ],
+  "noyouarehereindicator": [
+    "other"
+  ],
+  "noinlinevalidation": [
+    "other"
+  ],
+  "unclearrequiredfields": [
+    "other"
+  ],
+  "walloftext": [
+    "other"
+  ],
+  "jargoninlabels": [
+    "other"
+  ],
+  "noloadingindicators": [
+    "other"
+  ],
+  "tinytaptargets": [
+    "krug",
+    "other"
+  ],
+  "hoveronlyinformation": [
+    "other"
+  ],
+  "noundo": [
+    "n3",
+    "other"
+  ],
+  "poorerrormessages": [
+    "other"
+  ],
+  "lowcontrasttext": [
+    "other"
+  ],
+  "inconsistentnavlocation": [
+    "other"
+  ],
+  "brokenbackbutton": [
+    "n3",
+    "other"
+  ],
+  "quickdiagnostic": [
+    "other"
+  ],
+  "question": [
+    "krug",
+    "other"
+  ],
+  "canitellwhatsitepagethisisimmediately": [
+    "other"
+  ],
+  "isthemainactionobvious": [
+    "other"
+  ],
+  "isthenavigationclear": [
+    "other"
+  ],
+  "canifindthesearch": [
+    "other"
+  ],
+  "doesthesystemshowwhatshappening": [
+    "other"
+  ],
+  "areerrormessageshelpful": [
+    "other"
+  ],
+  "canusersundoorgoback": [
+    "other"
+  ],
+  "doesitworkwithouthover": [
+    "other"
+  ],
+  "areallinteractiveelementslabeled": [
+    "other"
+  ],
+  "doesanythingmakemestopandthinkhuh": [
+    "other"
+  ],
+  "heuristicconflicts": [
+    "other"
+  ],
+  "simplicityvsflexibilityuseprogressivedisclosure": [
+    "other"
+  ],
+  "consistencyvscontextconsistentpatternscontextualprominence": [
+    "other"
+  ],
+  "efficiencyvserrorpreventionpreferundooverconfirmationdialogs": [
+    "other"
+  ],
+  "discoverabilityvsminimalismprimaryactionsvisiblesecondaryhidden": [
+    "other"
+  ],
+  "darkpatternsrecognition": [
+    "other"
+  ],
+  "whentouseeachmethod": [
+    "other"
+  ],
+  "method": [
+    "other"
+  ],
+  "heuristicevaluation": [
+    "other"
+  ],
+  "usertesting": [
+    "other"
+  ],
+  "abtesting": [
+    "other"
+  ],
+  "analyticsreview": [
+    "other"
+  ],
+  "furtherreading": [
+    "other"
+  ],
+  "dontmakemethinkrevisitedhttpswwwamazoncomdontmakethinkrevisitedusabilitydp0321965515tagwondelai0020bystevekrug": [
+    "other"
+  ],
+  "rocketsurgerymadeeasyhttpswwwamazoncomrocketsurgerymadeeasyyourselfdp0321657292tagwondelai0020bystevekrugdiyusabilitytesting": [
+    "other"
+  ],
+  "10usabilityheuristicsforuserinterfacedesignhttpswwwnngroupcomarticlestenusabilityheuristicsbyjakobnielsennielsennormangroup": [
+    "other"
+  ],
+  "abouttheauthor": [
+    "other"
+  ],
+  "resolvingheuristicconflicts": [
+    "conflicts"
+  ],
+  "thenatureofconflicts": [
+    "conflicts"
+  ],
+  "simplicityvspower": [
+    "conflicts"
+  ],
+  "consistencyvsoptimalforcontext": [
+    "conflicts"
+  ],
+  "efficiencyvserrorprevention": [
+    "conflicts"
+  ],
+  "usercontrolvsguidance": [
+    "conflicts"
+  ],
+  "discoverabilityvscleaninterface": [
+    "conflicts"
+  ],
+  "majorheuristicconflicts": [
+    "conflicts"
+  ],
+  "1simplicityvsflexibility": [
+    "conflicts"
+  ],
+  "simplicityvsflexibility": [
+    "conflicts"
+  ],
+  "keepitsimplekrugnielsen": [
+    "conflicts"
+  ],
+  "supportusercontrolandfreedomnielsen3": [
+    "conflicts"
+  ],
+  "flexibilityandefficiencyofusenielsen7": [
+    "conflicts"
+  ],
+  "simplefewoptionsquickediting": [
+    "conflicts"
+  ],
+  "flexiblemanycontrolsprofessionalresults": [
+    "conflicts"
+  ],
+  "factor": [
+    "conflicts"
+  ],
+  "userexpertise": [
+    "conflicts"
+  ],
+  "taskfrequency": [
+    "conflicts"
+  ],
+  "consequencesoferror": [
+    "conflicts"
+  ],
+  "timepressure": [
+    "conflicts"
+  ],
+  "progressivedisclosuresimpledefaultpowerunderneath": [
+    "conflicts"
+  ],
+  "personasbasedmodesbasicadvanced": [
+    "conflicts"
+  ],
+  "contextualfeaturesshowwhenrelevant": [
+    "conflicts"
+  ],
+  "2consistencyvscontextoptimization": [
+    "conflicts"
+  ],
+  "consistencyvscontextoptimization": [
+    "conflicts"
+  ],
+  "consistencyandstandardsnielsen4": [
+    "conflicts"
+  ],
+  "matchbetweensystemandrealworldnielsen2": [
+    "conflicts"
+  ],
+  "consistentreddeletebuttoneverywhere": [
+    "conflicts"
+  ],
+  "contextoptimizedprominentdeleteforitemsthatshouldbedeletedhiddenforcriticaldata": [
+    "conflicts"
+  ],
+  "userbasediversity": [
+    "conflicts"
+  ],
+  "learningcurveconcern": [
+    "conflicts"
+  ],
+  "actionfrequency": [
+    "conflicts"
+  ],
+  "mentalmodelstrength": [
+    "conflicts"
+  ],
+  "consistentpatternscontextualprominence": [
+    "conflicts"
+  ],
+  "sameactionsdifferentemphasis": [
+    "conflicts"
+  ],
+  "gradualintroductionofcontextualvariations": [
+    "conflicts"
+  ],
+  "3efficiencyvserrorprevention": [
+    "conflicts"
+  ],
+  "errorpreventionnielsen5": [
+    "conflicts"
+  ],
+  "errorpreventionconfirmationateverystep": [
+    "conflicts"
+  ],
+  "efficiencyoneclickpurchase": [
+    "conflicts"
+  ],
+  "reversibility": [
+    "conflicts"
+  ],
+  "costoferror": [
+    "conflicts"
+  ],
+  "userfamiliarity": [
+    "conflicts"
+  ],
+  "frequency": [
+    "conflicts"
+  ],
+  "undoinsteadofconfirmefficientsafe": [
+    "conflicts"
+  ],
+  "confidencebasedfrictionaddstepsforriskyactions": [
+    "conflicts"
+  ],
+  "usercontrolledsafetylevel": [
+    "conflicts"
+  ],
+  "4discoverabilityvscleaninterface": [
+    "conflicts"
+  ],
+  "recognitionratherthanrecallnielsen6": [
+    "conflicts"
+  ],
+  "aestheticandminimalistdesignnielsen8": [
+    "conflicts"
+  ],
+  "discoverableshowalloptionsvisibly": [
+    "conflicts"
+  ],
+  "cleanhidefeaturesuntilneeded": [
+    "conflicts"
+  ],
+  "featurefrequency": [
+    "conflicts"
+  ],
+  "taskcomplexity": [
+    "conflicts"
+  ],
+  "screenrealestate": [
+    "conflicts"
+  ],
+  "primaryactionsvisiblesecondaryinmenus": [
+    "conflicts"
+  ],
+  "progressivedisclosure": [
+    "conflicts",
+    "n7",
+    "n8"
+  ],
+  "contextualmenus": [
+    "conflicts"
+  ],
+  "searchcommandpalettesforpowerusers": [
+    "conflicts"
+  ],
+  "5guidancevsusercontrol": [
+    "conflicts"
+  ],
+  "guidancevsusercontrol": [
+    "conflicts"
+  ],
+  "helpusersavoiderrors": [
+    "conflicts"
+  ],
+  "respectuserautonomy": [
+    "conflicts"
+  ],
+  "guidancepreventsubmissionuntilvalid": [
+    "conflicts"
+  ],
+  "controlletuserssubmitandseewhathappens": [
+    "conflicts"
+  ],
+  "errorrecovery": [
+    "conflicts",
+    "n9"
+  ],
+  "systemtolerance": [
+    "conflicts"
+  ],
+  "userfrustrationwithrestrictions": [
+    "conflicts"
+  ],
+  "inlineguidancenotblocking": [
+    "conflicts"
+  ],
+  "warningsvsblockers": [
+    "conflicts"
+  ],
+  "areyousureratherthanyoucant": [
+    "conflicts"
+  ],
+  "resolutionframework": [
+    "conflicts"
+  ],
+  "step1identifytheconflict": [
+    "conflicts"
+  ],
+  "whichprinciplesaysdoa": [
+    "conflicts"
+  ],
+  "whichprinciplesaysdob": [
+    "conflicts"
+  ],
+  "whycantwefullysatisfyboth": [
+    "conflicts"
+  ],
+  "step2assessthecontext": [
+    "conflicts"
+  ],
+  "usertypenovicevsexpert": [
+    "conflicts"
+  ],
+  "taskcriticalitybrowsingvsfinancialtransaction": [
+    "conflicts"
+  ],
+  "frequencyonetimevsdaily": [
+    "conflicts"
+  ],
+  "reversibilitycantheyundo": [
+    "conflicts"
+  ],
+  "consequencewhathappensifwrong": [
+    "conflicts"
+  ],
+  "step3prioritizeforthiscontext": [
+    "conflicts"
+  ],
+  "criticaldatairreversible": [
+    "conflicts"
+  ],
+  "frequentactionslowstakes": [
+    "conflicts"
+  ],
+  "newusersunfamiliardomain": [
+    "conflicts"
+  ],
+  "expertusersfamiliardomain": [
+    "conflicts"
+  ],
+  "limitedscreenfocusedtask": [
+    "conflicts"
+  ],
+  "learninginterface": [
+    "conflicts"
+  ],
+  "step4designforbothwhenpossible": [
+    "conflicts"
+  ],
+  "conflict": [
+    "conflicts"
+  ],
+  "simplevspowerful": [
+    "conflicts"
+  ],
+  "efficientvssafe": [
+    "conflicts"
+  ],
+  "cleanvsdiscoverable": [
+    "conflicts"
+  ],
+  "consistentvsoptimal": [
+    "conflicts"
+  ],
+  "guidedvscontrolled": [
+    "conflicts"
+  ],
+  "step5testthetradeoff": [
+    "conflicts"
+  ],
+  "doesthechosenpriorityworkfortargetusers": [
+    "conflicts"
+  ],
+  "areedgecaseshandledacceptably": [
+    "conflicts"
+  ],
+  "dousersunderstandwhylimitationsexist": [
+    "conflicts"
+  ],
+  "commonconflictscenarios": [
+    "conflicts"
+  ],
+  "scenarioonboardingflow": [
+    "conflicts"
+  ],
+  "allowskipbutshowvalue": [
+    "conflicts"
+  ],
+  "defertocontextualmoments": [
+    "conflicts"
+  ],
+  "progressiveonboardingduringnaturaluse": [
+    "conflicts"
+  ],
+  "scenariomobilenavigation": [
+    "conflicts"
+  ],
+  "bottomnavigationfor35keyitems": [
+    "conflicts"
+  ],
+  "hamburgerforsecondaryitems": [
+    "conflicts"
+  ],
+  "tabbarhamburgerforprimarynavigation": [
+    "conflicts"
+  ],
+  "scenarioformvalidation": [
+    "conflicts"
+  ],
+  "validateonblurnotonkeystroke": [
+    "conflicts"
+  ],
+  "showerrorsinlinenotmodal": [
+    "conflicts"
+  ],
+  "allowsubmissionshowallerrors": [
+    "conflicts"
+  ],
+  "scenarioconfirmationdialogs": [
+    "conflicts"
+  ],
+  "confirmonlyirreversiblehighcostactions": [
+    "conflicts"
+  ],
+  "provideundoinsteadofconfirm": [
+    "conflicts"
+  ],
+  "useclearlanguageaboutconsequences": [
+    "conflicts"
+  ],
+  "scenariodefaultsettings": [
+    "conflicts"
+  ],
+  "smartdefaultsthatworkfor80": [
+    "conflicts"
+  ],
+  "easyaccesstochangesettings": [
+    "conflicts"
+  ],
+  "dontrequireconfigurationtostart": [
+    "conflicts"
+  ],
+  "decisiondocumentation": [
+    "conflicts"
+  ],
+  "designdecisionfeature": [
+    "conflicts"
+  ],
+  "usertypenoviceexpert": [
+    "conflicts"
+  ],
+  "taskcriticalcasual": [
+    "conflicts"
+  ],
+  "frequencydailyoccasional": [
+    "conflicts"
+  ],
+  "reversibilityyesno": [
+    "conflicts"
+  ],
+  "decision": [
+    "conflicts"
+  ],
+  "mitigation": [
+    "conflicts"
+  ],
+  "validation": [
+    "conflicts"
+  ],
+  "keyprinciples": [
+    "conflicts"
+  ],
+  "1contextisking": [
+    "conflicts"
+  ],
+  "contextisking": [
+    "conflicts"
+  ],
+  "2knowyourusers": [
+    "conflicts"
+  ],
+  "knowyourusers": [
+    "conflicts"
+  ],
+  "3designforbothwhenpossible": [
+    "conflicts"
+  ],
+  "designforbothwhenpossible": [
+    "conflicts"
+  ],
+  "4makeconscioustradeoffs": [
+    "conflicts"
+  ],
+  "makeconscioustradeoffs": [
+    "conflicts"
+  ],
+  "5documentdecisions": [
+    "conflicts"
+  ],
+  "documentdecisions": [
+    "conflicts"
+  ],
+  "6revisittradeoffs": [
+    "conflicts"
+  ],
+  "revisittradeoffs": [
+    "conflicts"
+  ],
+  "uxheuristicaudittemplate": [
+    "other"
+  ],
+  "auditinformation": [
+    "other"
+  ],
+  "severityscalereference": [
+    "other"
+  ],
+  "rating": [
+    "other"
+  ],
+  "heuristicchecklist": [
+    "other"
+  ],
+  "check": [
+    "n1",
+    "n10",
+    "n2",
+    "n3",
+    "n4",
+    "n5",
+    "n6",
+    "n7",
+    "n8",
+    "n9"
+  ],
+  "loadingstatesareshown": [
+    "n1"
+  ],
+  "actionsprovideimmediatefeedback": [
+    "n1"
+  ],
+  "errorsarecommunicatedclearly": [
+    "n1"
+  ],
+  "successisconfirmed": [
+    "n1"
+  ],
+  "progressisvisibleforlongtasks": [
+    "n1"
+  ],
+  "usesuserslanguagenotjargon": [
+    "n2"
+  ],
+  "iconsarerecognizable": [
+    "n2"
+  ],
+  "orderfollowsrealworldlogic": [
+    "n2"
+  ],
+  "metaphorsareappropriate": [
+    "n2"
+  ],
+  "termsareconsistentwithindustry": [
+    "n2"
+  ],
+  "undoisavailable": [
+    "n3"
+  ],
+  "cancelexitisalwaysaccessible": [
+    "n3"
+  ],
+  "backbuttonworksasexpected": [
+    "n3"
+  ],
+  "userscanskipoptionalsteps": [
+    "n3"
+  ],
+  "modalshaveclearcloseoptions": [
+    "n3"
+  ],
+  "sametermsforsameconcepts": [
+    "n4"
+  ],
+  "buttonslinksstyledconsistently": [
+    "n4"
+  ],
+  "followsplatformconventions": [
+    "n4"
+  ],
+  "layoutispredictable": [
+    "n4"
+  ],
+  "sameactionsworkthesameway": [
+    "n4"
+  ],
+  "destructiveactionsrequireconfirmation": [
+    "n5"
+  ],
+  "inlinevalidationpreventsbadsubmissions": [
+    "n5"
+  ],
+  "constrainedinputspreventerrors": [
+    "n5"
+  ],
+  "defaultsaresensible": [
+    "n5"
+  ],
+  "unsavedchangeswarningexists": [
+    "n5"
+  ],
+  "optionsarevisiblenothidden": [
+    "n6"
+  ],
+  "recentitemshistoryisaccessible": [
+    "n6"
+  ],
+  "iconshavelabels": [
+    "n6"
+  ],
+  "instructionsareincontext": [
+    "n6"
+  ],
+  "previousinputisremembered": [
+    "n6"
+  ],
+  "7flexibilityandefficiency": [
+    "n7"
+  ],
+  "flexibilityandefficiency": [
+    "n7"
+  ],
+  "nielsen7flexibilityandefficiency": [
+    "n7"
+  ],
+  "nielsenheuristic7flexibilityandefficiency": [
+    "n7"
+  ],
+  "nielsenh7flexibilityandefficiency": [
+    "n7"
+  ],
+  "h7flexibilityandefficiency": [
+    "n7"
+  ],
+  "keyboardshortcutsforpowerusers": [
+    "n7"
+  ],
+  "bulkactionsavailable": [
+    "n7"
+  ],
+  "customizationoptionsexist": [
+    "n7"
+  ],
+  "frequenttasksarequick": [
+    "n7"
+  ],
+  "advancedfeaturesdontclutterbasics": [
+    "n7"
+  ],
+  "onlyessentialinfoisshown": [
+    "n8"
+  ],
+  "visualhierarchyisclear": [
+    "n8"
+  ],
+  "whitespaceisusedeffectively": [
+    "n8"
+  ],
+  "nounnecessarydecoration": [
+    "n8"
+  ],
+  "primaryactionisobvious": [
+    "n8"
+  ],
+  "9errorrecovery": [
+    "n9"
+  ],
+  "nielsen9errorrecovery": [
+    "n9"
+  ],
+  "nielsenheuristic9errorrecovery": [
+    "n9"
+  ],
+  "nielsenh9errorrecovery": [
+    "n9"
+  ],
+  "h9errorrecovery": [
+    "n9"
+  ],
+  "errormessagesareinplainlanguage": [
+    "n9"
+  ],
+  "errorsexplainwhatwentwrong": [
+    "n9"
+  ],
+  "errorssuggesthowtofix": [
+    "n9"
+  ],
+  "userinputispreservedonerror": [
+    "n9"
+  ],
+  "errorlocationishighlighted": [
+    "n9"
+  ],
+  "helpissearchable": [
+    "n10"
+  ],
+  "contextualhelpisavailable": [
+    "n10"
+  ],
+  "documentationistaskfocused": [
+    "n10"
+  ],
+  "tooltipsexplainnonobviousfeatures": [
+    "n10"
+  ],
+  "supportisaccessible": [
+    "n10"
+  ],
+  "summary": [
+    "n10"
+  ],
+  "nielsensummary": [
+    "n10"
+  ],
+  "nielsen10summary": [
+    "n10"
+  ],
+  "nielsenheuristicsummary": [
+    "n10"
+  ],
+  "nielsenheuristic10summary": [
+    "n10"
+  ],
+  "nielsenhsummary": [
+    "n10"
+  ],
+  "nielsenh10summary": [
+    "n10"
+  ],
+  "hsummary": [
+    "n10"
+  ],
+  "h10summary": [
+    "n10"
+  ],
+  "10summary": [
+    "n10"
+  ],
+  "issuecountbyseverity": [
+    "other"
+  ],
+  "4catastrophic": [
+    "other"
+  ],
+  "3major": [
+    "other"
+  ],
+  "2minor": [
+    "other"
+  ],
+  "1cosmetic": [
+    "other"
+  ],
+  "topissuesseverity34": [
+    "other"
+  ],
+  "": [
+    "other"
+  ],
+  "quickwinslowefforthighimpact": [
+    "other"
+  ],
+  "issue": [
+    "krug",
+    "other",
+    "wcag"
+  ],
+  "taskbasedauditoptional": [
+    "other"
+  ],
+  "task1": [
+    "other"
+  ],
+  "step": [
+    "other"
+  ],
+  "task2": [
+    "other"
+  ],
+  "navigationtrunktest": [
+    "other"
+  ],
+  "whatsiteisthis": [
+    "krug",
+    "other"
+  ],
+  "whatpageamion": [
+    "krug",
+    "other"
+  ],
+  "whatarethemajorsections": [
+    "other"
+  ],
+  "whataremyoptionshere": [
+    "krug",
+    "other"
+  ],
+  "whereamiinthesitestructure": [
+    "other"
+  ],
+  "howcanisearch": [
+    "krug",
+    "other"
+  ],
+  "recommendationssummary": [
+    "other"
+  ],
+  "immediateseverity4": [
+    "other"
+  ],
+  "shorttermseverity3": [
+    "other"
+  ],
+  "mediumtermseverity2": [
+    "other"
+  ],
+  "lowpriorityseverity1": [
+    "other"
+  ],
+  "culturaluxconsiderations": [
+    "localization",
+    "other"
+  ],
+  "tableofcontents": [
+    "culture",
+    "dark",
+    "other",
+    "wcag"
+  ],
+  "righttoleftrtllanguages": [
+    "rtl"
+  ],
+  "languagesthatusertl": [
+    "rtl"
+  ],
+  "arabic": [
+    "forms",
+    "rtl"
+  ],
+  "hebrew": [
+    "rtl"
+  ],
+  "persianfarsi": [
+    "rtl"
+  ],
+  "urdu": [
+    "rtl"
+  ],
+  "whattomirror": [
+    "rtl"
+  ],
+  "element": [
+    "n4",
+    "rtl",
+    "text"
+  ],
+  "textalignment": [
+    "rtl"
+  ],
+  "navigation": [
+    "rtl"
+  ],
+  "progressindicators": [
+    "rtl"
+  ],
+  "iconswithdirection": [
+    "rtl"
+  ],
+  "checkmarks": [
+    "rtl"
+  ],
+  "backbuttons": [
+    "rtl"
+  ],
+  "carouselssliders": [
+    "rtl"
+  ],
+  "whatnottomirror": [
+    "rtl"
+  ],
+  "numbers": [
+    "rtl"
+  ],
+  "phonenumbers": [
+    "forms",
+    "rtl"
+  ],
+  "clocks": [
+    "rtl"
+  ],
+  "videoplayercontrols": [
+    "rtl"
+  ],
+  "brandlogos": [
+    "rtl"
+  ],
+  "mathequations": [
+    "rtl"
+  ],
+  "cssforrtl": [
+    "rtl"
+  ],
+  "rtlicons": [
+    "rtl"
+  ],
+  "icon": [
+    "culture",
+    "rtl"
+  ],
+  "backarrow": [
+    "rtl"
+  ],
+  "forwardarrow": [
+    "rtl"
+  ],
+  "replyicon": [
+    "rtl"
+  ],
+  "searchicon": [
+    "rtl"
+  ],
+  "homeicon": [
+    "rtl"
+  ],
+  "settingsgear": [
+    "rtl"
+  ],
+  "playbutton": [
+    "rtl"
+  ],
+  "colormeaningsacrosscultures": [
+    "color"
+  ],
+  "red": [
+    "color"
+  ],
+  "culture": [
+    "color",
+    "forms"
+  ],
+  "western": [
+    "color",
+    "forms"
+  ],
+  "china": [
+    "color"
+  ],
+  "india": [
+    "color"
+  ],
+  "southafrica": [
+    "color"
+  ],
+  "japan": [
+    "color",
+    "forms"
+  ],
+  "white": [
+    "color"
+  ],
+  "chinajapan": [
+    "color"
+  ],
+  "green": [
+    "color"
+  ],
+  "islamic": [
+    "color"
+  ],
+  "ireland": [
+    "color"
+  ],
+  "yellow": [
+    "color"
+  ],
+  "egypt": [
+    "color"
+  ],
+  "latinamerica": [
+    "color"
+  ],
+  "blue": [
+    "color"
+  ],
+  "mostcultures": [
+    "color"
+  ],
+  "iran": [
+    "color"
+  ],
+  "generalguidelines": [
+    "color"
+  ],
+  "formconventions": [
+    "forms"
+  ],
+  "namefields": [
+    "forms"
+  ],
+  "chinajapankorea": [
+    "forms"
+  ],
+  "iceland": [
+    "forms"
+  ],
+  "spanish": [
+    "forms",
+    "text"
+  ],
+  "usesinglefullnamefieldwhenpossible": [
+    "forms"
+  ],
+  "ifsplittingusegivennameandfamilynamenotfirstlast": [
+    "forms"
+  ],
+  "dontassumefirstlastorder": [
+    "forms"
+  ],
+  "allowlongnames50characters": [
+    "forms"
+  ],
+  "addressfields": [
+    "forms"
+  ],
+  "region": [
+    "forms"
+  ],
+  "us": [
+    "forms"
+  ],
+  "uk": [
+    "forms"
+  ],
+  "brazil": [
+    "forms"
+  ],
+  "countrieswithoutpostalcodes": [
+    "forms"
+  ],
+  "dontrequirepostalcodeuniversally": [
+    "forms"
+  ],
+  "usecountryappropriatefieldlabels": [
+    "forms"
+  ],
+  "allowflexibleformats": [
+    "forms"
+  ],
+  "consideraddressautocompleteservices": [
+    "forms"
+  ],
+  "consideration": [
+    "culture",
+    "forms"
+  ],
+  "countrycodes": [
+    "forms"
+  ],
+  "length": [
+    "forms"
+  ],
+  "format": [
+    "forms"
+  ],
+  "mobilevslandline": [
+    "forms"
+  ],
+  "acceptmultipleformats": [
+    "forms"
+  ],
+  "storeine164formatinternally1234567890": [
+    "forms"
+  ],
+  "displayinlocalformat": [
+    "forms"
+  ],
+  "dontvalidatetoostrictly": [
+    "forms"
+  ],
+  "dates": [
+    "forms"
+  ],
+  "mostofworld": [
+    "forms"
+  ],
+  "japanchinakorea": [
+    "forms"
+  ],
+  "isostandard": [
+    "forms"
+  ],
+  "usedatepickersinsteadoftextinput": [
+    "forms"
+  ],
+  "showmonthnamesnotnumberstoavoidconfusion": [
+    "forms"
+  ],
+  "storeinisoformatyyyymmdd": [
+    "forms"
+  ],
+  "displayinuserslocale": [
+    "forms"
+  ],
+  "currency": [
+    "forms"
+  ],
+  "symbolposition": [
+    "forms"
+  ],
+  "decimalseparator": [
+    "forms"
+  ],
+  "thousandsseparator": [
+    "forms"
+  ],
+  "currencynames": [
+    "forms"
+  ],
+  "formataccordingtouserlocale": [
+    "forms"
+  ],
+  "alwaysshowcurrencysymbolcode": [
+    "forms"
+  ],
+  "beclearaboutwhichcurrency": [
+    "forms"
+  ],
+  "handleconversionifmulticurrency": [
+    "forms"
+  ],
+  "textconsiderations": [
+    "text"
+  ],
+  "textexpansion": [
+    "text"
+  ],
+  "language": [
+    "text"
+  ],
+  "german": [
+    "text"
+  ],
+  "french": [
+    "text"
+  ],
+  "russian": [
+    "text"
+  ],
+  "chinese": [
+    "text"
+  ],
+  "japanese": [
+    "text"
+  ],
+  "dontdesigntoexactenglishtextlength": [
+    "text"
+  ],
+  "allowbuttonsandlabelstoexpand": [
+    "text"
+  ],
+  "testlayoutswithlongestexpectedtranslations": [
+    "text"
+  ],
+  "useflexiblegridflexboxlayouts": [
+    "text"
+  ],
+  "textinimages": [
+    "text"
+  ],
+  "cantbetranslatedeasily": [
+    "text"
+  ],
+  "notaccessibletoscreenreaders": [
+    "text"
+  ],
+  "doesntscalewithuserpreferences": [
+    "text"
+  ],
+  "complicateslocalizationworkflow": [
+    "text"
+  ],
+  "numbersandunits": [
+    "text"
+  ],
+  "measurement": [
+    "text"
+  ],
+  "papersize": [
+    "text"
+  ],
+  "temperature": [
+    "text"
+  ],
+  "time": [
+    "text"
+  ],
+  "iconsandimagery": [
+    "culture"
+  ],
+  "potentiallyproblematicicons": [
+    "culture"
+  ],
+  "mailbox": [
+    "culture"
+  ],
+  "checkmark": [
+    "culture"
+  ],
+  "thumbsup": [
+    "culture"
+  ],
+  "handgestures": [
+    "culture"
+  ],
+  "animals": [
+    "culture"
+  ],
+  "religioussymbols": [
+    "culture"
+  ],
+  "photography": [
+    "culture"
+  ],
+  "diversity": [
+    "culture"
+  ],
+  "gestures": [
+    "culture"
+  ],
+  "clothing": [
+    "culture"
+  ],
+  "food": [
+    "culture"
+  ],
+  "localizationbestpractices": [
+    "localization"
+  ],
+  "technical": [
+    "localization"
+  ],
+  "content": [
+    "localization"
+  ],
+  "usesimpleclearlanguageeasiertotranslate": [
+    "localization"
+  ],
+  "avoididiomsandcolloquialisms": [
+    "localization"
+  ],
+  "donthardcodestringsusetranslationkeys": [
+    "localization"
+  ],
+  "providecontextfortranslators": [
+    "localization"
+  ],
+  "testwithpseudolocalizationduringdevelopment": [
+    "localization"
+  ],
+  "design": [
+    "localization"
+  ],
+  "designforflexibilityexpandingtext": [
+    "localization",
+    "text"
+  ],
+  "useiconswithtextnotalone": [
+    "localization"
+  ],
+  "testlayoutsinrtlandlongestlanguages": [
+    "localization"
+  ],
+  "considerreadingorderincomplexlayouts": [
+    "localization"
+  ],
+  "quickreferencechecklist": [
+    "culture"
+  ],
+  "supportsrtliftargetingarabichebrewpersian": [
+    "culture"
+  ],
+  "textcanexpand30withoutbreaking": [
+    "culture",
+    "text"
+  ],
+  "notextinimages": [
+    "culture"
+  ],
+  "iconsareculturallyneutral": [
+    "culture"
+  ],
+  "namefieldsareflexible": [
+    "culture",
+    "forms"
+  ],
+  "addressesworkwithoutpostalcodes": [
+    "culture",
+    "forms"
+  ],
+  "phonenumbersacceptvariousformats": [
+    "culture",
+    "forms"
+  ],
+  "datesusepickersorclearformats": [
+    "culture",
+    "forms"
+  ],
+  "colorsdontcarryunintendedmeaning": [
+    "culture"
+  ],
+  "imagesrepresenttargetaudience": [
+    "culture"
+  ],
+  "noculturespecificidioms": [
+    "culture"
+  ],
+  "unitsmatchtargetregion": [
+    "culture"
+  ],
+  "datesnumberscurrencyuselocaleformatting": [
+    "culture",
+    "localization"
+  ],
+  "allstringsexternalizedfortranslation": [
+    "culture"
+  ],
+  "characterencodingsupportstargetlanguages": [
+    "culture"
+  ],
+  "fontsupportsrequiredcharactersets": [
+    "culture"
+  ],
+  "therealityofhowusersusetheweb": [
+    "krug"
+  ],
+  "fact1wedontreadwescan": [
+    "krug"
+  ],
+  "theyreonamissionhaveagoal": [
+    "krug"
+  ],
+  "theyknowtheydontneedtoreadeverything": [
+    "krug"
+  ],
+  "theyregoodatscanningfromyearsofpractice": [
+    "krug"
+  ],
+  "createvisualhierarchyimportantthingsbiggerbolder": [
+    "krug"
+  ],
+  "useheadingsandsubheadingsliberally": [
+    "krug"
+  ],
+  "keepparagraphsshort": [
+    "krug"
+  ],
+  "usebulletedlists": [
+    "krug"
+  ],
+  "highlightkeyterms": [
+    "krug"
+  ],
+  "fact2wedontmakeoptimalchoiceswesatisfice": [
+    "krug"
+  ],
+  "optimizingishardandtakestime": [
+    "krug"
+  ],
+  "thepenaltyforguessingwrongislowbackbutton": [
+    "krug"
+  ],
+  "weighingoptionsdoesntimproveresultsmuch": [
+    "krug"
+  ],
+  "guessingismorefun": [
+    "krug"
+  ],
+  "maketherightchoiceobvious": [
+    "krug"
+  ],
+  "dontrelyonusersreadingalloptions": [
+    "krug"
+  ],
+  "makeconsequencesclearbeforeclicking": [
+    "krug"
+  ],
+  "fact3wedontfigureouthowthingsworkwemuddlethrough": [
+    "krug"
+  ],
+  "itsnotimportanttothemtoknowhowitworks": [
+    "krug"
+  ],
+  "iftheyfindsomethingthatworkstheystickwithit": [
+    "krug"
+  ],
+  "itrarelymattersiftheydontusesomethingoptimally": [
+    "krug"
+  ],
+  "makethingsobvioussofiguringoutisntneeded": [
+    "krug"
+  ],
+  "expectuserstousethingswrong": [
+    "krug"
+  ],
+  "designforrecoveryfrommistakes": [
+    "krug"
+  ],
+  "thingsyoushouldneverdo": [
+    "krug"
+  ],
+  "dontmakeusersthink": [
+    "krug"
+  ],
+  "symptom": [
+    "krug"
+  ],
+  "puzzlinglabels": [
+    "krug"
+  ],
+  "linksthatcouldgoanywhere": [
+    "krug"
+  ],
+  "unexplainedoptions": [
+    "krug"
+  ],
+  "unfamiliarterminology": [
+    "krug"
+  ],
+  "gratuitouscleverness": [
+    "krug"
+  ],
+  "dontwasteusersgoodwill": [
+    "krug"
+  ],
+  "hidinginfotheyneedphonenumbersprices": [
+    "krug"
+  ],
+  "punishingthemfornotdoingthingsyourway": [
+    "krug"
+  ],
+  "askingforunnecessaryinformation": [
+    "krug"
+  ],
+  "makingthemfeelstupid": [
+    "krug"
+  ],
+  "makingthemrepeatthemselves": [
+    "krug"
+  ],
+  "sitesthatlooklikeanafterthought": [
+    "krug"
+  ],
+  "amateurerrorsbrokenlinkstypos": [
+    "krug"
+  ],
+  "knowwhatquestionstheyhaveandanswerthem": [
+    "krug"
+  ],
+  "minimizesteps": [
+    "krug"
+  ],
+  "puteffortintouiquality": [
+    "krug"
+  ],
+  "knowwhattheyrelikelytostrugglewith": [
+    "krug"
+  ],
+  "makeiteasytorecoverfromerrors": [
+    "krug"
+  ],
+  "apologizewhenthingsgowrong": [
+    "krug"
+  ],
+  "dontmakewordsseemimportantiftheyrenot": [
+    "krug"
+  ],
+  "navigationmusthaves": [
+    "krug"
+  ],
+  "thepermanentnavigation": [
+    "krug"
+  ],
+  "whatmajorsectionsexist": [
+    "krug"
+  ],
+  "whereamiinthestructure": [
+    "krug"
+  ],
+  "breadcrumbs": [
+    "krug"
+  ],
+  "putthematthetop": [
+    "krug"
+  ],
+  "usebetweenlevels": [
+    "krug"
+  ],
+  "makethecurrentpagenamevisiblebutnotalink": [
+    "krug"
+  ],
+  "usesmalltextsecondaryimportance": [
+    "krug"
+  ],
+  "homepageguidelines": [
+    "krug"
+  ],
+  "homepagepriorities": [
+    "krug"
+  ],
+  "tellmewhatthissiteis": [
+    "krug"
+  ],
+  "tellmewhaticandohere": [
+    "krug"
+  ],
+  "tellmewhyishouldbehereandnotsomewhereelse": [
+    "krug"
+  ],
+  "startmeonmyway": [
+    "krug"
+  ],
+  "showmewhatimlookingfor": [
+    "krug"
+  ],
+  "showmewheretostart": [
+    "krug"
+  ],
+  "establishcredibilityandtrust": [
+    "krug"
+  ],
+  "thebigbangtheoryofwebdesign": [
+    "krug"
+  ],
+  "taglineguidelines": [
+    "krug"
+  ],
+  "goodtagline": [
+    "krug"
+  ],
+  "conveysuniquevalue": [
+    "krug"
+  ],
+  "specificandinformative": [
+    "krug"
+  ],
+  "68words": [
+    "krug"
+  ],
+  "instantlyunderstandable": [
+    "krug"
+  ],
+  "goodfindanythingfromthousandsofstores": [
+    "krug"
+  ],
+  "badwelcometothefutureofshopping": [
+    "krug"
+  ],
+  "mobileusability": [
+    "krug"
+  ],
+  "mobileconsiderations": [
+    "krug"
+  ],
+  "smallerviewport": [
+    "krug"
+  ],
+  "fatfingersneedbiggertargets": [
+    "krug"
+  ],
+  "singlecolumnlayout": [
+    "krug"
+  ],
+  "nohoverstates": [
+    "krug"
+  ],
+  "variableattentionandcontext": [
+    "krug"
+  ],
+  "mobilespecifics": [
+    "krug"
+  ],
+  "crowdednav": [
+    "krug"
+  ],
+  "longforms": [
+    "krug"
+  ],
+  "hoverdependentui": [
+    "krug"
+  ],
+  "texttoosmall": [
+    "krug"
+  ],
+  "mobiletradeoffs": [
+    "krug"
+  ],
+  "primarytasksfrontandcenter": [
+    "krug"
+  ],
+  "essentialcontentvisible": [
+    "krug"
+  ],
+  "fastloadtimes": [
+    "krug"
+  ],
+  "easytotaphardtomistap": [
+    "krug"
+  ],
+  "secondarynavigation": [
+    "krug"
+  ],
+  "nonessentialimages": [
+    "krug"
+  ],
+  "decorativeelements": [
+    "krug",
+    "n8"
+  ],
+  "longformcontent": [
+    "krug"
+  ],
+  "usabilitytestingon0": [
+    "krug"
+  ],
+  "howmanyusers": [
+    "krug"
+  ],
+  "whattotest": [
+    "krug"
+  ],
+  "testprotocol": [
+    "krug"
+  ],
+  "imtestingthesitenotyou": [
+    "krug"
+  ],
+  "thinkoutloudasyougo": [
+    "krug"
+  ],
+  "therearenowronganswers": [
+    "krug"
+  ],
+  "donthelpdontexplainjustwatch": [
+    "krug"
+  ],
+  "notehesitationsandconfusions": [
+    "krug"
+  ],
+  "writedownwhattheysay": [
+    "krug"
+  ],
+  "askwhatwasconfusing": [
+    "krug"
+  ],
+  "askwhattheyexpected": [
+    "krug"
+  ],
+  "askhowtheyddescribethesite": [
+    "krug"
+  ],
+  "commonfindings": [
+    "krug"
+  ],
+  "whatusersdo": [
+    "krug"
+  ],
+  "clickwrongthing": [
+    "krug"
+  ],
+  "hesitate": [
+    "krug"
+  ],
+  "lookaroundlost": [
+    "krug"
+  ],
+  "readeverything": [
+    "krug"
+  ],
+  "usesearchimmediately": [
+    "krug"
+  ],
+  "expressconfusion": [
+    "krug"
+  ],
+  "accessibilitybasics": [
+    "krug"
+  ],
+  "whyitmatters": [
+    "krug"
+  ],
+  "1520ofpopulationhassomedisability": [
+    "krug"
+  ],
+  "accessiblesitesarebetterforeveryone": [
+    "krug"
+  ],
+  "itsoftenrequiredbylaw": [
+    "krug"
+  ],
+  "itstherightthingtodo": [
+    "krug"
+  ],
+  "quickwins": [
+    "krug"
+  ],
+  "fix": [
+    "krug"
+  ],
+  "addalttexttoimages": [
+    "krug"
+  ],
+  "usesufficientcontrast": [
+    "krug"
+  ],
+  "allowkeyboardnavigation": [
+    "krug"
+  ],
+  "usesemantichtml": [
+    "krug"
+  ],
+  "addfocusindicators": [
+    "krug"
+  ],
+  "maketouchtargetslarge": [
+    "krug"
+  ],
+  "darkpatternsinuxdesign": [
+    "dark"
+  ],
+  "whataredarkpatterns": [
+    "dark"
+  ],
+  "persuasionhelpingusersmakedecisionsalignedwiththeirgoals": [
+    "dark"
+  ],
+  "darkpatternstrickingusersintodecisionsagainsttheirinterests": [
+    "dark"
+  ],
+  "categoriesofdarkpatterns": [
+    "dark"
+  ],
+  "1forcedcontinuity": [
+    "dark"
+  ],
+  "forcedcontinuity": [
+    "dark"
+  ],
+  "requirephonecalltocancelbutsignupwasonline": [
+    "dark"
+  ],
+  "burycancellationinsettingsmaze": [
+    "dark"
+  ],
+  "showareyousuremodalsrepeatedly": [
+    "dark"
+  ],
+  "requirecancellation30daysbeforerenewal": [
+    "dark"
+  ],
+  "userspayforservicestheydontwant": [
+    "dark"
+  ],
+  "exploitsinertiaandforgetfulness": [
+    "dark"
+  ],
+  "damagestrustwhendiscovered": [
+    "dark"
+  ],
+  "cancelbuttonaseasytofindassignup": [
+    "dark"
+  ],
+  "clearcancellationconfirmationnotguilttrips": [
+    "dark"
+  ],
+  "emailreminderbeforerenewalcharge": [
+    "dark"
+  ],
+  "allowpauseinsteadofforcingcancel": [
+    "dark"
+  ],
+  "2roachmotel": [
+    "dark"
+  ],
+  "roachmotel": [
+    "dark"
+  ],
+  "accountcreationtakes1minutedeletiontakes30daysandsupporttickets": [
+    "dark"
+  ],
+  "subscribingtoemailsrequiresoneclickunsubscribingrequiresloginmultipleconfirmations": [
+    "dark"
+  ],
+  "joiningisfreebutexporteddatacostsmoney": [
+    "dark"
+  ],
+  "trapsusersagainsttheirwill": [
+    "dark"
+  ],
+  "violatesuserautonomy": [
+    "dark"
+  ],
+  "oftenillegalundergdprandsimilarregulations": [
+    "dark"
+  ],
+  "symmetricdesignifxiseasyreversingxshouldbeeasy": [
+    "dark"
+  ],
+  "accountdeletionshouldbeselfservice": [
+    "dark"
+  ],
+  "dataexportshouldbefreeandcomplete": [
+    "dark"
+  ],
+  "unsubscribeoneclick": [
+    "dark"
+  ],
+  "3privacyzuckering": [
+    "dark"
+  ],
+  "privacyzuckering": [
+    "dark"
+  ],
+  "defaultsettingsshareeverythingpublicly": [
+    "dark"
+  ],
+  "connectwithfriendsimportsentirecontactlist": [
+    "dark"
+  ],
+  "profilecompletiongamificationencouragesoversharing": [
+    "dark"
+  ],
+  "confusingprivacycontrolsthatrequireexpertise": [
+    "dark"
+  ],
+  "userslosecontrolofpersonalinformation": [
+    "dark"
+  ],
+  "canleadtorealworldharmstalkingdiscrimination": [
+    "dark"
+  ],
+  "exploitsthecomplexityofprivacysettings": [
+    "dark"
+  ],
+  "privacyrespectingdefaultssharenothingbydefault": [
+    "dark"
+  ],
+  "clearplainlanguageprivacyexplanations": [
+    "dark"
+  ],
+  "granularunderstandablecontrols": [
+    "dark"
+  ],
+  "regularprivacycheckupsthatsurfacesettings": [
+    "dark"
+  ],
+  "4baitandswitch": [
+    "dark"
+  ],
+  "baitandswitch": [
+    "dark"
+  ],
+  "xbuttonthattriggersactioninsteadofclosing": [
+    "dark"
+  ],
+  "downloadbuttonthatsactuallyanad": [
+    "dark"
+  ],
+  "freetrialthatimmediatelycharges": [
+    "dark"
+  ],
+  "changingtermsafterusercommitstopurchase": [
+    "dark"
+  ],
+  "directlydeceivesusersaboutconsequences": [
+    "dark"
+  ],
+  "violatesfundamentalexpectations": [
+    "dark"
+  ],
+  "oftenresultsinunwantedchargesoractions": [
+    "dark"
+  ],
+  "buttonsdoexactlywhattheysay": [
+    "dark"
+  ],
+  "clearlabelingdistinguishesadsfromcontent": [
+    "dark"
+  ],
+  "freetrialsaregenuinelyfreeuntilstatedconversionpoint": [
+    "dark"
+  ],
+  "termsarelockedattimeofagreement": [
+    "dark"
+  ],
+  "5confirmshaming": [
+    "dark"
+  ],
+  "confirmshaming": [
+    "dark"
+  ],
+  "nothanksidontwanttosavemoney": [
+    "dark"
+  ],
+  "illstayignorantfornewsletter": [
+    "dark"
+  ],
+  "idontcareaboutmyhealth": [
+    "dark"
+  ],
+  "imageryshowingsadfacesfordeclineoption": [
+    "dark"
+  ],
+  "manipulatesemotionstooverriderationaldecision": [
+    "dark"
+  ],
+  "disrespectsuserautonomy": [
+    "dark"
+  ],
+  "createsnegativebrandassociation": [
+    "dark"
+  ],
+  "neutraldeclineoptionsnothanksormaybelater": [
+    "dark"
+  ],
+  "equalvisualweightforbothchoices": [
+    "dark"
+  ],
+  "respectthenowithoutcomment": [
+    "dark"
+  ],
+  "focusonvaluepropositionnotguilt": [
+    "dark"
+  ],
+  "6hiddencosts": [
+    "dark"
+  ],
+  "hiddencosts": [
+    "dark"
+  ],
+  "servicefeesaddedatlaststep": [
+    "dark"
+  ],
+  "requiredconveniencefees": [
+    "dark"
+  ],
+  "shippingcostsrevealedafterenteringpaymentinfo": [
+    "dark"
+  ],
+  "processingfeesontopofadvertisedprice": [
+    "dark"
+  ],
+  "userscommittimeeffortbeforelearningtruecost": [
+    "dark"
+  ],
+  "exploitssunkcostfallacy": [
+    "dark"
+  ],
+  "illegalinmanyjurisdictionspricemustbeclear": [
+    "dark"
+  ],
+  "showtotalcostincludingallfeesupfront": [
+    "dark"
+  ],
+  "iffeesdependonchoicesshowestimatesearly": [
+    "dark"
+  ],
+  "pricetransparencybuildstrust": [
+    "dark"
+  ],
+  "allinpricingwherepossible": [
+    "dark"
+  ],
+  "7misdirection": [
+    "dark"
+  ],
+  "misdirection": [
+    "dark"
+  ],
+  "termsandconditionsintinygraytext": [
+    "dark"
+  ],
+  "yesbuttonprominentnobuttonhidden": [
+    "dark"
+  ],
+  "preselectedaddonsthatrequireunchecking": [
+    "dark"
+  ],
+  "importantdisclaimersbelowthefold": [
+    "dark"
+  ],
+  "preventsinformeddecisionmaking": [
+    "dark"
+  ],
+  "hidesinformationuserswouldwanttoknow": [
+    "dark"
+  ],
+  "exploitsvisualhierarchyagainstusers": [
+    "dark"
+  ],
+  "importantinformationisvisuallyprominent": [
+    "dark"
+  ],
+  "bothoptionsequallyaccessible": [
+    "dark"
+  ],
+  "nothingpreselectedthatcostsmoney": [
+    "dark"
+  ],
+  "disclaimersatpointofrelevancenothidden": [
+    "dark"
+  ],
+  "8trickquestions": [
+    "dark"
+  ],
+  "trickquestions": [
+    "dark"
+  ],
+  "unchecktonotreceivenoemailsdoublenegative": [
+    "dark"
+  ],
+  "checkboxesthatmeanoppositethingsmixedtogether": [
+    "dark"
+  ],
+  "continuemeaningiagreewithoutstatingso": [
+    "dark"
+  ],
+  "questionswordedtoconfuseoptinvsoptout": [
+    "dark"
+  ],
+  "deliberatelyconfusesusers": [
+    "dark"
+  ],
+  "resultsinchoicesuserdidntmeantomake": [
+    "dark"
+  ],
+  "exploitscognitiveload": [
+    "dark"
+  ],
+  "clearsimplelanguage": [
+    "dark"
+  ],
+  "consistentmeaningcheckyesuncheckno": [
+    "dark"
+  ],
+  "explicitconfirmationlanguage": [
+    "dark"
+  ],
+  "usertestingtocatchconfusingwording": [
+    "dark"
+  ],
+  "9sneakintobasket": [
+    "dark"
+  ],
+  "sneakintobasket": [
+    "dark"
+  ],
+  "insurancepreselectedduringcheckout": [
+    "dark"
+  ],
+  "protectionplanaddedbydefault": [
+    "dark"
+  ],
+  "donationtocharitycheckedbydefault": [
+    "dark"
+  ],
+  "accessoriesaddedwhenbuyingmainproduct": [
+    "dark"
+  ],
+  "userspayforthingstheydidntchoose": [
+    "dark"
+  ],
+  "exploitsinattentionduringcheckout": [
+    "dark"
+  ],
+  "oftenhiddeninlongcheckoutflows": [
+    "dark"
+  ],
+  "nothingaddedwithoutexplicituseraction": [
+    "dark"
+  ],
+  "optionalitemsclearlyofferednotpreselected": [
+    "dark"
+  ],
+  "cartcontentsalwaysvisibleandeditable": [
+    "dark"
+  ],
+  "confirmationofwhatsbeingpurchased": [
+    "dark"
+  ],
+  "10urgencyscarcityfalse": [
+    "dark"
+  ],
+  "urgencyscarcityfalse": [
+    "dark"
+  ],
+  "only2leftrestockedhourly": [
+    "dark"
+  ],
+  "thisdealexpiresin1000resetsonrefresh": [
+    "dark"
+  ],
+  "15peopleviewingthisfabricated": [
+    "dark"
+  ],
+  "pricesincreasetomorrowtheydont": [
+    "dark"
+  ],
+  "pressuresusersintohastydecisions": [
+    "dark"
+  ],
+  "basedonliesnotrealscarcity": [
+    "dark"
+  ],
+  "preventspricecomparisonandconsideration": [
+    "dark"
+  ],
+  "particularlyharmfulforhighstakespurchases": [
+    "dark"
+  ],
+  "onlyshowrealinventorycounts": [
+    "dark"
+  ],
+  "honestsaleenddates": [
+    "dark"
+  ],
+  "ifscarcityisrealexplainwhy": [
+    "dark"
+  ],
+  "giveuserstimetodecide": [
+    "dark"
+  ],
+  "regulatorycontext": [
+    "dark"
+  ],
+  "gdpreurope": [
+    "dark"
+  ],
+  "consentmustbefreelygiven": [
+    "dark"
+  ],
+  "rejectingmustbeaseasyasaccepting": [
+    "dark"
+  ],
+  "pretickedboxesinvalidforconsent": [
+    "dark"
+  ],
+  "bundledconsentallornothinginvalid": [
+    "dark"
+  ],
+  "ftcunitedstates": [
+    "dark"
+  ],
+  "hiddensubscriptionfees": [
+    "dark"
+  ],
+  "difficultcancellationprocesses": [
+    "dark"
+  ],
+  "misleadingfreetrialoffers": [
+    "dark"
+  ],
+  "fakeurgencyandscarcity": [
+    "dark"
+  ],
+  "californiaprivacyrightsactcpra": [
+    "dark"
+  ],
+  "darkpatternsinoptoutprocesses": [
+    "dark"
+  ],
+  "requiressymmetryindesign": [
+    "dark"
+  ],
+  "consentobtainedthroughdarkpatternsisinvalid": [
+    "dark"
+  ],
+  "howtoauditfordarkpatterns": [
+    "dark"
+  ],
+  "checklist": [
+    "dark"
+  ],
+  "canuserscancelaseasilyastheysignedup": [
+    "dark"
+  ],
+  "arerenewaltermsclearatsignup": [
+    "dark"
+  ],
+  "isthefreetrialgenuinelyfree": [
+    "dark"
+  ],
+  "isthetotalpriceclearbeforefinalstep": [
+    "dark"
+  ],
+  "arealladdeditemsexplicitlychosenbyuser": [
+    "dark"
+  ],
+  "areoptoutsasprominentasoptins": [
+    "dark"
+  ],
+  "areprivacysettingsunderstandable": [
+    "dark"
+  ],
+  "aredefaultsprivacyrespecting": [
+    "dark"
+  ],
+  "canusersexportdeletetheirdataeasily": [
+    "dark"
+  ],
+  "doeseverybuttondowhatitsays": [
+    "dark"
+  ],
+  "isimportantinformationvisuallyprominent": [
+    "dark"
+  ],
+  "aredeclineoptionsneutralnoshaming": [
+    "dark"
+  ],
+  "isurgencyscarcityreal": [
+    "dark"
+  ],
+  "themirrortest": [
+    "dark"
+  ],
+  "ethicalalternativesthatwork": [
+    "dark"
+  ],
+  "insteadofforcedcontinuity": [
+    "dark"
+  ],
+  "maketheproductsogoodtheydontwanttocancel": [
+    "dark"
+  ],
+  "offerpauseoptioninsteadofcancel": [
+    "dark"
+  ],
+  "winbackcampaignsforchurnedusers": [
+    "dark"
+  ],
+  "askwhytheyreleavingandaddressit": [
+    "dark"
+  ],
+  "insteadofhiddencosts": [
+    "dark"
+  ],
+  "allinpricingincludefeesinadvertisedprice": [
+    "dark"
+  ],
+  "competeonvaluenotdeceptivepricing": [
+    "dark"
+  ],
+  "explainwhatfeescovertransparencybuildstrust": [
+    "dark"
+  ],
+  "offerfeefreeoptionsdigitaldeliveryetc": [
+    "dark"
+  ],
+  "insteadofconfirmshaming": [
+    "dark"
+  ],
+  "strongervalueproposition": [
+    "dark"
+  ],
+  "socialproofjoin100ksubscribers": [
+    "dark"
+  ],
+  "clearbenefitstatement": [
+    "dark"
+  ],
+  "respectnoandtryagainlater": [
+    "dark"
+  ],
+  "insteadoffalseurgency": [
+    "dark"
+  ],
+  "genuinelimitedtimeoffersandhonorthem": [
+    "dark"
+  ],
+  "waitlistsforgenuinelyscarceitems": [
+    "dark"
+  ],
+  "earlyaccessforcommittedcustomers": [
+    "dark"
+  ],
+  "valuebasedurgencylimitedcapacityrealdeadlines": [
+    "dark"
+  ],
+  "thebusinesscaseagainstdarkpatterns": [
+    "dark"
+  ],
+  "shorttermvslongterm": [
+    "dark"
+  ],
+  "metric": [
+    "dark"
+  ],
+  "initialconversion": [
+    "dark"
+  ],
+  "customertrust": [
+    "dark"
+  ],
+  "churnrate": [
+    "dark"
+  ],
+  "customerlifetimevalue": [
+    "dark"
+  ],
+  "wordofmouth": [
+    "dark"
+  ],
+  "regulatoryrisk": [
+    "dark"
+  ],
+  "realcostsofdarkpatterns": [
+    "dark"
+  ],
+  "companiesthatchanged": [
+    "dark"
+  ],
+  "linkedinsimplifiedprivacycontrolsaftercriticism": [
+    "dark"
+  ],
+  "amazonmadesubscribesavemoretransparent": [
+    "dark"
+  ],
+  "appleaddedappstoresubscriptionmanagement": [
+    "dark"
+  ],
+  "examplesofgoodimplementation": [
+    "n1",
+    "n2",
+    "n3"
+  ],
+  "nielsenexamplesofgoodimplementation": [
+    "n1",
+    "n2",
+    "n3"
+  ],
+  "nielsen1examplesofgoodimplementation": [
+    "n1"
+  ],
+  "nielsenheuristicexamplesofgoodimplementation": [
+    "n1",
+    "n2",
+    "n3"
+  ],
+  "nielsenheuristic1examplesofgoodimplementation": [
+    "n1"
+  ],
+  "nielsenhexamplesofgoodimplementation": [
+    "n1",
+    "n2",
+    "n3"
+  ],
+  "nielsenh1examplesofgoodimplementation": [
+    "n1"
+  ],
+  "hexamplesofgoodimplementation": [
+    "n1",
+    "n2",
+    "n3"
+  ],
+  "h1examplesofgoodimplementation": [
+    "n1"
+  ],
+  "1examplesofgoodimplementation": [
+    "n1"
+  ],
+  "situation": [
+    "n1"
+  ],
+  "fileuploading": [
+    "n1"
+  ],
+  "formsubmitted": [
+    "n1"
+  ],
+  "actionprocessing": [
+    "n1"
+  ],
+  "backgroundtask": [
+    "n1"
+  ],
+  "successfulaction": [
+    "n1"
+  ],
+  "commonviolations": [
+    "n1",
+    "n10",
+    "n2",
+    "n3",
+    "n4",
+    "n5",
+    "n6",
+    "n7",
+    "n8",
+    "n9"
+  ],
+  "nielsencommonviolations": [
+    "n1",
+    "n10",
+    "n2",
+    "n3",
+    "n4",
+    "n5",
+    "n6",
+    "n7",
+    "n8",
+    "n9"
+  ],
+  "nielsen1commonviolations": [
+    "n1"
+  ],
+  "nielsenheuristiccommonviolations": [
+    "n1",
+    "n10",
+    "n2",
+    "n3",
+    "n4",
+    "n5",
+    "n6",
+    "n7",
+    "n8",
+    "n9"
+  ],
+  "nielsenheuristic1commonviolations": [
+    "n1"
+  ],
+  "nielsenhcommonviolations": [
+    "n1",
+    "n10",
+    "n2",
+    "n3",
+    "n4",
+    "n5",
+    "n6",
+    "n7",
+    "n8",
+    "n9"
+  ],
+  "nielsenh1commonviolations": [
+    "n1"
+  ],
+  "hcommonviolations": [
+    "n1",
+    "n10",
+    "n2",
+    "n3",
+    "n4",
+    "n5",
+    "n6",
+    "n7",
+    "n8",
+    "n9"
+  ],
+  "h1commonviolations": [
+    "n1"
+  ],
+  "1commonviolations": [
+    "n1"
+  ],
+  "violation": [
+    "n1",
+    "n10",
+    "n2",
+    "n3",
+    "n4",
+    "n5",
+    "n6",
+    "n7",
+    "n8",
+    "n9"
+  ],
+  "noloadingindicator": [
+    "n1"
+  ],
+  "silentfailures": [
+    "n1"
+  ],
+  "delayedfeedback": [
+    "n1"
+  ],
+  "noconfirmation": [
+    "n1"
+  ],
+  "hiddenstatus": [
+    "n1"
+  ],
+  "severityexamples": [
+    "n1"
+  ],
+  "nielsenseverityexamples": [
+    "n1"
+  ],
+  "nielsen1severityexamples": [
+    "n1"
+  ],
+  "nielsenheuristicseverityexamples": [
+    "n1"
+  ],
+  "nielsenheuristic1severityexamples": [
+    "n1"
+  ],
+  "nielsenhseverityexamples": [
+    "n1"
+  ],
+  "nielsenh1severityexamples": [
+    "n1"
+  ],
+  "hseverityexamples": [
+    "n1"
+  ],
+  "h1severityexamples": [
+    "n1"
+  ],
+  "1severityexamples": [
+    "n1"
+  ],
+  "minor1savebuttonhasnosavedconfirmation": [
+    "n1"
+  ],
+  "major3paymentprocessingwithnoindicator": [
+    "n1"
+  ],
+  "catastrophic4formsubmitshowsnothingusersubmitsmultipletimes": [
+    "n1"
+  ],
+  "nielsen2examplesofgoodimplementation": [
+    "n2"
+  ],
+  "nielsenheuristic2examplesofgoodimplementation": [
+    "n2"
+  ],
+  "nielsenh2examplesofgoodimplementation": [
+    "n2"
+  ],
+  "h2examplesofgoodimplementation": [
+    "n2"
+  ],
+  "2examplesofgoodimplementation": [
+    "n2"
+  ],
+  "systemterm": [
+    "n2"
+  ],
+  "authenticate": [
+    "n2"
+  ],
+  "terminate": [
+    "n2"
+  ],
+  "query": [
+    "n2"
+  ],
+  "repository": [
+    "n2"
+  ],
+  "navigateto": [
+    "n2"
+  ],
+  "initiate": [
+    "n2"
+  ],
+  "realworldmetaphors": [
+    "n2"
+  ],
+  "nielsenrealworldmetaphors": [
+    "n2"
+  ],
+  "nielsen2realworldmetaphors": [
+    "n2"
+  ],
+  "nielsenheuristicrealworldmetaphors": [
+    "n2"
+  ],
+  "nielsenheuristic2realworldmetaphors": [
+    "n2"
+  ],
+  "nielsenhrealworldmetaphors": [
+    "n2"
+  ],
+  "nielsenh2realworldmetaphors": [
+    "n2"
+  ],
+  "hrealworldmetaphors": [
+    "n2"
+  ],
+  "h2realworldmetaphors": [
+    "n2"
+  ],
+  "2realworldmetaphors": [
+    "n2"
+  ],
+  "digitalelement": [
+    "n2"
+  ],
+  "trashrecyclebin": [
+    "n2"
+  ],
+  "folder": [
+    "n2"
+  ],
+  "desktop": [
+    "n2"
+  ],
+  "shoppingcart": [
+    "n2"
+  ],
+  "bookmark": [
+    "n2"
+  ],
+  "nielsen2commonviolations": [
+    "n2"
+  ],
+  "nielsenheuristic2commonviolations": [
+    "n2"
+  ],
+  "nielsenh2commonviolations": [
+    "n2"
+  ],
+  "h2commonviolations": [
+    "n2"
+  ],
+  "2commonviolations": [
+    "n2"
+  ],
+  "technicaljargon": [
+    "n2",
+    "n9"
+  ],
+  "internalnames": [
+    "n2"
+  ],
+  "inconsistentterms": [
+    "n2"
+  ],
+  "unfamiliaricons": [
+    "n2"
+  ],
+  "illogicalorder": [
+    "n2"
+  ],
+  "nielsen3examplesofgoodimplementation": [
+    "n3"
+  ],
+  "nielsenheuristic3examplesofgoodimplementation": [
+    "n3"
+  ],
+  "nielsenh3examplesofgoodimplementation": [
+    "n3"
+  ],
+  "h3examplesofgoodimplementation": [
+    "n3"
+  ],
+  "3examplesofgoodimplementation": [
+    "n3"
+  ],
+  "action": [
+    "n3"
+  ],
+  "accidentallydeletedemail": [
+    "n3"
+  ],
+  "wrongmenuopened": [
+    "n3"
+  ],
+  "filledformincorrectly": [
+    "n3"
+  ],
+  "navigatedwrong": [
+    "n3"
+  ],
+  "startedwrongworkflow": [
+    "n3"
+  ],
+  "nielsen3commonviolations": [
+    "n3"
+  ],
+  "nielsenheuristic3commonviolations": [
+    "n3"
+  ],
+  "nielsenh3commonviolations": [
+    "n3"
+  ],
+  "h3commonviolations": [
+    "n3"
+  ],
+  "3commonviolations": [
+    "n3"
+  ],
+  "forcedwizards": [
+    "n3"
+  ],
+  "modaltraps": [
+    "n3"
+  ],
+  "immediatedeletion": [
+    "n3"
+  ],
+  "keyprinciple": [
+    "n3"
+  ],
+  "nielsenkeyprinciple": [
+    "n3"
+  ],
+  "nielsen3keyprinciple": [
+    "n3"
+  ],
+  "nielsenheuristickeyprinciple": [
+    "n3"
+  ],
+  "nielsenheuristic3keyprinciple": [
+    "n3"
+  ],
+  "nielsenhkeyprinciple": [
+    "n3"
+  ],
+  "nielsenh3keyprinciple": [
+    "n3"
+  ],
+  "hkeyprinciple": [
+    "n3"
+  ],
+  "h3keyprinciple": [
+    "n3"
+  ],
+  "3keyprinciple": [
+    "n3"
+  ],
+  "typesofconsistency": [
+    "n4"
+  ],
+  "nielsentypesofconsistency": [
+    "n4"
+  ],
+  "nielsen4typesofconsistency": [
+    "n4"
+  ],
+  "nielsenheuristictypesofconsistency": [
+    "n4"
+  ],
+  "nielsenheuristic4typesofconsistency": [
+    "n4"
+  ],
+  "nielsenhtypesofconsistency": [
+    "n4"
+  ],
+  "nielsenh4typesofconsistency": [
+    "n4"
+  ],
+  "htypesofconsistency": [
+    "n4"
+  ],
+  "h4typesofconsistency": [
+    "n4"
+  ],
+  "4typesofconsistency": [
+    "n4"
+  ],
+  "type": [
+    "n10",
+    "n4"
+  ],
+  "internal": [
+    "n4"
+  ],
+  "external": [
+    "n4"
+  ],
+  "visual": [
+    "n4"
+  ],
+  "functional": [
+    "n4"
+  ],
+  "linguistic": [
+    "n4"
+  ],
+  "platformconventions": [
+    "n4"
+  ],
+  "nielsenplatformconventions": [
+    "n4"
+  ],
+  "nielsen4platformconventions": [
+    "n4"
+  ],
+  "nielsenheuristicplatformconventions": [
+    "n4"
+  ],
+  "nielsenheuristic4platformconventions": [
+    "n4"
+  ],
+  "nielsenhplatformconventions": [
+    "n4"
+  ],
+  "nielsenh4platformconventions": [
+    "n4"
+  ],
+  "hplatformconventions": [
+    "n4"
+  ],
+  "h4platformconventions": [
+    "n4"
+  ],
+  "4platformconventions": [
+    "n4"
+  ],
+  "logo": [
+    "n4"
+  ],
+  "search": [
+    "n4"
+  ],
+  "cart": [
+    "n4"
+  ],
+  "menumobile": [
+    "n4"
+  ],
+  "primaryaction": [
+    "n4"
+  ],
+  "cancel": [
+    "n4"
+  ],
+  "nielsen4commonviolations": [
+    "n4"
+  ],
+  "nielsenheuristic4commonviolations": [
+    "n4"
+  ],
+  "nielsenh4commonviolations": [
+    "n4"
+  ],
+  "h4commonviolations": [
+    "n4"
+  ],
+  "4commonviolations": [
+    "n4"
+  ],
+  "differentbuttonstyles": [
+    "n4"
+  ],
+  "sameworddifferentmeanings": [
+    "n4"
+  ],
+  "unexpectedlinkbehavior": [
+    "n4"
+  ],
+  "nonstandardicons": [
+    "n4"
+  ],
+  "inconsistentlayouts": [
+    "n4"
+  ],
+  "preventionstrategies": [
+    "n5"
+  ],
+  "nielsenpreventionstrategies": [
+    "n5"
+  ],
+  "nielsen5preventionstrategies": [
+    "n5"
+  ],
+  "nielsenheuristicpreventionstrategies": [
+    "n5"
+  ],
+  "nielsenheuristic5preventionstrategies": [
+    "n5"
+  ],
+  "nielsenhpreventionstrategies": [
+    "n5"
+  ],
+  "nielsenh5preventionstrategies": [
+    "n5"
+  ],
+  "hpreventionstrategies": [
+    "n5"
+  ],
+  "h5preventionstrategies": [
+    "n5"
+  ],
+  "5preventionstrategies": [
+    "n5"
+  ],
+  "strategy": [
+    "n5"
+  ],
+  "constraints": [
+    "n5"
+  ],
+  "suggestions": [
+    "n5"
+  ],
+  "defaults": [
+    "n5"
+  ],
+  "confirmation": [
+    "n5"
+  ],
+  "warnings": [
+    "n5"
+  ],
+  "typesoferrorstoprevent": [
+    "n5"
+  ],
+  "nielsentypesoferrorstoprevent": [
+    "n5"
+  ],
+  "nielsen5typesoferrorstoprevent": [
+    "n5"
+  ],
+  "nielsenheuristictypesoferrorstoprevent": [
+    "n5"
+  ],
+  "nielsenheuristic5typesoferrorstoprevent": [
+    "n5"
+  ],
+  "nielsenhtypesoferrorstoprevent": [
+    "n5"
+  ],
+  "nielsenh5typesoferrorstoprevent": [
+    "n5"
+  ],
+  "htypesoferrorstoprevent": [
+    "n5"
+  ],
+  "h5typesoferrorstoprevent": [
+    "n5"
+  ],
+  "5typesoferrorstoprevent": [
+    "n5"
+  ],
+  "errortype": [
+    "n5"
+  ],
+  "slipsaccidental": [
+    "n5"
+  ],
+  "mistakeswrongintention": [
+    "n5"
+  ],
+  "dataerrors": [
+    "n5"
+  ],
+  "navigationerrors": [
+    "n5"
+  ],
+  "nielsen5commonviolations": [
+    "n5"
+  ],
+  "nielsenheuristic5commonviolations": [
+    "n5"
+  ],
+  "nielsenh5commonviolations": [
+    "n5"
+  ],
+  "h5commonviolations": [
+    "n5"
+  ],
+  "5commonviolations": [
+    "n5"
+  ],
+  "freetextforconstraineddata": [
+    "n5"
+  ],
+  "nosavewarning": [
+    "n5"
+  ],
+  "easydestructiveactions": [
+    "n5"
+  ],
+  "acceptingbadinput": [
+    "n5"
+  ],
+  "ambiguouschoices": [
+    "n5"
+  ],
+  "recognitiontechniques": [
+    "n6"
+  ],
+  "nielsenrecognitiontechniques": [
+    "n6"
+  ],
+  "nielsen6recognitiontechniques": [
+    "n6"
+  ],
+  "nielsenheuristicrecognitiontechniques": [
+    "n6"
+  ],
+  "nielsenheuristic6recognitiontechniques": [
+    "n6"
+  ],
+  "nielsenhrecognitiontechniques": [
+    "n6"
+  ],
+  "nielsenh6recognitiontechniques": [
+    "n6"
+  ],
+  "hrecognitiontechniques": [
+    "n6"
+  ],
+  "h6recognitiontechniques": [
+    "n6"
+  ],
+  "6recognitiontechniques": [
+    "n6"
+  ],
+  "insteadof": [
+    "n6"
+  ],
+  "userrememberscommand": [
+    "n6"
+  ],
+  "usertypesfrommemory": [
+    "n6"
+  ],
+  "userrememberswheretheywere": [
+    "n6"
+  ],
+  "userrememberscodes": [
+    "n6"
+  ],
+  "userrecallspreviousinfo": [
+    "n6"
+  ],
+  "examples": [
+    "n6",
+    "n9"
+  ],
+  "nielsenexamples": [
+    "n6",
+    "n9"
+  ],
+  "nielsen6examples": [
+    "n6"
+  ],
+  "nielsenheuristicexamples": [
+    "n6",
+    "n9"
+  ],
+  "nielsenheuristic6examples": [
+    "n6"
+  ],
+  "nielsenhexamples": [
+    "n6",
+    "n9"
+  ],
+  "nielsenh6examples": [
+    "n6"
+  ],
+  "hexamples": [
+    "n6",
+    "n9"
+  ],
+  "h6examples": [
+    "n6"
+  ],
+  "6examples": [
+    "n6"
+  ],
+  "badrecall": [
+    "n6"
+  ],
+  "entercountrycode": [
+    "n6"
+  ],
+  "commandlineinterface": [
+    "n6"
+  ],
+  "seepage47foroptions": [
+    "n6"
+  ],
+  "reenteryouremail": [
+    "n6"
+  ],
+  "complexkeyboardshortcuts": [
+    "n6"
+  ],
+  "nielsen6commonviolations": [
+    "n6"
+  ],
+  "nielsenheuristic6commonviolations": [
+    "n6"
+  ],
+  "nielsenh6commonviolations": [
+    "n6"
+  ],
+  "h6commonviolations": [
+    "n6"
+  ],
+  "6commonviolations": [
+    "n6"
+  ],
+  "emptyformfields": [
+    "n6"
+  ],
+  "hiddenactions": [
+    "n6"
+  ],
+  "norecentitems": [
+    "n6"
+  ],
+  "unlabeledicons": [
+    "n6"
+  ],
+  "disconnectedworkflows": [
+    "n6"
+  ],
+  "acceleratorsforexperts": [
+    "n7"
+  ],
+  "nielsenacceleratorsforexperts": [
+    "n7"
+  ],
+  "nielsen7acceleratorsforexperts": [
+    "n7"
+  ],
+  "nielsenheuristicacceleratorsforexperts": [
+    "n7"
+  ],
+  "nielsenheuristic7acceleratorsforexperts": [
+    "n7"
+  ],
+  "nielsenhacceleratorsforexperts": [
+    "n7"
+  ],
+  "nielsenh7acceleratorsforexperts": [
+    "n7"
+  ],
+  "hacceleratorsforexperts": [
+    "n7"
+  ],
+  "h7acceleratorsforexperts": [
+    "n7"
+  ],
+  "7acceleratorsforexperts": [
+    "n7"
+  ],
+  "feature": [
+    "n7"
+  ],
+  "keyboardshortcuts": [
+    "n7"
+  ],
+  "touchgestures": [
+    "n7"
+  ],
+  "recentfavorites": [
+    "n7"
+  ],
+  "savedsearches": [
+    "n7"
+  ],
+  "customization": [
+    "n7"
+  ],
+  "bulkactions": [
+    "n7"
+  ],
+  "nielsenprogressivedisclosure": [
+    "n7"
+  ],
+  "nielsen7progressivedisclosure": [
+    "n7"
+  ],
+  "nielsenheuristicprogressivedisclosure": [
+    "n7"
+  ],
+  "nielsenheuristic7progressivedisclosure": [
+    "n7"
+  ],
+  "nielsenhprogressivedisclosure": [
+    "n7"
+  ],
+  "nielsenh7progressivedisclosure": [
+    "n7"
+  ],
+  "hprogressivedisclosure": [
+    "n7"
+  ],
+  "h7progressivedisclosure": [
+    "n7"
+  ],
+  "7progressivedisclosure": [
+    "n7"
+  ],
+  "userlevel": [
+    "n7"
+  ],
+  "novice": [
+    "n7"
+  ],
+  "intermediate": [
+    "n7"
+  ],
+  "expert": [
+    "n7"
+  ],
+  "nielsen7commonviolations": [
+    "n7"
+  ],
+  "nielsenheuristic7commonviolations": [
+    "n7"
+  ],
+  "nielsenh7commonviolations": [
+    "n7"
+  ],
+  "h7commonviolations": [
+    "n7"
+  ],
+  "7commonviolations": [
+    "n7"
+  ],
+  "noshortcuts": [
+    "n7"
+  ],
+  "nobulkoperations": [
+    "n7"
+  ],
+  "requiredtutorials": [
+    "n7"
+  ],
+  "hiddenpowerfeatures": [
+    "n7"
+  ],
+  "nocustomization": [
+    "n7"
+  ],
+  "principles": [
+    "n8"
+  ],
+  "nielsenprinciples": [
+    "n8"
+  ],
+  "nielsen8principles": [
+    "n8"
+  ],
+  "nielsenheuristicprinciples": [
+    "n8"
+  ],
+  "nielsenheuristic8principles": [
+    "n8"
+  ],
+  "nielsenhprinciples": [
+    "n8"
+  ],
+  "nielsenh8principles": [
+    "n8"
+  ],
+  "hprinciples": [
+    "n8"
+  ],
+  "h8principles": [
+    "n8"
+  ],
+  "8principles": [
+    "n8"
+  ],
+  "principle": [
+    "n8"
+  ],
+  "signalnoise": [
+    "n8"
+  ],
+  "visualhierarchy": [
+    "n8"
+  ],
+  "whitespace": [
+    "n8"
+  ],
+  "contentpriority": [
+    "n8"
+  ],
+  "whattoremove": [
+    "n8"
+  ],
+  "nielsenwhattoremove": [
+    "n8"
+  ],
+  "nielsen8whattoremove": [
+    "n8"
+  ],
+  "nielsenheuristicwhattoremove": [
+    "n8"
+  ],
+  "nielsenheuristic8whattoremove": [
+    "n8"
+  ],
+  "nielsenhwhattoremove": [
+    "n8"
+  ],
+  "nielsenh8whattoremove": [
+    "n8"
+  ],
+  "hwhattoremove": [
+    "n8"
+  ],
+  "h8whattoremove": [
+    "n8"
+  ],
+  "8whattoremove": [
+    "n8"
+  ],
+  "remove": [
+    "n8"
+  ],
+  "rarelyusedfeatures": [
+    "n8"
+  ],
+  "redundanttext": [
+    "n8"
+  ],
+  "unnecessaryoptions": [
+    "n8"
+  ],
+  "instructionsusersskip": [
+    "n8"
+  ],
+  "nielsen8commonviolations": [
+    "n8"
+  ],
+  "nielsenheuristic8commonviolations": [
+    "n8"
+  ],
+  "nielsenh8commonviolations": [
+    "n8"
+  ],
+  "h8commonviolations": [
+    "n8"
+  ],
+  "8commonviolations": [
+    "n8"
+  ],
+  "clutteredscreens": [
+    "n8"
+  ],
+  "everythingisimportant": [
+    "n8"
+  ],
+  "longblocksoftext": [
+    "n8"
+  ],
+  "toomanycolors": [
+    "n8"
+  ],
+  "denselayouts": [
+    "n8"
+  ],
+  "gooderrormessagecomponents": [
+    "n9"
+  ],
+  "nielsengooderrormessagecomponents": [
+    "n9"
+  ],
+  "nielsen9gooderrormessagecomponents": [
+    "n9"
+  ],
+  "nielsenheuristicgooderrormessagecomponents": [
+    "n9"
+  ],
+  "nielsenheuristic9gooderrormessagecomponents": [
+    "n9"
+  ],
+  "nielsenhgooderrormessagecomponents": [
+    "n9"
+  ],
+  "nielsenh9gooderrormessagecomponents": [
+    "n9"
+  ],
+  "hgooderrormessagecomponents": [
+    "n9"
+  ],
+  "h9gooderrormessagecomponents": [
+    "n9"
+  ],
+  "9gooderrormessagecomponents": [
+    "n9"
+  ],
+  "nielsen9examples": [
+    "n9"
+  ],
+  "nielsenheuristic9examples": [
+    "n9"
+  ],
+  "nielsenh9examples": [
+    "n9"
+  ],
+  "h9examples": [
+    "n9"
+  ],
+  "9examples": [
+    "n9"
+  ],
+  "baderror": [
+    "n9"
+  ],
+  "error500": [
+    "n9"
+  ],
+  "invalidinput": [
+    "n9"
+  ],
+  "failed": [
+    "n9"
+  ],
+  "nullreferenceexception": [
+    "n9"
+  ],
+  "errormessageguidelines": [
+    "n9"
+  ],
+  "nielsenerrormessageguidelines": [
+    "n9"
+  ],
+  "nielsen9errormessageguidelines": [
+    "n9"
+  ],
+  "nielsenheuristicerrormessageguidelines": [
+    "n9"
+  ],
+  "nielsenheuristic9errormessageguidelines": [
+    "n9"
+  ],
+  "nielsenherrormessageguidelines": [
+    "n9"
+  ],
+  "nielsenh9errormessageguidelines": [
+    "n9"
+  ],
+  "herrormessageguidelines": [
+    "n9"
+  ],
+  "h9errormessageguidelines": [
+    "n9"
+  ],
+  "9errormessageguidelines": [
+    "n9"
+  ],
+  "guideline": [
+    "n9"
+  ],
+  "useplainlanguage": [
+    "n9"
+  ],
+  "bespecific": [
+    "n9"
+  ],
+  "provideaction": [
+    "n9"
+  ],
+  "dontblameuser": [
+    "n9"
+  ],
+  "maintaincontext": [
+    "n9"
+  ],
+  "nielsen9commonviolations": [
+    "n9"
+  ],
+  "nielsenheuristic9commonviolations": [
+    "n9"
+  ],
+  "nielsenh9commonviolations": [
+    "n9"
+  ],
+  "h9commonviolations": [
+    "n9"
+  ],
+  "9commonviolations": [
+    "n9"
+  ],
+  "nosolution": [
+    "n9"
+  ],
+  "genericmessages": [
+    "n9"
+  ],
+  "blaminglanguage": [
+    "n9"
+  ],
+  "clearingformonerror": [
+    "n9"
+  ],
+  "characteristicsofgoodhelp": [
+    "n10"
+  ],
+  "nielsencharacteristicsofgoodhelp": [
+    "n10"
+  ],
+  "nielsen10characteristicsofgoodhelp": [
+    "n10"
+  ],
+  "nielsenheuristiccharacteristicsofgoodhelp": [
+    "n10"
+  ],
+  "nielsenheuristic10characteristicsofgoodhelp": [
+    "n10"
+  ],
+  "nielsenhcharacteristicsofgoodhelp": [
+    "n10"
+  ],
+  "nielsenh10characteristicsofgoodhelp": [
+    "n10"
+  ],
+  "hcharacteristicsofgoodhelp": [
+    "n10"
+  ],
+  "h10characteristicsofgoodhelp": [
+    "n10"
+  ],
+  "10characteristicsofgoodhelp": [
+    "n10"
+  ],
+  "characteristic": [
+    "n10"
+  ],
+  "searchable": [
+    "n10"
+  ],
+  "taskfocused": [
+    "n10"
+  ],
+  "contextual": [
+    "n10"
+  ],
+  "scannable": [
+    "n10"
+  ],
+  "actionable": [
+    "n10"
+  ],
+  "typesofhelp": [
+    "n10"
+  ],
+  "nielsentypesofhelp": [
+    "n10"
+  ],
+  "nielsen10typesofhelp": [
+    "n10"
+  ],
+  "nielsenheuristictypesofhelp": [
+    "n10"
+  ],
+  "nielsenheuristic10typesofhelp": [
+    "n10"
+  ],
+  "nielsenhtypesofhelp": [
+    "n10"
+  ],
+  "nielsenh10typesofhelp": [
+    "n10"
+  ],
+  "htypesofhelp": [
+    "n10"
+  ],
+  "h10typesofhelp": [
+    "n10"
+  ],
+  "10typesofhelp": [
+    "n10"
+  ],
+  "inlinehelp": [
+    "n10"
+  ],
+  "contextualhelp": [
+    "n10"
+  ],
+  "searchabledocs": [
+    "n10"
+  ],
+  "guidedtours": [
+    "n10"
+  ],
+  "chatsupport": [
+    "n10"
+  ],
+  "nielsen10commonviolations": [
+    "n10"
+  ],
+  "nielsenheuristic10commonviolations": [
+    "n10"
+  ],
+  "nielsenh10commonviolations": [
+    "n10"
+  ],
+  "h10commonviolations": [
+    "n10"
+  ],
+  "10commonviolations": [
+    "n10"
+  ],
+  "nosearchindocs": [
+    "n10"
+  ],
+  "longdocumentation": [
+    "n10"
+  ],
+  "generichelp": [
+    "n10"
+  ],
+  "hiddenhelp": [
+    "n10"
+  ],
+  "nocontextualhelp": [
+    "n10"
+  ],
+  "wcag21aachecklist": [
+    "wcag"
+  ],
+  "perceivable": [
+    "wcag"
+  ],
+  "11textalternatives": [
+    "wcag"
+  ],
+  "1textalternatives": [
+    "wcag"
+  ],
+  "criterion": [
+    "wcag"
+  ],
+  "111nontextcontent": [
+    "wcag"
+  ],
+  "nontextcontent": [
+    "wcag"
+  ],
+  "informativeimageshavedescriptivealttext": [
+    "wcag"
+  ],
+  "decorativeimageshaveemptyaltalt": [
+    "wcag"
+  ],
+  "compleximageschartsdiagramshaveextendeddescriptions": [
+    "wcag"
+  ],
+  "iconshaveaccessiblenames": [
+    "wcag"
+  ],
+  "captchaprovidesaudioalternative": [
+    "wcag"
+  ],
+  "12timebasedmedia": [
+    "wcag"
+  ],
+  "2timebasedmedia": [
+    "wcag"
+  ],
+  "121audiovideoprerecorded": [
+    "wcag"
+  ],
+  "audiovideoprerecorded": [
+    "wcag"
+  ],
+  "122captions": [
+    "wcag"
+  ],
+  "captions": [
+    "wcag"
+  ],
+  "123audiodescription": [
+    "wcag"
+  ],
+  "audiodescription": [
+    "wcag"
+  ],
+  "125audiodescriptionaa": [
+    "wcag"
+  ],
+  "audiodescriptionaa": [
+    "wcag"
+  ],
+  "videoshavesynchronizedcaptions": [
+    "wcag"
+  ],
+  "captionsareaccurateandcomplete": [
+    "wcag"
+  ],
+  "audiodescriptionsavailableforimportantvisualcontent": [
+    "wcag"
+  ],
+  "transcriptsavailableforaudioonlycontent": [
+    "wcag"
+  ],
+  "13adaptable": [
+    "wcag"
+  ],
+  "3adaptable": [
+    "wcag"
+  ],
+  "131infoandrelationships": [
+    "wcag"
+  ],
+  "infoandrelationships": [
+    "wcag"
+  ],
+  "132meaningfulsequence": [
+    "wcag"
+  ],
+  "meaningfulsequence": [
+    "wcag"
+  ],
+  "133sensorycharacteristics": [
+    "wcag"
+  ],
+  "sensorycharacteristics": [
+    "wcag"
+  ],
+  "134orientationaa": [
+    "wcag"
+  ],
+  "orientationaa": [
+    "wcag"
+  ],
+  "135identifyinputpurposeaa": [
+    "wcag"
+  ],
+  "identifyinputpurposeaa": [
+    "wcag"
+  ],
+  "headingsuseproperh1h6hierarchy": [
+    "wcag"
+  ],
+  "listsuseuloldlelements": [
+    "wcag"
+  ],
+  "formshaveproperlabelsassociatedwithinputs": [
+    "wcag"
+  ],
+  "tableshaveheadersmarkedwithth": [
+    "wcag"
+  ],
+  "readingorderislogicalwithoutcss": [
+    "wcag"
+  ],
+  "worksinbothorientations": [
+    "wcag"
+  ],
+  "inputfieldshaveappropriateautocompletevalues": [
+    "wcag"
+  ],
+  "14distinguishable": [
+    "wcag"
+  ],
+  "4distinguishable": [
+    "wcag"
+  ],
+  "141useofcolor": [
+    "wcag"
+  ],
+  "useofcolor": [
+    "wcag"
+  ],
+  "142audiocontrol": [
+    "wcag"
+  ],
+  "audiocontrol": [
+    "wcag"
+  ],
+  "143contrastminimum": [
+    "wcag"
+  ],
+  "contrastminimum": [
+    "wcag"
+  ],
+  "144resizetext": [
+    "wcag"
+  ],
+  "resizetext": [
+    "wcag"
+  ],
+  "145imagesoftext": [
+    "wcag"
+  ],
+  "imagesoftext": [
+    "wcag"
+  ],
+  "1410reflowaa": [
+    "wcag"
+  ],
+  "reflowaa": [
+    "wcag"
+  ],
+  "1411nontextcontrastaa": [
+    "wcag"
+  ],
+  "nontextcontrastaa": [
+    "wcag"
+  ],
+  "1412textspacingaa": [
+    "wcag"
+  ],
+  "textspacingaa": [
+    "wcag"
+  ],
+  "1413contentonhoverfocusaa": [
+    "wcag"
+  ],
+  "contentonhoverfocusaa": [
+    "wcag"
+  ],
+  "normaltexthas451contrastratiominimum": [
+    "wcag"
+  ],
+  "largetext18pthas31contrastratiominimum": [
+    "wcag"
+  ],
+  "uicomponentshave31contrast": [
+    "wcag"
+  ],
+  "textresizesto200withoutloss": [
+    "wcag"
+  ],
+  "nohorizontalscrollingat320pxwidth": [
+    "wcag"
+  ],
+  "tooltipsaredismissiblehoverablepersistent": [
+    "wcag"
+  ],
+  "coloralonedoesntconveymeaning": [
+    "wcag"
+  ],
+  "operable": [
+    "wcag"
+  ],
+  "21keyboardaccessible": [
+    "wcag"
+  ],
+  "1keyboardaccessible": [
+    "wcag"
+  ],
+  "211keyboard": [
+    "wcag"
+  ],
+  "keyboard": [
+    "wcag"
+  ],
+  "212nokeyboardtrap": [
+    "wcag"
+  ],
+  "nokeyboardtrap": [
+    "wcag"
+  ],
+  "214characterkeyshortcutsaa": [
+    "wcag"
+  ],
+  "characterkeyshortcutsaa": [
+    "wcag"
+  ],
+  "allinteractiveelementsarefocusable": [
+    "wcag"
+  ],
+  "allactionscanbeperformedviakeyboard": [
+    "wcag"
+  ],
+  "focusisnevertrapped": [
+    "wcag"
+  ],
+  "singlekeyshortcutscanbedisabledorremapped": [
+    "wcag"
+  ],
+  "taborderfollowslogicalsequence": [
+    "wcag"
+  ],
+  "22enoughtime": [
+    "wcag"
+  ],
+  "2enoughtime": [
+    "wcag"
+  ],
+  "221timingadjustable": [
+    "wcag"
+  ],
+  "timingadjustable": [
+    "wcag"
+  ],
+  "222pausestophide": [
+    "wcag"
+  ],
+  "pausestophide": [
+    "wcag"
+  ],
+  "sessiontimeoutshave20secondwarning": [
+    "wcag"
+  ],
+  "userscanextendtimelimits": [
+    "wcag"
+  ],
+  "autoplayingcontenthaspausecontrol": [
+    "wcag"
+  ],
+  "animationscanbestopped": [
+    "wcag"
+  ],
+  "23seizures": [
+    "wcag"
+  ],
+  "3seizures": [
+    "wcag"
+  ],
+  "231threeflashes": [
+    "wcag"
+  ],
+  "threeflashes": [
+    "wcag"
+  ],
+  "noflashingcontentabovethreshold": [
+    "wcag"
+  ],
+  "animationsdontcauseseizurerisk": [
+    "wcag"
+  ],
+  "24navigable": [
+    "wcag"
+  ],
+  "4navigable": [
+    "wcag"
+  ],
+  "241bypassblocks": [
+    "wcag"
+  ],
+  "bypassblocks": [
+    "wcag"
+  ],
+  "242pagetitled": [
+    "wcag"
+  ],
+  "pagetitled": [
+    "wcag"
+  ],
+  "243focusorder": [
+    "wcag"
+  ],
+  "focusorder": [
+    "wcag"
+  ],
+  "244linkpurpose": [
+    "wcag"
+  ],
+  "linkpurpose": [
+    "wcag"
+  ],
+  "245multiplewaysaa": [
+    "wcag"
+  ],
+  "multiplewaysaa": [
+    "wcag"
+  ],
+  "246headingsandlabelsaa": [
+    "wcag"
+  ],
+  "headingsandlabelsaa": [
+    "wcag"
+  ],
+  "247focusvisibleaa": [
+    "wcag"
+  ],
+  "focusvisibleaa": [
+    "wcag"
+  ],
+  "skiplinkpresentattopofpage": [
+    "wcag"
+  ],
+  "pagetitlesareuniqueanddescriptive": [
+    "wcag"
+  ],
+  "taborderfollowsvisualorder": [
+    "wcag"
+  ],
+  "linktextismeaningfulreadmoreaboutxnotclickhere": [
+    "wcag"
+  ],
+  "multiplenavigationmethodsavailable": [
+    "wcag"
+  ],
+  "allheadingsaredescriptive": [
+    "wcag"
+  ],
+  "focusindicatorisclearlyvisible": [
+    "wcag"
+  ],
+  "25inputmodalities": [
+    "wcag"
+  ],
+  "5inputmodalities": [
+    "wcag"
+  ],
+  "251pointergesturesaa": [
+    "wcag"
+  ],
+  "pointergesturesaa": [
+    "wcag"
+  ],
+  "252pointercancellationaa": [
+    "wcag"
+  ],
+  "pointercancellationaa": [
+    "wcag"
+  ],
+  "253labelinnameaa": [
+    "wcag"
+  ],
+  "labelinnameaa": [
+    "wcag"
+  ],
+  "254motionactuationaa": [
+    "wcag"
+  ],
+  "motionactuationaa": [
+    "wcag"
+  ],
+  "pinchswipehavetapalternatives": [
+    "wcag"
+  ],
+  "clickactionshappenonreleaseupevent": [
+    "wcag"
+  ],
+  "draggingoutsidetargetcancelsaction": [
+    "wcag"
+  ],
+  "accessiblenamesincludevisibletext": [
+    "wcag"
+  ],
+  "shaketiltactionshavebuttonalternatives": [
+    "wcag"
+  ],
+  "understandable": [
+    "wcag"
+  ],
+  "31readable": [
+    "wcag"
+  ],
+  "1readable": [
+    "wcag"
+  ],
+  "311languageofpage": [
+    "wcag"
+  ],
+  "languageofpage": [
+    "wcag"
+  ],
+  "312languageofpartsaa": [
+    "wcag"
+  ],
+  "languageofpartsaa": [
+    "wcag"
+  ],
+  "htmlhaslangattribute": [
+    "wcag"
+  ],
+  "foreignlanguagepassageshavelangattribute": [
+    "wcag"
+  ],
+  "32predictable": [
+    "wcag"
+  ],
+  "2predictable": [
+    "wcag"
+  ],
+  "321onfocus": [
+    "wcag"
+  ],
+  "onfocus": [
+    "wcag"
+  ],
+  "322oninput": [
+    "wcag"
+  ],
+  "oninput": [
+    "wcag"
+  ],
+  "323consistentnavigationaa": [
+    "wcag"
+  ],
+  "consistentnavigationaa": [
+    "wcag"
+  ],
+  "324consistentidentificationaa": [
+    "wcag"
+  ],
+  "consistentidentificationaa": [
+    "wcag"
+  ],
+  "focusdoesnttriggercontextchanges": [
+    "wcag"
+  ],
+  "selectingoptionsdoesntsubmitforms": [
+    "wcag"
+  ],
+  "navigationisinsamelocationonallpages": [
+    "wcag"
+  ],
+  "sameiconslabelsusedforsamefunctions": [
+    "wcag"
+  ],
+  "33inputassistance": [
+    "wcag"
+  ],
+  "3inputassistance": [
+    "wcag"
+  ],
+  "331erroridentification": [
+    "wcag"
+  ],
+  "erroridentification": [
+    "wcag"
+  ],
+  "332labelsorinstructions": [
+    "wcag"
+  ],
+  "labelsorinstructions": [
+    "wcag"
+  ],
+  "333errorsuggestionaa": [
+    "wcag"
+  ],
+  "errorsuggestionaa": [
+    "wcag"
+  ],
+  "334errorpreventionaa": [
+    "wcag"
+  ],
+  "errorpreventionaa": [
+    "wcag"
+  ],
+  "errorsareclearlydescribedintext": [
+    "wcag"
+  ],
+  "errormessagesexplainhowtofix": [
+    "wcag"
+  ],
+  "allinputshavevisiblelabels": [
+    "wcag"
+  ],
+  "requiredfieldsareindicated": [
+    "wcag"
+  ],
+  "legalfinancialsubmissionsarereversibleorconfirmed": [
+    "wcag"
+  ],
+  "robust": [
+    "wcag"
+  ],
+  "41compatible": [
+    "wcag"
+  ],
+  "1compatible": [
+    "wcag"
+  ],
+  "411parsing": [
+    "wcag"
+  ],
+  "parsing": [
+    "wcag"
+  ],
+  "412namerolevalue": [
+    "wcag"
+  ],
+  "namerolevalue": [
+    "wcag"
+  ],
+  "413statusmessagesaa": [
+    "wcag"
+  ],
+  "statusmessagesaa": [
+    "wcag"
+  ],
+  "htmlisvalidnoduplicateidspropernesting": [
+    "wcag"
+  ],
+  "customcontrolshaveappropriateroles": [
+    "wcag"
+  ],
+  "statesexpandedselectedareprogrammaticallyset": [
+    "wcag"
+  ],
+  "statusmessagesusearialiveregions": [
+    "wcag"
+  ],
+  "testingtools": [
+    "wcag"
+  ],
+  "automatedtesting": [
+    "wcag"
+  ],
+  "tool": [
+    "wcag"
+  ],
+  "axedevtools": [
+    "wcag"
+  ],
+  "wave": [
+    "wcag"
+  ],
+  "lighthouse": [
+    "wcag"
+  ],
+  "pa11y": [
+    "wcag"
+  ],
+  "manualtestingrequired": [
+    "wcag"
+  ],
+  "area": [
+    "wcag"
+  ],
+  "keyboardnavigation": [
+    "wcag"
+  ],
+  "screenreader": [
+    "wcag"
+  ],
+  "zoom": [
+    "wcag"
+  ],
+  "colorcontrast": [
+    "wcag"
+  ],
+  "colorblindness": [
+    "wcag"
+  ],
+  "screenreadertesting": [
+    "wcag"
+  ],
+  "quickreferencecommonfailures": [
+    "wcag"
+  ],
+  "missingalttext": [
+    "wcag"
+  ],
+  "lowcontrast": [
+    "wcag"
+  ],
+  "nofocusindicator": [
+    "wcag"
+  ],
+  "keyboardinaccessible": [
+    "wcag"
+  ],
+  "missingformlabels": [
+    "wcag"
+  ],
+  "noskiplink": [
+    "wcag"
+  ],
+  "missingpagetitle": [
+    "wcag"
+  ],
+  "coloronlymeaning": [
+    "wcag"
+  ],
+  "nolangattribute": [
+    "wcag"
+  ],
+  "ambiguouslinks": [
+    "wcag"
+  ],
+  "testingchecklistsummary": [
+    "wcag"
+  ],
+  "axedevtoolsshows0issues": [
+    "wcag"
+  ],
+  "lighthouseaccessibilityscore90": [
+    "wcag"
+  ],
+  "allfunctionalityworkswithkeyboard": [
+    "wcag"
+  ],
+  "focusvisibleonallelements": [
+    "wcag"
+  ],
+  "nokeyboardtraps": [
+    "wcag"
+  ],
+  "skiplinkworks": [
+    "wcag"
+  ],
+  "allcontentannouncedcorrectly": [
+    "wcag"
+  ],
+  "formfieldshavelabels": [
+    "wcag"
+  ],
+  "imageshavealttext": [
+    "wcag"
+  ],
+  "headingscreatelogicaloutline": [
+    "wcag"
+  ],
+  "alltextmeetscontrastrequirements": [
+    "wcag"
+  ],
+  "worksat200zoom": [
+    "wcag"
+  ],
+  "worksat320pxwidthmobile": [
+    "wcag"
+  ],
+  "colornotsoleindicator": [
+    "wcag"
+  ],
+  "heuristic1": [
+    "n1"
+  ],
+  "n1": [
+    "n1"
+  ],
+  "heuristic2": [
+    "n2"
+  ],
+  "n2": [
+    "n2"
+  ],
+  "heuristic3": [
+    "n3"
+  ],
+  "n3": [
+    "n3"
+  ],
+  "heuristic4": [
+    "n4"
+  ],
+  "n4": [
+    "n4"
+  ],
+  "heuristic5": [
+    "n5"
+  ],
+  "n5": [
+    "n5"
+  ],
+  "heuristic6": [
+    "n6"
+  ],
+  "n6": [
+    "n6"
+  ],
+  "heuristic7": [
+    "n7"
+  ],
+  "n7": [
+    "n7"
+  ],
+  "heuristic8": [
+    "n8"
+  ],
+  "n8": [
+    "n8"
+  ],
+  "heuristic9": [
+    "n9"
+  ],
+  "n9": [
+    "n9"
+  ],
+  "heuristic10": [
+    "n10"
+  ],
+  "n10": [
+    "n10"
+  ],
+  "culturalux": [
+    "localization"
+  ],
+  "internationalization": [
+    "localization"
+  ],
+  "localization": [
+    "localization"
+  ],
+  "forms": [
+    "forms"
+  ],
+  "krug1": [
+    "krug"
+  ],
+  "krugsfirstlaw": [
+    "krug"
+  ]
+}

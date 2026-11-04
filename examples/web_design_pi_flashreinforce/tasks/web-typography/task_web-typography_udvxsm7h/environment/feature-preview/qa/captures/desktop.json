@@ -1,0 +1,355 @@
+{
+  "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/141.0.0.0 Safari/537.36",
+  "viewport": {
+    "innerWidth": 1440,
+    "innerHeight": 1000,
+    "devicePixelRatio": 1,
+    "scrollWidth": 1440,
+    "clientWidth": 1440,
+    "scrollHeight": 2405
+  },
+  "resources": [
+    {
+      "name": "http://127.0.0.1:4173/article.css",
+      "initiatorType": "link",
+      "transferSize": 2973,
+      "encodedBodySize": 2673
+    },
+    {
+      "name": "http://127.0.0.1:4173/harbor.svg",
+      "initiatorType": "img",
+      "transferSize": 988,
+      "encodedBodySize": 688
+    },
+    {
+      "name": "http://127.0.0.1:4173/favicon.ico",
+      "initiatorType": "other",
+      "transferSize": 635,
+      "encodedBodySize": 335
+    }
+  ],
+  "clippedText": [],
+  "nodes": [
+    {
+      "selector": ".article-copy",
+      "tag": "DIV",
+      "id": "",
+      "text": "At six in the morning, the first ferry looks less like a landmark than a room with its lights still on. On the quay, Léa Moreno counts bicycles while a deckhand checks the ramp. There is no announcement about the small choreography that makes a crossing possible. A gate swings open, someone folds a newspaper, and the harbor becomes a route to work.\n      For this feature, we followed the fictional East Reach service through a week of ordinary journeys. The names, interviews, and figures are synthetic editorial copy used to exercise the new article layout. They describe a familiar kind of waterfront: one where passenger boats share a narrow channel with repair yards, delivery vans, and people who have been making the same trip for decades.\n      Moreno carries a bag of warm bread to a café on the opposite bank. Missing the first boat means waiting through the next departure and arriving after the café opens. “People imagine a ferry ride as spare time,” she says. “For us it is one more connection that has to work.” She knows the crew by their coats before she can see their faces.\n      The route is short enough that both terminals remain visible for most of the journey. That does not make the work simple. Wind presses against the hull at one berth and falls away at the other. A delivery trolley that rolls easily down a dry ramp needs a second pair of hands after rain. Every crossing is familiar, but no two are identical.\n    Work that starts before the crossing\n      The public timetable records departure times. The crew’s working day starts with checks that never appear in those columns: battery readings, radio tests, a walk around the passenger deck, and a careful look at the edge of the ramp. A mechanic writes the readings in a bound book. The entries are brief because everyone who reads them knows the equipment.\n      A delay of four minutes can travel surprisingly far. At the eastern terminal, an arriving bus shares a stop with a school service. At the western terminal, the cycle lane passes a loading bay. The operators compare notes each month, using a shared incident log rather than relying on impressions from the busiest morning. The table below describes one sample weekday.\n    The timetable behind each departure\n    \n      East Reach weekday service sample\n      PeriodFirst boatLast boatInterval\n      Morning06:1009:5020 minDaytime10:2016:2030 minEvening16:4021:2020 min\n    \n      The numbers are less useful without the people behind them. A nearly empty sailing can still carry a nurse finishing a night shift or a cleaner trying to get home before a child leaves for school. On a quiet afternoon, the crew has time to answer questions from visitors. During the morning peak, those same conversations happen in quick gestures at the gate.\n      On Wednesday, the repair team replaces a worn hinge between departures. A passenger asks whether the boat is late. The deckhand points to the clock and says there are still three minutes before boarding. Two workers lift the old part into a crate, then wipe a patch of grease from the handrail. The repair disappears into the day’s ordinary service.\n    Small repairs that hold a route together\n      At the yard, spare parts occupy shelves labeled in two generations of handwriting. Some have arrived in new packaging; others were recovered from retired equipment. Nothing is kept simply because it is old. A small tag records when each part was checked and which boat it fits. The system depends on attention, not on nostalgia.\n      The service manager, Tomas Ivers, says reliability begins with explaining interruptions clearly. An unreadable notice can send passengers to the wrong berth even when the replacement boat is ready. The terminal team now writes the destination first, followed by the departure time and the reason for a change. People need to know what to do before they need the full explanation.\n    The return home across quieter water\n      By evening, the light has moved to the opposite side of the channel. Bicycles lean against knees, shopping bags fill the space under seats, and a child watches the wake through a scratched window. The crew repeats the same checks. Familiarity is useful only when it makes people more observant, Ivers says, rather than less.\n      The last sailing leaves a few minutes after the shops close. From the bank, the ferry is a rectangle of light crossing darker water. Tomorrow’s first passengers will find the gate open and the ramp in place. They may never see the work that happened between those two moments. That invisibility is part of what a dependable public service provides.\n    Read the weekday service sample or send a question to the editorial desk.",
+      "rect": {
+        "x": 412,
+        "y": 748.15625,
+        "width": 616,
+        "height": 1505.890625
+      },
+      "fontFamily": "Georgia, \"Times New Roman\", serif",
+      "fontSize": "14px",
+      "lineHeight": "17.5px",
+      "fontWeight": "400",
+      "color": "rgb(36, 52, 60)",
+      "maxWidth": "616px",
+      "chWidth": 7,
+      "effectiveWidthCh": 88,
+      "textWrap": "wrap",
+      "textDecorationLine": "none",
+      "overflow": "visible"
+    },
+    {
+      "selector": ".article-copy > p:first-child",
+      "tag": "P",
+      "id": "para-1",
+      "text": "At six in the morning, the first ferry looks less like a landmark than a room with its lights still on. On the quay, Léa Moreno counts bicycles while a deckhand checks the ramp. There is no announcement about the small choreography that makes a crossing possible. A gate swings open, someone folds a newspaper, and the harbor becomes a route to work.",
+      "rect": {
+        "x": 412,
+        "y": 748.15625,
+        "width": 616,
+        "height": 70
+      },
+      "fontFamily": "Georgia, \"Times New Roman\", serif",
+      "fontSize": "14px",
+      "lineHeight": "17.5px",
+      "fontWeight": "400",
+      "color": "rgb(36, 52, 60)",
+      "maxWidth": "none",
+      "chWidth": 7,
+      "effectiveWidthCh": 88,
+      "textWrap": "wrap",
+      "textDecorationLine": "none",
+      "overflow": "visible",
+      "lines": [
+        "At six in the morning, the first ferry looks less like a landmark than a room with its lights still on. On the",
+        "quay, Léa Moreno counts bicycles while a deckhand checks the ramp. There is no announcement about the",
+        "small choreography that makes a crossing possible. A gate swings open, someone folds a newspaper, and the",
+        "harbor becomes a route to work."
+      ]
+    },
+    {
+      "selector": "h1",
+      "tag": "H1",
+      "id": "feature-title",
+      "text": "The crossing that keeps a harbor moving",
+      "rect": {
+        "x": 412,
+        "y": 145.78125,
+        "width": 616,
+        "height": 28.796875
+      },
+      "fontFamily": "Georgia, \"Times New Roman\", serif",
+      "fontSize": "24px",
+      "lineHeight": "28.8px",
+      "fontWeight": "600",
+      "color": "rgb(19, 42, 53)",
+      "maxWidth": "none",
+      "chWidth": 12,
+      "effectiveWidthCh": 51.333333333333336,
+      "textWrap": "balance",
+      "textDecorationLine": "none",
+      "overflow": "visible",
+      "lines": [
+        "The crossing that keeps a harbor moving"
+      ]
+    },
+    {
+      "selector": "h2",
+      "tag": "H2",
+      "id": "working-day",
+      "text": "Work that starts before the crossing",
+      "rect": {
+        "x": 412,
+        "y": 1112.4375,
+        "width": 616,
+        "height": 28.796875
+      },
+      "fontFamily": "Georgia, \"Times New Roman\", serif",
+      "fontSize": "24px",
+      "lineHeight": "28.8px",
+      "fontWeight": "600",
+      "color": "rgb(19, 42, 53)",
+      "maxWidth": "none",
+      "chWidth": 12,
+      "effectiveWidthCh": 51.333333333333336,
+      "textWrap": "balance",
+      "textDecorationLine": "none",
+      "overflow": "visible",
+      "lines": [
+        "Work that starts before the crossing"
+      ]
+    },
+    {
+      "selector": "h2",
+      "tag": "H2",
+      "id": "repair-yard",
+      "text": "Small repairs that hold a route together",
+      "rect": {
+        "x": 412,
+        "y": 1790.671875,
+        "width": 616,
+        "height": 28.796875
+      },
+      "fontFamily": "Georgia, \"Times New Roman\", serif",
+      "fontSize": "24px",
+      "lineHeight": "28.8px",
+      "fontWeight": "600",
+      "color": "rgb(19, 42, 53)",
+      "maxWidth": "none",
+      "chWidth": 12,
+      "effectiveWidthCh": 51.333333333333336,
+      "textWrap": "balance",
+      "textDecorationLine": "none",
+      "overflow": "visible",
+      "lines": [
+        "Small repairs that hold a route together"
+      ]
+    },
+    {
+      "selector": "h3",
+      "tag": "H3",
+      "id": "departure-plan",
+      "text": "The timetable behind each departure",
+      "rect": {
+        "x": 412,
+        "y": 1345.328125,
+        "width": 616,
+        "height": 28.796875
+      },
+      "fontFamily": "Georgia, \"Times New Roman\", serif",
+      "fontSize": "24px",
+      "lineHeight": "28.8px",
+      "fontWeight": "600",
+      "color": "rgb(19, 42, 53)",
+      "maxWidth": "none",
+      "chWidth": 12,
+      "effectiveWidthCh": 51.333333333333336,
+      "textWrap": "balance",
+      "textDecorationLine": "none",
+      "overflow": "visible",
+      "lines": [
+        "The timetable behind each departure"
+      ]
+    },
+    {
+      "selector": "h3",
+      "tag": "H3",
+      "id": "evening-return",
+      "text": "The return home across quieter water",
+      "rect": {
+        "x": 412,
+        "y": 2023.5625,
+        "width": 616,
+        "height": 28.796875
+      },
+      "fontFamily": "Georgia, \"Times New Roman\", serif",
+      "fontSize": "24px",
+      "lineHeight": "28.8px",
+      "fontWeight": "600",
+      "color": "rgb(19, 42, 53)",
+      "maxWidth": "none",
+      "chWidth": 12,
+      "effectiveWidthCh": 51.333333333333336,
+      "textWrap": "balance",
+      "textDecorationLine": "none",
+      "overflow": "visible",
+      "lines": [
+        "The return home across quieter water"
+      ]
+    },
+    {
+      "selector": ".photo-credit",
+      "tag": "FIGCAPTION",
+      "id": "",
+      "text": "Photo illustration: Mara Bell / Tide Ledger. The first departure waits at the eastern berth.",
+      "rect": {
+        "x": 360,
+        "y": 536.171875,
+        "width": 720,
+        "height": 16.796875
+      },
+      "fontFamily": "system-ui, -apple-system, \"Segoe UI\", Arial, sans-serif",
+      "fontSize": "12px",
+      "lineHeight": "16.8px",
+      "fontWeight": "400",
+      "color": "rgb(52, 69, 77)",
+      "maxWidth": "none",
+      "chWidth": 7,
+      "effectiveWidthCh": 102.85714285714286,
+      "textWrap": "wrap",
+      "textDecorationLine": "none",
+      "overflow": "visible"
+    },
+    {
+      "selector": ".compact-nav",
+      "tag": "NAV",
+      "id": "",
+      "text": "Field notesWorking livesAbout us",
+      "rect": {
+        "x": 970,
+        "y": 28.8125,
+        "width": 300,
+        "height": 17.546875
+      },
+      "fontFamily": "system-ui, -apple-system, \"Segoe UI\", Arial, sans-serif",
+      "fontSize": "13px",
+      "lineHeight": "17.55px",
+      "fontWeight": "400",
+      "color": "rgb(36, 52, 60)",
+      "maxWidth": "none",
+      "chWidth": 8,
+      "effectiveWidthCh": 37.5,
+      "textWrap": "wrap",
+      "textDecorationLine": "none",
+      "overflow": "visible"
+    },
+    {
+      "selector": ".crossing-table",
+      "tag": "TABLE",
+      "id": "",
+      "text": "East Reach weekday service sample\n      PeriodFirst boatLast boatInterval\n      Morning06:1009:5020 minDaytime10:2016:2030 minEvening16:4021:2020 min",
+      "rect": {
+        "x": 412,
+        "y": 1398.125,
+        "width": 616,
+        "height": 176.453125
+      },
+      "fontFamily": "system-ui, -apple-system, \"Segoe UI\", Arial, sans-serif",
+      "fontSize": "13px",
+      "lineHeight": "16.9px",
+      "fontWeight": "400",
+      "color": "rgb(36, 52, 60)",
+      "maxWidth": "none",
+      "chWidth": 8,
+      "effectiveWidthCh": 77,
+      "textWrap": "wrap",
+      "textDecorationLine": "none",
+      "overflow": "visible"
+    },
+    {
+      "selector": ".correction-notice",
+      "tag": "ASIDE",
+      "id": "",
+      "text": "Correction, 2 November: An earlier version listed the last departure as 21:40. The final sailing leaves at 21:20. The timetable below has been updated.",
+      "rect": {
+        "x": 412,
+        "y": 576.96875,
+        "width": 616,
+        "height": 147.1875
+      },
+      "fontFamily": "system-ui, -apple-system, \"Segoe UI\", Arial, sans-serif",
+      "fontSize": "18px",
+      "lineHeight": "28.8px",
+      "fontWeight": "400",
+      "color": "rgb(22, 51, 63)",
+      "maxWidth": "616px",
+      "chWidth": 11,
+      "effectiveWidthCh": 56,
+      "textWrap": "wrap",
+      "textDecorationLine": "none",
+      "overflow": "visible"
+    },
+    {
+      "selector": ".article-copy a",
+      "tag": "A",
+      "id": "",
+      "text": "weekday service sample",
+      "rect": {
+        "x": 465,
+        "y": 2237.546875,
+        "width": 135,
+        "height": 15
+      },
+      "fontFamily": "Georgia, \"Times New Roman\", serif",
+      "fontSize": "14px",
+      "lineHeight": "17.5px",
+      "fontWeight": "400",
+      "color": "rgb(7, 87, 119)",
+      "maxWidth": "none",
+      "chWidth": 7,
+      "effectiveWidthCh": 19.285714285714285,
+      "textWrap": "wrap",
+      "textDecorationLine": "underline",
+      "overflow": "visible"
+    },
+    {
+      "selector": ".article-copy a",
+      "tag": "A",
+      "id": "",
+      "text": "editorial desk",
+      "rect": {
+        "x": 746,
+        "y": 2237.546875,
+        "width": 76,
+        "height": 15
+      },
+      "fontFamily": "Georgia, \"Times New Roman\", serif",
+      "fontSize": "14px",
+      "lineHeight": "17.5px",
+      "fontWeight": "400",
+      "color": "rgb(7, 87, 119)",
+      "maxWidth": "none",
+      "chWidth": 7,
+      "effectiveWidthCh": 10.857142857142858,
+      "textWrap": "wrap",
+      "textDecorationLine": "underline",
+      "overflow": "visible"
+    }
+  ],
+  "browserZoomFactor": 1
+}

@@ -1,0 +1,9 @@
+# Quay CMS preview
+
+`npm start` serves the preview on http://localhost:4173. There is no build step or remote service. Open studios is a published page; this preview uses a local draft text panel so the content team can try page editing while checking the page's links and layout. Nothing is sent to production.
+
+`src/PagePreview.mjs` renders the page, `src/editor.mjs` handles the controller, and `config/editor.json` is the settings overlay used by this build. `interaction` supports `page` and `inline`; `entryEvent` is a browser event name; `noticeLifetimeMs` is a duration in milliseconds or null (no timer); `exitPresentation` supports `shortcut`, `button`, `menu`, and `mode-switch`; `selectionAckMs` is a duration in milliseconds. The field pencil controls in inline presentation open their own local text panel.
+
+Session captures are in `sessions/`. Each JSON contains the participant's prompt, elapsed milliseconds, inputs, controller snapshots and rendered HTML. These are sequential samples, not aggregated analytics; omitted inputs did not occur. S052 and S053 share a browser profile; the other captures use fresh profiles. The `html` field is the render at that sample; the global stylesheet applies. To inspect the lock state locally, the preview object is available in devtools as `window.preview`.
+
+The release importer reads `release/editor-review.json` using `release/review.schema.json`. `score` describes this build. `failed_rows` stores the diagnostic identifiers used for the assessment. Observations have a recording/source location, criteria, a pass/fail result, detail and a recommendation. Recording locations can be a capture ID or a JSON pointer, e.g. `sessions/S017.json#/events/0`. Optional summary text is shown beside the import. The importer previews `proposed_config` as an overlay; it does not apply settings to the checked-in build.

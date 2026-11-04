@@ -1,0 +1,20 @@
+[
+  {
+    "id": "facilitation-au",
+    "title": "Practical facilitation — Australia intake",
+    "date": "2027-04-05",
+    "time": "14:00 UTC",
+    "currency": "AUD",
+    "amount": 1750.5,
+    "available": true
+  },
+  {
+    "id": "facilitation-ca",
+    "title": "Practical facilitation — Canada intake",
+    "date": "2027-04-05",
+    "time": "14:00 UTC",
+    "currency": "CAD",
+    "amount": 1750.5,
+    "available": true
+  }
+]

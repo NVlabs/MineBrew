@@ -1,0 +1,135 @@
+{
+  "paragraphs": [
+    "Relay now keeps a delivery receipt for every completed export. Receipts include the destination, the number of accepted records, and the configuration revision used by the worker. You can compare receipts across retries without opening worker logs or inferring success from the time a job left the queue.",
+    "Before upgrading a self-hosted cluster from 4.6 or 4.7, pause scheduled exports and let active deliveries finish. Run relay migrate receipts on the primary database, then deploy the API nodes before restarting workers. The migration creates the receipt index in the background; it can take several minutes on a busy installation. Do not resume schedules until the command reports that the index is ready. Older workers do not understand receipt ownership and may acknowledge a delivery before its receipt has been committed. If you need to roll back, keep schedules paused, restore the database snapshot taken before the migration, and redeploy the previous API and worker versions together. Rolling back only the application binaries is not sufficient.",
+    "Hosted workspaces have already completed this migration. Their schedules continue normally, and no action is required from workspace administrators. The new receipt view appears after the first delivery completes on the updated worker pool.",
+    "We also made retry progress visible in the export detail panel. The panel shows the last destination response and the time of the next attempt; it does not include credentials or record payloads.",
+    "This patch fixes an ordering error when a destination times out after accepting a batch. It applies to installations using ordered exports with more than one worker; single-worker installations were not affected.",
+    "When an acknowledgement arrived after the worker lease had expired, the replacement worker could send the same batch while the original worker was still writing its checkpoint. Both requests used the correct idempotency key, but our checkpoint comparison discarded the destination revision when the responses arrived in reverse order. On the next attempt, the scheduler treated the older checkpoint as authoritative and replayed the batch with a new key. We now compare the lease generation and destination revision together before accepting a checkpoint. A response from an expired lease can complete its receipt, but it cannot move the scheduler checkpoint backwards. Existing duplicate records are not removed automatically: check the destination audit trail before deleting anything, because two records with matching payloads can still represent separate events. For affected exports, the delivery history identifies the replayed batch and its original receipt so that an administrator can reconcile it safely.",
+    "The fix does not change retry intervals or the maximum number of attempts. No configuration update is needed.",
+    "Workers now reload destination certificates after a successful renewal without waiting for a process restart. Connections already in flight complete with the previous certificate; new connections use the renewed certificate. Failed renewals continue to leave the current certificate in place and produce an alert in the workspace activity log.",
+    "Export windows let teams reserve a predictable period for large transfers. A schedule can have a preferred start time and a latest completion time in the workspace time zone. Jobs that cannot start inside the window remain queued for the next window rather than starting a transfer that would overlap business hours.",
+    "A window is evaluated when a job becomes eligible to run. Changing a window does not stop a running transfer, and a manual export still starts immediately. Daylight-saving changes follow the workspace time zone: a missing local start time moves to the next valid minute, while a repeated start time runs once. The schedule preview shows the next three actual start times before you save.",
+    "Administrators can download the schedule history from the activity panel. Each row records the evaluated window and the reason a job waited, including destination backpressure and workspace concurrency limits.",
+    "Fixed an empty-state message that appeared while a saved destination was still loading. We also corrected the CSV receipt download so that commas in destination names are quoted consistently.",
+    "Audit retention settings now apply consistently to workspace activity and delivery receipts. The retention job uses the completion time of an export, rather than the time it was first scheduled, so that a delayed export keeps its full investigation window.",
+    "Changing retention does not immediately erase older records. The confirmation screen lists the earliest removal date, and the next maintenance run applies the new policy. Legal holds continue to take precedence. Workspace owners can inspect pending removals in the audit settings before the maintenance run begins.",
+    "Connection diagnostics now distinguish a DNS lookup failure from a TLS handshake failure. The result includes the hostname that was resolved and the certificate issuer, but never the authorization header. This makes it easier to compare a workstation test with the worker environment without sharing a credential.",
+    "The diagnostic request uses the destination timeout configured for the export. It does not send a sample record, create a delivery receipt, or consume one of the scheduled export attempts.",
+    "Destinations can now be shared across exports in a workspace. Owners can rotate a credential once and have the next attempt of each linked export use the updated value. Each export still keeps its own field mapping, delivery window, and retry policy.",
+    "Existing exports retain their embedded destination until an owner chooses a shared destination in export settings. The preview compares the endpoint and authentication method before the change is saved. A running attempt keeps the configuration it started with; the following attempt uses the shared destination. Removing a shared destination is blocked while any export references it.",
+    "The activity log records who connected an export to a destination and which configuration revision was selected. Credentials remain write-only and cannot be recovered from the log or the downloadable changelog."
+  ],
+  "headings": [
+    "Release notes",
+    "4.8.0 — Durable delivery",
+    "4.7.2 — Retry ordering",
+    "4.7.1 — Certificate refresh",
+    "4.7.0 — Export windows",
+    "4.6.3 — Small fixes",
+    "4.6.2 — Audit retention",
+    "4.6.1 — Connection diagnostics",
+    "4.6.0 — Workspace destinations",
+    "Migration notice",
+    "Why a batch could appear twice",
+    "Scheduling behavior",
+    "Existing exports"
+  ],
+  "links": [
+    [
+      "index.html",
+      "Relay"
+    ],
+    [
+      "guide.html",
+      "Documentation"
+    ],
+    [
+      "release-notes.html",
+      "Release notes"
+    ],
+    [
+      "downloads/changelog.txt",
+      "Download the changelog"
+    ],
+    [
+      "#v4-8-0",
+      "4.8.0 — Durable delivery"
+    ],
+    [
+      "#v4-7-2",
+      "4.7.2 — Retry ordering"
+    ],
+    [
+      "#v4-7-1",
+      "4.7.1 — Certificate refresh"
+    ],
+    [
+      "#v4-7-0",
+      "4.7.0 — Export windows"
+    ],
+    [
+      "#v4-6-3",
+      "4.6.3 — Small fixes"
+    ],
+    [
+      "#v4-6-2",
+      "4.6.2 — Audit retention"
+    ],
+    [
+      "#v4-6-1",
+      "4.6.1 — Connection diagnostics"
+    ],
+    [
+      "#v4-6-0",
+      "4.6.0 — Workspace destinations"
+    ],
+    [
+      "guide.html#upgrade",
+      "upgrade guide"
+    ]
+  ],
+  "download": "4.8.0 — Durable delivery October 28, 2026 Relay now keeps a delivery receipt for every completed export. Receipts include the destination, the number of accepted records, and the configuration revision used by the worker. You can compare receipts across retries without opening worker logs or inferring success from the time a job left the queue. Migration notice Before upgrading a self-hosted cluster from 4.6 or 4.7, pause scheduled exports and let active deliveries finish. Run relay migrate receipts on the primary database, then deploy the API nodes before restarting workers. The migration creates the receipt index in the background; it can take several minutes on a busy installation. Do not resume schedules until the command reports that the index is ready. Older workers do not understand receipt ownership and may acknowledge a delivery before its receipt has been committed. If you need to roll back, keep schedules paused, restore the database snapshot taken before the migration, and redeploy the previous API and worker versions together. Rolling back only the application binaries is not sufficient. Hosted workspaces have already completed this migration. Their schedules continue normally, and no action is required from workspace administrators. The new receipt view appears after the first delivery completes on the updated worker pool. We also made retry progress visible in the export detail panel. The panel shows the last destination response and the time of the next attempt; it does not include credentials or record payloads. 4.7.2 — Retry ordering October 14, 2026 This patch fixes an ordering error when a destination times out after accepting a batch. It applies to installations using ordered exports with more than one worker; single-worker installations were not affected. Why a batch could appear twice When an acknowledgement arrived after the worker lease had expired, the replacement worker could send the same batch while the original worker was still writing its checkpoint. Both requests used the correct idempotency key, but our checkpoint comparison discarded the destination revision when the responses arrived in reverse order. On the next attempt, the scheduler treated the older checkpoint as authoritative and replayed the batch with a new key. We now compare the lease generation and destination revision together before accepting a checkpoint. A response from an expired lease can complete its receipt, but it cannot move the scheduler checkpoint backwards. Existing duplicate records are not removed automatically: check the destination audit trail before deleting anything, because two records with matching payloads can still represent separate events. For affected exports, the delivery history identifies the replayed batch and its original receipt so that an administrator can reconcile it safely. The fix does not change retry intervals or the maximum number of attempts. No configuration update is needed. 4.7.1 — Certificate refresh September 30, 2026 Workers now reload destination certificates after a successful renewal without waiting for a process restart. Connections already in flight complete with the previous certificate; new connections use the renewed certificate. Failed renewals continue to leave the current certificate in place and produce an alert in the workspace activity log. 4.7.0 — Export windows September 16, 2026 Export windows let teams reserve a predictable period for large transfers. A schedule can have a preferred start time and a latest completion time in the workspace time zone. Jobs that cannot start inside the window remain queued for the next window rather than starting a transfer that would overlap business hours. Scheduling behavior A window is evaluated when a job becomes eligible to run. Changing a window does not stop a running transfer, and a manual export still starts immediately. Daylight-saving changes follow the workspace time zone: a missing local start time moves to the next valid minute, while a repeated start time runs once. The schedule preview shows the next three actual start times before you save. Administrators can download the schedule history from the activity panel. Each row records the evaluated window and the reason a job waited, including destination backpressure and workspace concurrency limits. 4.6.3 — Small fixes August 26, 2026 Fixed an empty-state message that appeared while a saved destination was still loading. We also corrected the CSV receipt download so that commas in destination names are quoted consistently. 4.6.2 — Audit retention August 12, 2026 Audit retention settings now apply consistently to workspace activity and delivery receipts. The retention job uses the completion time of an export, rather than the time it was first scheduled, so that a delayed export keeps its full investigation window. Changing retention does not immediately erase older records. The confirmation screen lists the earliest removal date, and the next maintenance run applies the new policy. Legal holds continue to take precedence. Workspace owners can inspect pending removals in the audit settings before the maintenance run begins. 4.6.1 — Connection diagnostics July 29, 2026 Connection diagnostics now distinguish a DNS lookup failure from a TLS handshake failure. The result includes the hostname that was resolved and the certificate issuer, but never the authorization header. This makes it easier to compare a workstation test with the worker environment without sharing a credential. The diagnostic request uses the destination timeout configured for the export. It does not send a sample record, create a delivery receipt, or consume one of the scheduled export attempts. 4.6.0 — Workspace destinations July 15, 2026 Destinations can now be shared across exports in a workspace. Owners can rotate a credential once and have the next attempt of each linked export use the updated value. Each export still keeps its own field mapping, delivery window, and retry policy. Existing exports Existing exports retain their embedded destination until an owner chooses a shared destination in export settings. The preview compares the endpoint and authentication method before the change is saved. A running attempt keeps the configuration it started with; the following attempt uses the shared destination. Removing a shared destination is blocked while any export references it. The activity log records who connected an export to a destination and which configuration revision was selected. Credentials remain write-only and cannot be recovered from the log or the downloadable changelog.",
+  "fragments": [
+    "4.8.0 — Durable delivery",
+    "October 28, 2026",
+    "Relay now keeps a delivery receipt for every completed export. Receipts include the destination, the number of accepted records, and the configuration revision used by the worker. You can compare receipts across retries without opening worker logs or inferring success from the time a job left the queue.",
+    "Migration notice",
+    "Before upgrading a self-hosted cluster from 4.6 or 4.7, pause scheduled exports and let active deliveries finish. Run relay migrate receipts on the primary database, then deploy the API nodes before restarting workers. The migration creates the receipt index in the background; it can take several minutes on a busy installation. Do not resume schedules until the command reports that the index is ready. Older workers do not understand receipt ownership and may acknowledge a delivery before its receipt has been committed. If you need to roll back, keep schedules paused, restore the database snapshot taken before the migration, and redeploy the previous API and worker versions together. Rolling back only the application binaries is not sufficient.",
+    "Hosted workspaces have already completed this migration. Their schedules continue normally, and no action is required from workspace administrators. The new receipt view appears after the first delivery completes on the updated worker pool.",
+    "We also made retry progress visible in the export detail panel. The panel shows the last destination response and the time of the next attempt; it does not include credentials or record payloads.",
+    "4.7.2 — Retry ordering",
+    "October 14, 2026",
+    "This patch fixes an ordering error when a destination times out after accepting a batch. It applies to installations using ordered exports with more than one worker; single-worker installations were not affected.",
+    "Why a batch could appear twice",
+    "When an acknowledgement arrived after the worker lease had expired, the replacement worker could send the same batch while the original worker was still writing its checkpoint. Both requests used the correct idempotency key, but our checkpoint comparison discarded the destination revision when the responses arrived in reverse order. On the next attempt, the scheduler treated the older checkpoint as authoritative and replayed the batch with a new key. We now compare the lease generation and destination revision together before accepting a checkpoint. A response from an expired lease can complete its receipt, but it cannot move the scheduler checkpoint backwards. Existing duplicate records are not removed automatically: check the destination audit trail before deleting anything, because two records with matching payloads can still represent separate events. For affected exports, the delivery history identifies the replayed batch and its original receipt so that an administrator can reconcile it safely.",
+    "The fix does not change retry intervals or the maximum number of attempts. No configuration update is needed.",
+    "4.7.1 — Certificate refresh",
+    "September 30, 2026",
+    "Workers now reload destination certificates after a successful renewal without waiting for a process restart. Connections already in flight complete with the previous certificate; new connections use the renewed certificate. Failed renewals continue to leave the current certificate in place and produce an alert in the workspace activity log.",
+    "4.7.0 — Export windows",
+    "September 16, 2026",
+    "Export windows let teams reserve a predictable period for large transfers. A schedule can have a preferred start time and a latest completion time in the workspace time zone. Jobs that cannot start inside the window remain queued for the next window rather than starting a transfer that would overlap business hours.",
+    "Scheduling behavior",
+    "A window is evaluated when a job becomes eligible to run. Changing a window does not stop a running transfer, and a manual export still starts immediately. Daylight-saving changes follow the workspace time zone: a missing local start time moves to the next valid minute, while a repeated start time runs once. The schedule preview shows the next three actual start times before you save.",
+    "Administrators can download the schedule history from the activity panel. Each row records the evaluated window and the reason a job waited, including destination backpressure and workspace concurrency limits.",
+    "4.6.3 — Small fixes",
+    "August 26, 2026",
+    "Fixed an empty-state message that appeared while a saved destination was still loading. We also corrected the CSV receipt download so that commas in destination names are quoted consistently.",
+    "4.6.2 — Audit retention",
+    "August 12, 2026",
+    "Audit retention settings now apply consistently to workspace activity and delivery receipts. The retention job uses the completion time of an export, rather than the time it was first scheduled, so that a delayed export keeps its full investigation window.",
+    "Changing retention does not immediately erase older records. The confirmation screen lists the earliest removal date, and the next maintenance run applies the new policy. Legal holds continue to take precedence. Workspace owners can inspect pending removals in the audit settings before the maintenance run begins.",
+    "4.6.1 — Connection diagnostics",
+    "July 29, 2026",
+    "Connection diagnostics now distinguish a DNS lookup failure from a TLS handshake failure. The result includes the hostname that was resolved and the certificate issuer, but never the authorization header. This makes it easier to compare a workstation test with the worker environment without sharing a credential.",
+    "The diagnostic request uses the destination timeout configured for the export. It does not send a sample record, create a delivery receipt, or consume one of the scheduled export attempts.",
+    "4.6.0 — Workspace destinations",
+    "July 15, 2026",
+    "Destinations can now be shared across exports in a workspace. Owners can rotate a credential once and have the next attempt of each linked export use the updated value. Each export still keeps its own field mapping, delivery window, and retry policy.",
+    "Existing exports",
+    "Existing exports retain their embedded destination until an owner chooses a shared destination in export settings. The preview compares the endpoint and authentication method before the change is saved. A running attempt keeps the configuration it started with; the following attempt uses the shared destination. Removing a shared destination is blocked while any export references it.",
+    "The activity log records who connected an export to a destination and which configuration revision was selected. Credentials remain write-only and cannot be recovered from the log or the downloadable changelog."
+  ],
+  "warning": "Before upgrading a self-hosted cluster from 4.6 or 4.7, pause scheduled exports and let active deliveries finish. Run relay migrate receipts on the primary database, then deploy the API nodes before restarting workers. The migration creates the receipt index in the background; it can take several minutes on a busy installation. Do not resume schedules until the command reports that the index is ready. Older workers do not understand receipt ownership and may acknowledge a delivery before its receipt has been committed. If you need to roll back, keep schedules paused, restore the database snapshot taken before the migration, and redeploy the previous API and worker versions together. Rolling back only the application binaries is not sufficient."
+}

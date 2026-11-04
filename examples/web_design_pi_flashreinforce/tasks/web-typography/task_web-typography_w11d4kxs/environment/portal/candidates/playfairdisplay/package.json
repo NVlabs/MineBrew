@@ -1,0 +1,10 @@
+{
+  "id": "playfairdisplay",
+  "family": "Playfair Display",
+  "faces": {
+    "regular": "candidates/playfairdisplay/web/regular.woff2",
+    "bold": "candidates/playfairdisplay/web/bold.woff2",
+    "italic": "candidates/playfairdisplay/web/italic.woff2",
+    "boldItalic": "candidates/playfairdisplay/web/boldItalic.woff2"
+  }
+}

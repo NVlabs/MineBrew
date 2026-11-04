@@ -1,0 +1,1 @@
+I need the workshop catalog ready for client demos. The cards feel rough, and the page feels abandoned before a studio has added any workshops. Polish both catalog fixtures in this project; keep the workshop content and the existing New workshop flow.

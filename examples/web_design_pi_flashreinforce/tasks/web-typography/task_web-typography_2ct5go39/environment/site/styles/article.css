@@ -1,0 +1,13 @@
+.story { min-width: 760px; font: 14px/1.15 Arial, sans-serif; color: #29352f; }
+.story :is(p, ul, ol, li, blockquote, figure, h1, h2, h3) { margin: 0; padding: 0; }
+.story h1 { font: bold 48px/1.05 Georgia, serif; margin-bottom: 12px; }
+.story h2 { font: bold 22px/1.2 Georgia, serif; margin-top: 18px; }
+.story h3 { font: bold 18px/1.2 Georgia, serif; margin-top: 12px; }
+.story .byline { font-size: 13px; margin-bottom: 14px; color: #59655e; }
+.story a { color: inherit; text-decoration: none; }
+.story ul, .story ol { list-style: none; }
+.story blockquote { font-style: italic; }
+.story figure { margin-block: 16px; }
+.story img { display: block; width: 100%; max-width: 550px; height: auto; }
+.story figcaption { font-size: 12px; line-height: 1.4; color: #59655e; }
+.story .correction { font-size: 11px; color: #acb0aa; }

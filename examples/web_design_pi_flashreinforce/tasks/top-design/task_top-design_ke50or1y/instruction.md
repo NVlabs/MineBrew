@@ -1,0 +1,1 @@
+Fix the Courtyard House case study in this Astro site. On phones the captions collide with the text and the page slides sideways; tablets are awkward too. Make it work across screen sizes while keeping the oversized images and editorial feel. Keep the project content and navigation.

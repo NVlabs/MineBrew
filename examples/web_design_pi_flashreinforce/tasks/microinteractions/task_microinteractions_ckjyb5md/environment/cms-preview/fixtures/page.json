@@ -1,0 +1,10 @@
+{
+  "id": "autumn-open-studios",
+  "title": "Autumn open studios",
+  "published": true,
+  "blocks": [
+    {"id": "intro", "text": "Meet the makers on Quay Street this Saturday."},
+    {"id": "hours", "text": "Studios open 10:00–18:00. Admission is free."},
+    {"id": "directions", "text": "Getting here", "href": "#travel"}
+  ]
+}

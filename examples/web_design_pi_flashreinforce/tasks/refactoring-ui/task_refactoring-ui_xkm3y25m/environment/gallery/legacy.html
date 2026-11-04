@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Vellum / Invoice preview</title><link rel="stylesheet" href="styles/tokens.css">
+<style>
+* { box-sizing: border-box; }
+body { margin: 32px; font: 16px/1.5 system-ui,sans-serif; color: var(--color-text); background: var(--color-canvas); }
+main { max-width: 600px; margin: 32px auto; }
+article { background: var(--card-bg); color: var(--card-fg); padding: 24px; }
+button { background: var(--button-bg); color: var(--button-fg); border: 0; padding: 8px 16px; font: inherit; }
+.badge { display: inline-block; padding: 4px 8px; background: var(--badge-success-bg); color: var(--badge-success-fg); }
+a { color: var(--color-primary); }
+small { color: var(--color-muted); }
+</style></head><body><main><img src="assets/brand.svg" alt="Vellum" width="156" height="40"><h1>Invoice preview</h1><article id="invoice"><h2>Studio workspace</h2><p>November · 12 seats</p><p>$240.00 <span class="badge" id="invoice-status">Paid</span></p><button id="invoice-button">Download invoice</button><p><small>Paid on November 1</small></p></article><p><a href="index.html">Back to components</a></p></main></body></html>

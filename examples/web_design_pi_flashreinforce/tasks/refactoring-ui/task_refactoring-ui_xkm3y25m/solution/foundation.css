@@ -1,0 +1,89 @@
+:root {
+  --neutral-50: #f8f7fb;
+  --neutral-100: #edeaf3;
+  --neutral-200: #d6d1e3;
+  --neutral-300: #b9b1cc;
+  --neutral-500: #7e7297;
+  --neutral-600: #645773;
+  --neutral-800: #392e4d;
+  --neutral-900: #20172e;
+
+  --primary-50: #faf7ff;
+  --primary-100: #eee5fb;
+  --primary-200: #dac8f3;
+  --primary-300: #b99be8;
+  --primary-500: #7040c0;
+  --primary-600: #5c329f;
+  --primary-800: #3e216f;
+  --primary-900: #24153d;
+
+  --success-50: #f5fcf7;
+  --success-100: #dff3e6;
+  --success-200: #b5dfc5;
+  --success-300: #7cbd97;
+  --success-500: #2c8051;
+  --success-600: #21653f;
+  --success-800: #15442a;
+  --success-900: #102c1c;
+
+  --danger-50: #fff7f7;
+  --danger-100: #fbe6e8;
+  --danger-200: #f2c5cb;
+  --danger-300: #df97a3;
+  --danger-500: #c13d55;
+  --danger-600: #a02c42;
+  --danger-800: #691c2c;
+  --danger-900: #3b151d;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  --radius-none: 0px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-full: 9999px;
+  --inset-padding: var(--space-2);
+  --radius-inset: max(0px, calc(var(--radius-xl) - var(--inset-padding)));
+
+  --shadow-low: 0 1px 2px rgb(32 23 46 / 0.08), 0 2px 4px rgb(32 23 46 / 0.04);
+  --shadow-floating: 0 2px 4px rgb(32 23 46 / 0.08), 0 12px 20px rgb(32 23 46 / 0.12);
+  --shadow-dialog: 0 4px 8px rgb(32 23 46 / 0.10), 0 24px 36px rgb(32 23 46 / 0.18);
+
+  --color-canvas: var(--neutral-50);
+  --color-surface: #ffffff;
+  --color-inset: var(--neutral-100);
+  --color-text: var(--neutral-900);
+  --color-muted: var(--neutral-600);
+  --color-border: var(--neutral-200);
+  --color-primary: var(--primary-500);
+  --color-primary-hover: var(--primary-600);
+  --color-primary-active: var(--primary-800);
+  --color-success: var(--success-600);
+  --color-success-subtle: var(--success-100);
+  --color-danger: var(--danger-600);
+  --color-danger-subtle: var(--danger-100);
+  --color-danger-hover: var(--danger-800);
+  --color-on-accent: #ffffff;
+
+  --button-bg: var(--color-primary);
+  --button-fg: var(--color-on-accent);
+  --badge-success-bg: var(--color-success-subtle);
+  --badge-success-fg: var(--color-success);
+  --badge-danger-bg: var(--color-danger-subtle);
+  --badge-danger-fg: var(--color-danger);
+  --card-bg: var(--color-surface);
+  --card-fg: var(--color-text);
+  --menu-bg: var(--color-surface);
+  --menu-fg: var(--color-text);
+  --dialog-bg: var(--color-surface);
+  --dialog-fg: var(--color-text);
+  --confirm-bg: var(--color-danger);
+  --confirm-fg: var(--color-on-accent);
+}

@@ -1,0 +1,17 @@
+<h1>$heading</h1>
+<p>$event_title</p>
+<p id="availability" class="badge">$availability</p>
+<p>Course pack by post · Certificate in your booking name</p>
+<div id="form-status" role="alert">$status</div>
+<form method="post" action="/book">
+<input type="hidden" name="locale" value="$locale">
+<input type="hidden" name="event" value="$event_id">
+<div class="field" id="attendee-name"><label class="field-label" for="name">$name_label</label><div><input id="name" name="name" autocomplete="name" value="$name" required>$name_error</div></div>
+<div class="field" id="attendee-country"><label class="field-label" for="country">$country_label</label><div><select id="country" name="country" autocomplete="country">$countries</select>$country_error</div></div>
+<div class="field" id="attendee-street"><label class="field-label" for="street">$street_label</label><div><input id="street" name="street" autocomplete="street-address" value="$street" required>$street_error</div></div>
+<div class="field" id="attendee-city"><label class="field-label" for="city">$city_label</label><div><input id="city" name="city" autocomplete="address-level2" value="$city" required>$city_error</div></div>
+<div class="field" id="attendee-region"><label class="field-label" for="region">$region_label</label><div><select id="region" name="region" autocomplete="address-level1">$states</select>$region_error</div></div>
+<div class="field" id="attendee-postal"><label class="field-label" for="postal">$postal_label</label><div><input id="postal" name="postal" autocomplete="postal-code" value="$postal" required>$postal_error</div></div>
+<div class="field" id="attendee-phone"><label class="field-label" for="phone">$phone_label</label><div><input id="phone" name="phone" type="tel" autocomplete="tel" value="$phone" required>$phone_error</div></div>
+<button type="submit">$submit</button>
+</form>

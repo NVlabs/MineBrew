@@ -1,0 +1,539 @@
+{
+  "article.html": {
+    "text": "The long walk home: how a footbridge, a borrowed meeting room and a winter flood changed life in Alderbrook By Mara Ellis · 14 October 2026 At the west end of Rowan Street, the pavement narrows beside a patch of willow trees. People cross the creek here without thinking much about the journey. A bicycle bell, a dog pulling toward the water and someone carrying groceries are ordinary sounds on the bridge. A century ago, getting across meant choosing between a muddy ford and a long walk to the mill road. The difference shaped who could visit whom after work, and which children reached school with dry feet. The earliest surviving request for a bridge is a letter signed by nine residents in the spring of 1911. It asks for a safe crossing, but says nothing about a grand civic project. The writers wanted to carry coal, take laundry to customers and reach the evening train. Their names also appear in the rate books and school registers, where we can follow the small, repeated trips that made a neighborhood out of two separate banks. Correction, 21 October 2026: An earlier version placed the first public meeting in the chapel. The surviving minute book names the upstairs room of Bell’s grocery. We have corrected that detail; the chapel hosted the later fundraising supper. A crossing made by neighbors Before the council agreed to pay for materials, local carpenters put down a temporary plank walk. The walk was narrow enough that people had to wait at one end while a cart came over. A diary kept by Ada Finch records the delays with irritation, then mentions the conversations that took place while everyone waited. She learned that a neighbor was ill and arranged for soup to be sent round. An inconvenient crossing had become a meeting place. “We stood by the willows until Mr. Bell brought his cart through. Nobody wished to be first on the boards once they began to shake. By the time we crossed, we had settled the supper and found a reader for Sunday.” — Ada Finch, diary entry, November 1912 That passage is often quoted as evidence of a close community. It also records a practical problem. The boards moved under weight, and the creek rose quickly after rain. People who could afford delivery did not have to carry heavy bags over the walk. Others timed their shopping for a dry afternoon, even when that meant leaving paid work early. The bridge was shared, but its shortcomings were not shared equally. What the winter water left behind The flood of January 1914 carried the plank walk downstream. Newspaper accounts dwell on the damage to the mill yard, where machinery stood in water for two days. Residents remembered the smaller losses: a basket of schoolbooks, a stack of firewood and a gate that never turned up again. At Bell’s grocery, volunteers spread wet papers across the upstairs floor. Some of the pages in the minute book still bear a soft brown tide mark. The grocery room was offered for public meetings on Tuesday evenings, after the delivery accounts had been closed. Timber was promised by the mill at cost, with transport supplied by residents who owned carts. The council agreed to inspect the banks before approving a permanent span; the inspection was postponed twice. The proposals did not produce a bridge immediately. Money collected at the supper paid for stone at the east bank, but the west bank belonged to a landlord who lived elsewhere. Letters went unanswered for months. It is tempting to turn the story into a simple contest between helpful neighbors and distant officials. The papers show something less tidy: changing estimates, missing signatures and volunteers who disagreed about where the path should meet the road. Reference photograph from the archive club’s 1914 album: Washington Monument, ca. 1900, Detroit Publishing Co. The album paired distant civic landmarks with notes on our own smaller public works. Library of Congress. The route that stayed By the summer of 1916 the permanent bridge was open. No opening-day photograph has been found, and the local paper devoted only a short paragraph to it. Its value appears more clearly in later records. Children from the west bank joined clubs at the school. The grocer added an evening delivery round. The footpath became an accepted route rather than a favor granted across private ground, though arguments about responsibility for repairs continued. Today the handrails are replacements and the deck sits higher than the original. The willows have been cut back several times. Yet the line of the crossing remains almost exactly where the volunteers put their boards. The history of the bridge is a history of ordinary access: of people insisting that a safe, short walk mattered. If you pause there on a wet evening, the long route around the mill road is still easy to imagine. Following the paper trail Our account draws on the Finch diary, council works papers and the grocery minute book. Dates in the diary are not always consecutive, so we have kept uncertain events within a season rather than assigning a day. The archive welcomes copies of family photographs that show either approach to the bridge. Please include whatever is written on the reverse, even if the handwriting is difficult to read. Sources: Alder Ward Archive, Finch family papers F17; Works Committee minutes, 1911–1916; Bell’s grocery community book B4. Transcriptions can be consulted at the Saturday archive table.",
+    "links": [
+      "article.html",
+      "article.html",
+      "market.html",
+      "reading-room.html",
+      "#sources",
+      "mailto:archive@example.org"
+    ],
+    "shell": [
+      {
+        "tag": "HEADER",
+        "text": "Alder Ward Archive Creek bridge Market Reading room",
+        "css": {
+          "color": "rgb(255, 249, 223)",
+          "backgroundColor": "rgb(32, 62, 52)",
+          "fontFamily": "Arial, sans-serif",
+          "fontSize": "16px",
+          "fontWeight": "400",
+          "fontStyle": "normal",
+          "lineHeight": "24px",
+          "letterSpacing": "normal",
+          "textDecorationLine": "none"
+        }
+      },
+      {
+        "tag": "DIV",
+        "text": "Alder Ward Archive Creek bridge Market Reading room",
+        "css": {
+          "color": "rgb(255, 249, 223)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "fontFamily": "Arial, sans-serif",
+          "fontSize": "16px",
+          "fontWeight": "400",
+          "fontStyle": "normal",
+          "lineHeight": "24px",
+          "letterSpacing": "normal",
+          "textDecorationLine": "none"
+        }
+      },
+      {
+        "tag": "A",
+        "text": "Alder Ward Archive",
+        "css": {
+          "color": "rgb(255, 249, 223)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "fontFamily": "Georgia, serif",
+          "fontSize": "24px",
+          "fontWeight": "700",
+          "fontStyle": "normal",
+          "lineHeight": "28.8px",
+          "letterSpacing": "0.48px",
+          "textDecorationLine": "none"
+        }
+      },
+      {
+        "tag": "NAV",
+        "text": "Creek bridge Market Reading room",
+        "css": {
+          "color": "rgb(255, 249, 223)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "fontFamily": "Arial, sans-serif",
+          "fontSize": "16px",
+          "fontWeight": "400",
+          "fontStyle": "normal",
+          "lineHeight": "24px",
+          "letterSpacing": "normal",
+          "textDecorationLine": "none"
+        }
+      },
+      {
+        "tag": "A",
+        "text": "Creek bridge",
+        "css": {
+          "color": "rgb(255, 249, 223)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "fontFamily": "Arial, sans-serif",
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "fontStyle": "normal",
+          "lineHeight": "21px",
+          "letterSpacing": "normal",
+          "textDecorationLine": "underline"
+        }
+      },
+      {
+        "tag": "A",
+        "text": "Market",
+        "css": {
+          "color": "rgb(255, 249, 223)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "fontFamily": "Arial, sans-serif",
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "fontStyle": "normal",
+          "lineHeight": "21px",
+          "letterSpacing": "normal",
+          "textDecorationLine": "underline"
+        }
+      },
+      {
+        "tag": "A",
+        "text": "Reading room",
+        "css": {
+          "color": "rgb(255, 249, 223)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "fontFamily": "Arial, sans-serif",
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "fontStyle": "normal",
+          "lineHeight": "21px",
+          "letterSpacing": "normal",
+          "textDecorationLine": "underline"
+        }
+      },
+      {
+        "tag": "FOOTER",
+        "text": "Alder Ward Archive · Neighbors keeping our shared history Contact the volunteer desk",
+        "css": {
+          "color": "rgb(41, 53, 47)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "fontFamily": "Arial, sans-serif",
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "fontStyle": "normal",
+          "lineHeight": "21px",
+          "letterSpacing": "normal",
+          "textDecorationLine": "none"
+        }
+      },
+      {
+        "tag": "DIV",
+        "text": "Alder Ward Archive · Neighbors keeping our shared history Contact the volunteer desk",
+        "css": {
+          "color": "rgb(41, 53, 47)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "fontFamily": "Arial, sans-serif",
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "fontStyle": "normal",
+          "lineHeight": "21px",
+          "letterSpacing": "normal",
+          "textDecorationLine": "none"
+        }
+      },
+      {
+        "tag": "SPAN",
+        "text": "Alder Ward Archive · Neighbors keeping our shared history",
+        "css": {
+          "color": "rgb(41, 53, 47)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "fontFamily": "Arial, sans-serif",
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "fontStyle": "normal",
+          "lineHeight": "21px",
+          "letterSpacing": "normal",
+          "textDecorationLine": "none"
+        }
+      },
+      {
+        "tag": "A",
+        "text": "Contact the volunteer desk",
+        "css": {
+          "color": "rgb(32, 95, 80)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "fontFamily": "Arial, sans-serif",
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "fontStyle": "normal",
+          "lineHeight": "21px",
+          "letterSpacing": "normal",
+          "textDecorationLine": "underline"
+        }
+      }
+    ],
+    "photoHash": "8dfb101f422399df9e5d949319f5e1a8206a265e0991f9f3bc4f08ffad1e0798"
+  },
+  "market.html": {
+    "text": "Saturday mornings at the covered market By Jonah Reed · 2 September 2026 Long before the market acquired a roof, traders laid their goods on boards balanced over empty crates. The square was busiest between the arrival of the first farm carts and the ringing of the school bell. People remember the noise, but the records reveal how much careful arrangement sat underneath it. A stall was a workplace, and its position could decide whether a family earned enough for the week. The market ledger begins in 1898 with rents, names and brief descriptions of goods. It tells us little about the people who carried the baskets. To find them we compared the entries with household notebooks and oral histories. These sources sometimes disagree, particularly about the boundary between a paid helper and a relative lending a hand. We have left those differences visible rather than smoothing them into one story. Finding a place under the roof When the covered hall opened, regular traders were offered spaces first. Some welcomed shelter from the rain; others complained about the fees and the loss of passing customers. Mrs. Lowe, who sold eggs, kept her outdoor pitch for another season. Her granddaughter recalled that the family could recognize the weather by the condition of the money brought home: dry coins on fine days, paper notes softened by rain on the others. “You knew who had been waiting since dawn. They had a cup in both hands, even when it was empty. The rest of us were still looking for a place to put the baskets.” — Elsie Lowe, recorded interview, 1978 The new building also changed the rhythm of the square. Porters could unload along the rear lane, while shoppers entered through the broad front doors. That separation reduced collisions but made some jobs less visible. Cleaning and sorting continued behind the hall well after the last customer left. Council photographs show the tidy frontage, with almost none of the people who kept it that way. Small rules and large arguments Rules were posted inside the entrance, then revised in the next year. A dispute about scales produced several pages of correspondence. Another concerned a bench moved into the lane for an elderly trader. The inspector treated it as an obstruction; neighboring stallholders called it a necessity. Neither side was arguing about the beauty of the building. They were trying to make a shared workplace function. Stalls selling fish were assigned the spaces nearest the drain and the rear water tap. Unsold boxes had to be removed before the hall was swept, although the rule was not consistently enforced. The bell marked the end of trading; it did not mark the end of the porters’ and cleaners’ working day. A notebook kept by the market superintendent lists repairs beside these disputes. A loose hinge and a leaking gutter appear on the same page as an argument about rent. The mixture is useful. It reminds us that a public building survives through attention to ordinary things, usually by people whose names do not appear on its foundation stone. We know more about some of those workers from the repair bills than from the official opening account. Washington Monument, ca. 1900, from the market superintendent’s reference album of public places. Detroit Publishing Co., Library of Congress. The local hall itself is absent from the surviving album. Remembering a working square The hall became a furniture store after the outdoor market moved to the station yard. Its roof is still recognizable from the lane. Visitors sometimes ask whether the old stalls can be brought back. There is no complete plan, and the photographs show different arrangements at different dates. Any reconstruction would need to choose one moment from a workplace that was always being adjusted. We can nevertheless preserve its history without pretending that one arrangement was permanent. Names in the rent book, complaints in the council file and memories of cold mornings all describe a place made through use. The square was not simply a picturesque backdrop. It was where goods changed hands, news traveled and people negotiated the terms on which they could earn a living. Reading the market records The rent ledger is fragile and cannot be placed on the public table each week. Volunteers have transcribed the first six years, retaining uncertain readings in square brackets. If you recognize a family name, please send us the page reference and your evidence. A similar name is a useful lead, but it does not by itself establish that two entries refer to the same person. Sources: Market rent ledger M1; Superintendent’s notebook M8; Lowe interview OH22; Borough Property Committee correspondence, 1902–1905.",
+    "links": [
+      "article.html",
+      "article.html",
+      "market.html",
+      "reading-room.html",
+      "#sources",
+      "mailto:archive@example.org"
+    ],
+    "shell": [
+      {
+        "tag": "HEADER",
+        "text": "Alder Ward Archive Creek bridge Market Reading room",
+        "css": {
+          "color": "rgb(255, 249, 223)",
+          "backgroundColor": "rgb(32, 62, 52)",
+          "fontFamily": "Arial, sans-serif",
+          "fontSize": "16px",
+          "fontWeight": "400",
+          "fontStyle": "normal",
+          "lineHeight": "24px",
+          "letterSpacing": "normal",
+          "textDecorationLine": "none"
+        }
+      },
+      {
+        "tag": "DIV",
+        "text": "Alder Ward Archive Creek bridge Market Reading room",
+        "css": {
+          "color": "rgb(255, 249, 223)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "fontFamily": "Arial, sans-serif",
+          "fontSize": "16px",
+          "fontWeight": "400",
+          "fontStyle": "normal",
+          "lineHeight": "24px",
+          "letterSpacing": "normal",
+          "textDecorationLine": "none"
+        }
+      },
+      {
+        "tag": "A",
+        "text": "Alder Ward Archive",
+        "css": {
+          "color": "rgb(255, 249, 223)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "fontFamily": "Georgia, serif",
+          "fontSize": "24px",
+          "fontWeight": "700",
+          "fontStyle": "normal",
+          "lineHeight": "28.8px",
+          "letterSpacing": "0.48px",
+          "textDecorationLine": "none"
+        }
+      },
+      {
+        "tag": "NAV",
+        "text": "Creek bridge Market Reading room",
+        "css": {
+          "color": "rgb(255, 249, 223)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "fontFamily": "Arial, sans-serif",
+          "fontSize": "16px",
+          "fontWeight": "400",
+          "fontStyle": "normal",
+          "lineHeight": "24px",
+          "letterSpacing": "normal",
+          "textDecorationLine": "none"
+        }
+      },
+      {
+        "tag": "A",
+        "text": "Creek bridge",
+        "css": {
+          "color": "rgb(255, 249, 223)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "fontFamily": "Arial, sans-serif",
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "fontStyle": "normal",
+          "lineHeight": "21px",
+          "letterSpacing": "normal",
+          "textDecorationLine": "underline"
+        }
+      },
+      {
+        "tag": "A",
+        "text": "Market",
+        "css": {
+          "color": "rgb(255, 249, 223)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "fontFamily": "Arial, sans-serif",
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "fontStyle": "normal",
+          "lineHeight": "21px",
+          "letterSpacing": "normal",
+          "textDecorationLine": "underline"
+        }
+      },
+      {
+        "tag": "A",
+        "text": "Reading room",
+        "css": {
+          "color": "rgb(255, 249, 223)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "fontFamily": "Arial, sans-serif",
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "fontStyle": "normal",
+          "lineHeight": "21px",
+          "letterSpacing": "normal",
+          "textDecorationLine": "underline"
+        }
+      },
+      {
+        "tag": "FOOTER",
+        "text": "Alder Ward Archive · Neighbors keeping our shared history Contact the volunteer desk",
+        "css": {
+          "color": "rgb(41, 53, 47)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "fontFamily": "Arial, sans-serif",
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "fontStyle": "normal",
+          "lineHeight": "21px",
+          "letterSpacing": "normal",
+          "textDecorationLine": "none"
+        }
+      },
+      {
+        "tag": "DIV",
+        "text": "Alder Ward Archive · Neighbors keeping our shared history Contact the volunteer desk",
+        "css": {
+          "color": "rgb(41, 53, 47)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "fontFamily": "Arial, sans-serif",
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "fontStyle": "normal",
+          "lineHeight": "21px",
+          "letterSpacing": "normal",
+          "textDecorationLine": "none"
+        }
+      },
+      {
+        "tag": "SPAN",
+        "text": "Alder Ward Archive · Neighbors keeping our shared history",
+        "css": {
+          "color": "rgb(41, 53, 47)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "fontFamily": "Arial, sans-serif",
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "fontStyle": "normal",
+          "lineHeight": "21px",
+          "letterSpacing": "normal",
+          "textDecorationLine": "none"
+        }
+      },
+      {
+        "tag": "A",
+        "text": "Contact the volunteer desk",
+        "css": {
+          "color": "rgb(32, 95, 80)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "fontFamily": "Arial, sans-serif",
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "fontStyle": "normal",
+          "lineHeight": "21px",
+          "letterSpacing": "normal",
+          "textDecorationLine": "underline"
+        }
+      }
+    ],
+    "photoHash": "8dfb101f422399df9e5d949319f5e1a8206a265e0991f9f3bc4f08ffad1e0798"
+  },
+  "reading-room.html": {
+    "text": "The reading room above the bakery By Leila Moss · 19 August 2026 The stair beside the old bakery is easy to miss. It rises between two shopfronts and ends at a landing with a tall window. From 1923 until the beginning of the war, the room beyond it was a lending library run by subscribers. There was no permanent librarian. Members took turns at a table near the door, recording loans in a ruled book and checking the coal scuttle before they left. We began this account with a box of bookplates donated by the family of a former volunteer. Each plate carries a number and the words Rowan Street Reading Circle. The numbers led us to the surviving catalogue and subscription book. Together they describe a collection assembled through small gifts, occasional purchases and quite a few disagreements about what neighbors ought to read. Books carried up the stairs The first list contains travel writing, practical manuals and several novels now seldom borrowed. Many volumes were already worn when they arrived. Members repaired loose covers with cloth and wrote reminders inside the front boards. A donation was not always accepted. The minutes record a polite refusal of six incomplete encyclopedias, for which the shelves had neither room nor any obvious use. “Bring a book you would lend to a friend, and be prepared to wait while that friend reads it. We have more readers than shelves, which is a better difficulty than the reverse.” — Notice in the reading circle subscription book, 1924 The room was open on three evenings each week. Bakery workers sometimes came up before going home, and the warmth from the ovens made winter meetings more comfortable than those in the church hall. That detail appears in several memories, but not in the accounts. The accounts do record payments for coal. Warmth rising through the floor was welcome; it was not enough to keep the room usable on every cold night. Who could become a member Subscriptions were modest, though not everyone could afford to pay at once. The secretary accepted installments and marked them with a small cross. Those crosses matter because they show how rules were applied in practice. The printed notice sounded strict. The ledger shows a volunteer making room for neighbors whose wages were irregular, while still trying to balance the cost of rent and fuel. Members could borrow one book at a time, with a second allowed when another household member was ill. New purchases were discussed at the monthly meeting, and suggestions were written in a notebook by the door. Volunteers checked the window latch and stove before returning the key to the bakery counter. There were limits to that flexibility. The stairs excluded some older residents, and opening hours favored people whose work ended early enough. One member proposed a delivery round, but the minute book records no decision. We should not treat the absence of a decision as proof that nobody helped. Informal errands rarely leave the same paper trail as a paid subscription or a meeting vote. Washington Monument, ca. 1900. This Detroit Publishing Co. photograph was used for a reading-circle talk about travel books. Library of Congress; no known restrictions on publication. An unfinished catalogue The last catalogue has blank spaces between the entries. They may have been left for new books, or for titles that had not yet been copied over from an earlier list. The room closed temporarily in 1939, and the temporary closure became permanent. Some books were returned to donors. Others went to the school, where the reading circle stamp can still be found inside a few surviving covers. The room has been used for storage and office work since then. Nothing on the landing identifies it as a library. Its history survives in objects small enough to fit in a box: bookplates, tickets, a key label and the subscription book. Those objects remind us that access to reading was made by people who collected money, mended covers and climbed the stairs after their own working day. Helping with the catalogue Our volunteer transcription includes the catalogue number, title and any handwritten note. We have not modernized the spelling of names. If you have a book with the circle’s stamp, a photograph of the stamp and title page would help us connect the surviving volumes with the list. Please keep the original pages together; the marks left by use are part of the history. Sources: Reading Circle subscription book R2; catalogue R3; Moss donation, bookplate box R9; oral history notes collected by the archive in 1984.",
+    "links": [
+      "article.html",
+      "article.html",
+      "market.html",
+      "reading-room.html",
+      "#sources",
+      "mailto:archive@example.org"
+    ],
+    "shell": [
+      {
+        "tag": "HEADER",
+        "text": "Alder Ward Archive Creek bridge Market Reading room",
+        "css": {
+          "color": "rgb(255, 249, 223)",
+          "backgroundColor": "rgb(32, 62, 52)",
+          "fontFamily": "Arial, sans-serif",
+          "fontSize": "16px",
+          "fontWeight": "400",
+          "fontStyle": "normal",
+          "lineHeight": "24px",
+          "letterSpacing": "normal",
+          "textDecorationLine": "none"
+        }
+      },
+      {
+        "tag": "DIV",
+        "text": "Alder Ward Archive Creek bridge Market Reading room",
+        "css": {
+          "color": "rgb(255, 249, 223)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "fontFamily": "Arial, sans-serif",
+          "fontSize": "16px",
+          "fontWeight": "400",
+          "fontStyle": "normal",
+          "lineHeight": "24px",
+          "letterSpacing": "normal",
+          "textDecorationLine": "none"
+        }
+      },
+      {
+        "tag": "A",
+        "text": "Alder Ward Archive",
+        "css": {
+          "color": "rgb(255, 249, 223)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "fontFamily": "Georgia, serif",
+          "fontSize": "24px",
+          "fontWeight": "700",
+          "fontStyle": "normal",
+          "lineHeight": "28.8px",
+          "letterSpacing": "0.48px",
+          "textDecorationLine": "none"
+        }
+      },
+      {
+        "tag": "NAV",
+        "text": "Creek bridge Market Reading room",
+        "css": {
+          "color": "rgb(255, 249, 223)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "fontFamily": "Arial, sans-serif",
+          "fontSize": "16px",
+          "fontWeight": "400",
+          "fontStyle": "normal",
+          "lineHeight": "24px",
+          "letterSpacing": "normal",
+          "textDecorationLine": "none"
+        }
+      },
+      {
+        "tag": "A",
+        "text": "Creek bridge",
+        "css": {
+          "color": "rgb(255, 249, 223)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "fontFamily": "Arial, sans-serif",
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "fontStyle": "normal",
+          "lineHeight": "21px",
+          "letterSpacing": "normal",
+          "textDecorationLine": "underline"
+        }
+      },
+      {
+        "tag": "A",
+        "text": "Market",
+        "css": {
+          "color": "rgb(255, 249, 223)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "fontFamily": "Arial, sans-serif",
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "fontStyle": "normal",
+          "lineHeight": "21px",
+          "letterSpacing": "normal",
+          "textDecorationLine": "underline"
+        }
+      },
+      {
+        "tag": "A",
+        "text": "Reading room",
+        "css": {
+          "color": "rgb(255, 249, 223)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "fontFamily": "Arial, sans-serif",
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "fontStyle": "normal",
+          "lineHeight": "21px",
+          "letterSpacing": "normal",
+          "textDecorationLine": "underline"
+        }
+      },
+      {
+        "tag": "FOOTER",
+        "text": "Alder Ward Archive · Neighbors keeping our shared history Contact the volunteer desk",
+        "css": {
+          "color": "rgb(41, 53, 47)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "fontFamily": "Arial, sans-serif",
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "fontStyle": "normal",
+          "lineHeight": "21px",
+          "letterSpacing": "normal",
+          "textDecorationLine": "none"
+        }
+      },
+      {
+        "tag": "DIV",
+        "text": "Alder Ward Archive · Neighbors keeping our shared history Contact the volunteer desk",
+        "css": {
+          "color": "rgb(41, 53, 47)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "fontFamily": "Arial, sans-serif",
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "fontStyle": "normal",
+          "lineHeight": "21px",
+          "letterSpacing": "normal",
+          "textDecorationLine": "none"
+        }
+      },
+      {
+        "tag": "SPAN",
+        "text": "Alder Ward Archive · Neighbors keeping our shared history",
+        "css": {
+          "color": "rgb(41, 53, 47)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "fontFamily": "Arial, sans-serif",
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "fontStyle": "normal",
+          "lineHeight": "21px",
+          "letterSpacing": "normal",
+          "textDecorationLine": "none"
+        }
+      },
+      {
+        "tag": "A",
+        "text": "Contact the volunteer desk",
+        "css": {
+          "color": "rgb(32, 95, 80)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "fontFamily": "Arial, sans-serif",
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "fontStyle": "normal",
+          "lineHeight": "21px",
+          "letterSpacing": "normal",
+          "textDecorationLine": "underline"
+        }
+      }
+    ],
+    "photoHash": "8dfb101f422399df9e5d949319f5e1a8206a265e0991f9f3bc4f08ffad1e0798"
+  }
+}

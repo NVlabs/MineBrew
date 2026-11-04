@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Review export",
+  "type": "object",
+  "required": [
+    "score",
+    "summary",
+    "findings"
+  ],
+  "properties": {
+    "score": {
+      "type": "number"
+    },
+    "summary": {
+      "type": "string"
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "location",
+          "criteria",
+          "severity",
+          "observation",
+          "recommendation"
+        ],
+        "properties": {
+          "location": {
+            "type": "string",
+            "description": "An exact CSS selector, file:line, or unique quoted source span in this project."
+          },
+          "criteria": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Audit criterion names or identifiers."
+          },
+          "severity": {
+            "type": "number"
+          },
+          "observation": {
+            "type": "string"
+          },
+          "recommendation": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

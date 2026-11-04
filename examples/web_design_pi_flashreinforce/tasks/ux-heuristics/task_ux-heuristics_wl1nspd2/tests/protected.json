@@ -1,0 +1,14 @@
+{
+  "server.py": "3290ffa106615852b8939c2259f92c5fafe252f9c924ca7532f7be2db5518f7a",
+  "views/contact.html": "9148b0f4965930eb6b7167309ae8e67de697b0597f6af58b769e20a507805375",
+  "views/trial.html": "a07c5b18d2e59319f19725ca1ff4707e748f90087442a8a600378155814dcd9c",
+  "views/review.html": "6b3c3194fc38238dc65a8cf667a94646c00b1d06833bb9c685d7f8c91de5b4eb",
+  "views/offer.html": "6a72192b213ef487b5706b9b94546dbb23506936106fbb8ec71d034063fb25cd",
+  "views/checkout.html": "2876b3a4c0a4d433ee2d4ad8c0cedbe9fb1e3287ded0b81a1b297ba44363a47d",
+  "views/help.html": "1aca9b5bb437c911ec3396ef4c32dca4ffe53f52f00e31e7589cdaa75c7df501",
+  "views/account.html": "0f8f924e8b885a478d89107a739be167e0499d3102b46c7a7794e05186cc1090",
+  "views/retention.html": "ee506035ec6d3dc9c9456859ee4e2c9f913d88f25a02f9e3491524e0abf36b65",
+  "data/support.json": "8448177876dad958c02ea23cb3f9813ac61c1a1c2795bcfc4305a8df3fc8442f",
+  "data/cohort.json": "5544e978dfc5eb8f555648e5a0fe3783e19a91457158ce6af92e2b4ec06b07c8",
+  "data/prices.json": "c426cedcecb7ec3f40557afd567c314bf1c9523ba3bdcf34a3725acddcc38250"
+}

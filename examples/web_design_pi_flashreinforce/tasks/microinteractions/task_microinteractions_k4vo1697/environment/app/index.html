@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Archive Desk</title>
+<style>
+:root{font:16px system-ui;color:#203a45;background:#f0f4f3}body{max-width:960px;margin:36px auto;padding:0 24px}header{display:flex;justify-content:space-between;align-items:center}nav{display:flex;gap:12px}button,select,textarea{font:inherit}button{border:1px solid #65818a;border-radius:5px;padding:9px 16px;cursor:pointer;background:white;color:#203a45}button:hover{background:#ddebea}button:active{background:#b8d0cd}button:disabled{opacity:.5;cursor:default}button:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #006cc3;outline-offset:3px}.primary{background:#12695c;color:white}.primary:hover{background:#095146}main{background:white;border-radius:12px;padding:28px;margin-top:28px}label{display:block;margin:12px 0}select{padding:9px;min-width:240px}textarea{display:block;width:95%;min-height:180px;margin:16px 0}.muted{color:#516973}.track{background:#e0e8ed;height:14px;border-radius:8px;overflow:hidden;margin:16px 0}.fill{height:100%;background:#007da0;transition:width .3s}#tray{background:white;border:1px solid #b4c9c5;border-radius:8px;margin-top:20px;padding:18px}#tray:empty{display:none}.error{color:#9d2424}.success{color:#176336}small{display:block}li{padding:8px}details{margin:16px 0}
+</style></head><body>
+<header><div><h1>Archive Desk</h1><p class="muted">Westhaven Historical Trust</p></div>
+<nav aria-label="Workspace"><button data-route="upload">Upload</button><button data-route="collections">Collections</button><button data-route="notes">Notes</button></nav></header>
+<main id="view"></main><aside id="tray" aria-label="Background tasks"></aside>
+<script type="module">
+import {transport,catalog,profiles} from './transport.js';
+let route='upload';
+let selected=catalog.archives[0].id;
+let profile='office';
+let dispose=()=>{};
+const view=document.querySelector('#view'),tray=document.querySelector('#tray');
+function renderRoute(){
+ dispose();tray.replaceChildren();
+ if(route==='upload') UploadPanel();
+ if(route==='collections') view.innerHTML='<h2>Collections</h2><ul><li>Harbor maps · 218 items</li><li>Oral histories · 93 items</li><li>Municipal ledgers · 1,408 items</li></ul>';
+ if(route==='notes'){
+   view.innerHTML='<h2>Working notes</h2><label for="notes">Accession notes</label><textarea id="notes"></textarea><button id="save-notes">Save notes</button><p id="note-result"></p>';
+   const box=view.querySelector('textarea');box.value=localStorage.getItem('accessionNotes')||'';
+   view.querySelector('#save-notes').onclick=()=>{localStorage.setItem('accessionNotes',box.value);view.querySelector('#note-result').textContent='Notes saved';};
+ }
+}
+function UploadPanel(){
+ let pct=0,id=null,ticker;
+ view.innerHTML=`<h2>Upload archive</h2><label for="archive">Archive package</label><select id="archive"></select><p id="package-info" class="muted"></p><details><summary>Local playback</summary><label for="profile">Connection capture</label><select id="profile"></select></details><button id="start" class="primary">Upload archive</button><section id="upload-state"></section>`;
+ const picker=view.querySelector('#archive');
+ catalog.archives.forEach(a=>picker.add(new Option(a.name,a.id)));picker.value=selected;
+ const captures=view.querySelector('#profile');Object.entries(profiles).forEach(([k,v])=>captures.add(new Option(v,k)));captures.value=profile;
+ function describe(){const a=catalog.archives.find(a=>a.id===selected);view.querySelector('#package-info').textContent=a.description+' · '+(a.bytes/1024**3).toFixed(1)+' GiB';}
+ picker.onchange=()=>{selected=picker.value;describe();};describe();captures.onchange=()=>profile=captures.value;
+ const state=view.querySelector('#upload-state'),start=view.querySelector('#start');
+ function draw(text){state.innerHTML=`<p>${text}</p><div class="track"><div class="fill" style="width:${pct}%"></div></div><span>${Math.round(pct)}%</span><p><button id="cancel">Cancel</button></p>`;state.querySelector('#cancel').onclick=()=>{clearInterval(ticker);pct=0;state.textContent='Upload dismissed';start.disabled=false;};}
+ function begin(){
+  start.disabled=true;
+  id=transport.start(catalog.archives.find(a=>a.id===selected),profile);
+  setTimeout(()=>draw('Uploading archive…'),600);
+  ticker=setInterval(()=>{pct=Math.min(99,pct+3);draw('Uploading archive…');},500);
+ }
+ start.onclick=begin;
+ function receive({detail:e}){
+  if(e.id!==id)return;
+  if(e.type==='ack'&&e.acknowledgedBytes>=e.totalBytes){clearInterval(ticker);pct=100;draw('Upload complete');start.disabled=false;}
+  if(e.type==='failed'){clearInterval(ticker);pct=0;state.innerHTML='<p class="error">'+e.detail+'</p><button id="retry">Try again</button>';state.querySelector('#retry').onclick=begin;start.disabled=false;}
+ }
+ transport.addEventListener('upload',receive);
+ dispose=()=>{clearInterval(ticker);transport.removeEventListener('upload',receive);};
+}
+document.querySelectorAll('[data-route]').forEach(b=>b.onclick=()=>{route=b.dataset.route;renderRoute();});
+renderRoute();
+</script></body></html>

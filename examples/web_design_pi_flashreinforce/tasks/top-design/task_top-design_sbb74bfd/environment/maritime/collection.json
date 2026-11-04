@@ -1,0 +1,42 @@
+[
+  {
+    "id": "lead",
+    "title": "Sounding lead",
+    "accession": "M.17.4",
+    "date": "1911",
+    "caption": "A hollow in the lead held tallow, bringing a trace of the seabed back aboard. The crew read sand and shell as well as depth.",
+    "transcript": "The tallow cup still carries pale shell fragments. The sounding line was marked by hand; a missed call could strand a loaded boat."
+  },
+  {
+    "id": "ledger",
+    "title": "Tide ledger",
+    "accession": "M.42.8",
+    "date": "1908–1912",
+    "caption": "Beside the tide heights, a clerk recorded names of crews waiting for safe passage. A column of numbers also holds a record of working lives.",
+    "transcript": "On 6 November the clerk added “returned for the smaller boat” beside a falling tide. The entry records a rescue absent from the shipping summary."
+  },
+  {
+    "id": "chart",
+    "title": "Harbour chart",
+    "accession": "M.9.2",
+    "date": "1910",
+    "caption": "A pencilled route bends around a newly formed shoal. The printed harbour was never final: local knowledge kept revising it.",
+    "transcript": "Three crossings are erased beneath the final route. The marks suggest repeated decisions, rather than one survey that settled the matter."
+  },
+  {
+    "id": "oilskin",
+    "title": "Oilskin repair",
+    "accession": "M.31.6",
+    "date": "1913",
+    "caption": "A square patch joins two worn panels. The garment records the shore work that kept crews dry, often uncredited in the official accounts.",
+    "transcript": "A second line of small stitches crosses the first repair. Neither the maker nor the person who mended it was named at accession."
+  },
+  {
+    "id": "shutter",
+    "title": "Signal shutter",
+    "accession": "M.65.1",
+    "date": "1915",
+    "caption": "Before electric signals reached the quay, opening this wooden shutter changed the message seen across the channel. Safety depended on someone watching.",
+    "transcript": "Paint wear follows the handle, not the outer frame. The object was operated from shelter during rough weather; its watcher remained on duty."
+  }
+]

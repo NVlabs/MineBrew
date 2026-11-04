@@ -1,0 +1,5 @@
+Upstream: https://github.com/google/fonts/tree/2fe1e8c6b137fb13041a7cfca6fdcd8a910ea4dc/ofl/atkinsonhyperlegible
+The upstream directory retains the original font binaries, metadata, description and license.
+Web files: WOFF2 static instances at 400 and 700, upright and italic; fontTools 4.55.3.
+Export repertoire: U+0000–024F, U+0370–03FF, U+1F00–1FFF, U+2000–206F, U+20A0–20CF, U+2212, intersected with the upstream character map. Layout features retained.
+Local samples: run the portal preview and select this package.

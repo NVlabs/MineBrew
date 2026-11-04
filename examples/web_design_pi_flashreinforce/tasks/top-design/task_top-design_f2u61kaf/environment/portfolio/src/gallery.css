@@ -1,0 +1,7 @@
+.spread-gallery { width: 1120px; }
+.spread-rail { display: flex; gap: 40px; width: 100%; overflow-x: auto; scrollbar-width: none; }
+.spread-rail::-webkit-scrollbar { display: none; }
+.spread { flex: 0 0 1120px; margin: 0; }
+.spread img { width: 100%; height: auto; display: block; }
+.spread figcaption { margin-top: 18px; color: var(--muted); font-size: 16px; }
+.spread-rail:focus { outline: none; }

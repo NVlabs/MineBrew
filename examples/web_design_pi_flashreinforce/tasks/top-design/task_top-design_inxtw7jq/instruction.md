@@ -1,0 +1,3 @@
+Review this launch-page branch before I hand it back to engineering. The big visual decisions and copy have signoff, but I don’t want a handsome hero to stand in for a release review. This is Relay’s private-beta launch; the local checkout and response recordings are in /work/relay.
+
+Fill our review-template.json into release-review.json with an honest score and actionable release issues, using the import shape in review-format.md. Inspect the signup states as well as the page. I need a review only: leave the candidate source, assets, fixtures, and existing project documentation intact so engineering can reproduce what you found.

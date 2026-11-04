@@ -1,0 +1,6 @@
+FROM python:3.12.9-slim-bookworm@sha256:32432ed74044491491c7bd9e11f78d25f7053218ca39af3d5bb038280610086b
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
+WORKDIR /home/coordinator/booking
+COPY booking/ ./
+EXPOSE 8000
+CMD ["python3", "server.py"]

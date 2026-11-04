@@ -1,0 +1,55 @@
+* { box-sizing: border-box; }
+:root { color-scheme: light; }
+html { font-size: 16px; }
+body {
+  margin: 0;
+  background: #fbfaf7;
+  color: #24343c;
+  font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+}
+a { color: #075777; text-decoration: underline; text-underline-offset: 0.16em; }
+a:focus-visible { outline: 3px solid #075777; outline-offset: 4px; }
+.site-header { border-bottom: 1px solid #c8cfcc; padding: 20px 24px; }
+.header-inner { max-width: 1100px; margin: auto; display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: center; justify-content: space-between; }
+.brand { font-size: 22px; font-weight: 700; color: #132a35; }
+.compact-nav { display: flex; flex-wrap: wrap; gap: 10px 22px; font-size: 13px; line-height: 1.35; }
+main { padding: 32px 24px 64px; }
+.feature { width: 100%; max-width: 960px; margin: auto; }
+.article-head { max-width: 616px; margin: 0 auto 24px; }
+.kicker { font-size: 16px; font-weight: 600; margin: 0 0 12px; }
+.byline { font-size: 16px; margin: 16px 0 0; }
+.article-head h1, .article-copy h2, .article-copy h3 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 24px;
+  font-weight: 600;
+  color: #132a35;
+  line-height: 1.2;
+  text-wrap: balance;
+  margin: 1.5em 0 0.5em;
+}
+.article-head h1 { margin-top: 0; }
+.hero { max-width: 720px; margin: 24px auto; }
+.hero img { display: block; width: 100%; height: auto; }
+.photo-credit { font-size: 12px; line-height: 1.4; margin-top: 8px; color: #34454d; }
+.correction-notice { max-width: 616px; margin: 24px auto; padding: 16px; border-left: 4px solid #075777; background: #e6f0f2; color: #16333f; font-size: 18px; line-height: 1.6; }
+.article-copy {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 14px;
+  max-width: 88ch;
+  line-height: 1.25;
+  margin-inline: auto;
+  overflow-wrap: break-word;
+}
+.article-copy p { margin: 0 0 1.15em; }
+.article-copy strong { font-weight: 700; }
+.crossing-table { width: 100%; table-layout: fixed; border-collapse: collapse; margin-block: 24px; font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif; font-size: 13px; line-height: 1.3; font-variant-numeric: tabular-nums; }
+.crossing-table caption { text-align: left; font-weight: 700; margin-bottom: 8px; }
+.crossing-table th, .crossing-table td { padding: 10px 6px; text-align: left; vertical-align: top; border-bottom: 1px solid #bfc9cb; overflow-wrap: anywhere; }
+.crossing-table th { font-weight: 700; }
+footer { max-width: 616px; margin: 36px auto 0; font-size: 16px; line-height: 1.6; }
+@media (max-width: 480px) {
+  main { padding: 24px 20px 48px; }
+  .site-header { padding: 16px 20px; }
+}

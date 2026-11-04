@@ -1,0 +1,394 @@
+{
+  "screen": "/index.html",
+  "elements": [
+    {
+      "tag": "header",
+      "attributes": {
+        "id": "site-header"
+      },
+      "text": "Common Ground Exchange HomeListingsAbout Search grantsSearch",
+      "id": "site-header"
+    },
+    {
+      "tag": "a",
+      "attributes": {
+        "id": "site-name",
+        "class": "brand",
+        "href": "/index.html"
+      },
+      "text": "Common Ground Exchange",
+      "id": "site-name"
+    },
+    {
+      "tag": "form",
+      "attributes": {
+        "id": "grant-search",
+        "role": "search",
+        "action": "/listings.html",
+        "method": "get"
+      },
+      "text": "Search grantsSearch",
+      "id": "grant-search"
+    },
+    {
+      "id": "search-q",
+      "tag": "input",
+      "text": "",
+      "attributes": {
+        "id": "search-q",
+        "name": "q",
+        "type": "search"
+      }
+    },
+    {
+      "tag": "main",
+      "attributes": {
+        "id": "main"
+      },
+      "text": "Where possibility takes rootTogether, toward a brighter tomorrow. Start a conversationExplore our approachJoin the circle Welcome to Common Ground Exchange. We are so pleased that you have taken the time to visit and become part of a conversation that means so much to all of us. Since our earliest days, we have believed in the extraordinary potential of people coming together with a shared sense of purpose. We see every visit as the beginning of a relationship and every relationship as an opportunity to build something lasting. Our dedicated volunteers bring care, enthusiasm and a deep commitment to making a difference to everything they do. As you explore these pages, we hope you will feel inspired by the spirit of collaboration that connects our work. Thank you for being here, for bringing your curiosity, and for joining us on this continuing journey toward stronger connections and brighter possibilities for everyone in our community. Searching and reading listings is free. No account required.Common Ground Exchange does not award the listed grants. Each funder sets its terms and decides awards. Our constellationsSprout Loom Beacon Bridge Compass Canopy Ripple Hearth Spark Anchor Orbit Mosaic Trail Recent listingsGarden starter fundSupport for garden starter fund in Millford County.Up to $1,500 \u00b7 Millford Garden TrustEligible: Resident groups in Millford CountyDeadline: 2026-12-04Neighborhood arts fundSupport for neighborhood arts fund in Millford County.Up to $3,000 \u00b7 River Arts CouncilEligible: Nonprofits and artist collectives in Millford CountyDeadline: 2026-12-11View all grant listings About Common Ground ExchangeOur volunteers maintain a directory of community grants from independent funders for Millford County projects. We do not offer consulting or assess applications. ContactFor directory corrections, contact our commmunity team at hello@commonground.example. VolunteerHelp keep funder notices current. Email hello@commonground.example to ask about the next volunteer orientation.",
+      "id": "main"
+    },
+    {
+      "tag": "section",
+      "attributes": {
+        "id": "hero",
+        "class": "hero"
+      },
+      "text": "Where possibility takes rootTogether, toward a brighter tomorrow.",
+      "id": "hero"
+    },
+    {
+      "tag": "h1",
+      "attributes": {
+        "id": "hero-title"
+      },
+      "text": "Where possibility takes root",
+      "id": "hero-title"
+    },
+    {
+      "tag": "p",
+      "attributes": {
+        "id": "hero-tagline",
+        "class": "tagline"
+      },
+      "text": "Together, toward a brighter tomorrow.",
+      "id": "hero-tagline"
+    },
+    {
+      "tag": "div",
+      "attributes": {
+        "id": "hero-actions",
+        "class": "actions"
+      },
+      "text": "Start a conversationExplore our approachJoin the circle",
+      "id": "hero-actions"
+    },
+    {
+      "tag": "a",
+      "attributes": {
+        "id": "action-conversation",
+        "class": "button",
+        "href": "#conversation"
+      },
+      "text": "Start a conversation",
+      "id": "action-conversation"
+    },
+    {
+      "tag": "a",
+      "attributes": {
+        "id": "action-approach",
+        "class": "button",
+        "href": "#about"
+      },
+      "text": "Explore our approach",
+      "id": "action-approach"
+    },
+    {
+      "tag": "a",
+      "attributes": {
+        "id": "action-circle",
+        "class": "button",
+        "href": "#volunteer"
+      },
+      "text": "Join the circle",
+      "id": "action-circle"
+    },
+    {
+      "tag": "div",
+      "attributes": {
+        "id": "welcome",
+        "class": "welcome"
+      },
+      "text": "Welcome to Common Ground Exchange. We are so pleased that you have taken the time to visit and become part of a conversation that means so much to all of us. Since our earliest days, we have believed in the extraordinary potential of people coming together with a shared sense of purpose. We see every visit as the beginning of a relationship and every relationship as an opportunity to build something lasting. Our dedicated volunteers bring care, enthusiasm and a deep commitment to making a difference to everything they do. As you explore these pages, we hope you will feel inspired by the spirit of collaboration that connects our work. Thank you for being here, for bringing your curiosity, and for joining us on this continuing journey toward stronger connections and brighter possibilities for everyone in our community.",
+      "id": "welcome"
+    },
+    {
+      "tag": "p",
+      "attributes": {
+        "id": "access-note"
+      },
+      "text": "Searching and reading listings is free. No account required.",
+      "id": "access-note"
+    },
+    {
+      "tag": "p",
+      "attributes": {
+        "id": "awarder-note"
+      },
+      "text": "Common Ground Exchange does not award the listed grants. Each funder sets its terms and decides awards.",
+      "id": "awarder-note"
+    },
+    {
+      "tag": "section",
+      "attributes": {
+        "id": "collections"
+      },
+      "text": "Our constellationsSprout Loom Beacon Bridge Compass Canopy Ripple Hearth Spark Anchor Orbit Mosaic Trail",
+      "id": "collections"
+    },
+    {
+      "tag": "h2",
+      "attributes": {
+        "id": "collections-title"
+      },
+      "text": "Our constellations",
+      "id": "collections-title"
+    },
+    {
+      "tag": "div",
+      "attributes": {
+        "id": "entry-tiles",
+        "class": "tiles"
+      },
+      "text": "Sprout Loom Beacon Bridge Compass Canopy Ripple Hearth Spark Anchor Orbit Mosaic Trail",
+      "id": "entry-tiles"
+    },
+    {
+      "tag": "a",
+      "attributes": {
+        "id": "entry-01",
+        "class": "tile",
+        "href": "/listings.html?collection=Sprout"
+      },
+      "text": "Sprout",
+      "id": "entry-01"
+    },
+    {
+      "tag": "a",
+      "attributes": {
+        "id": "entry-02",
+        "class": "tile",
+        "href": "/listings.html?collection=Loom"
+      },
+      "text": "Loom",
+      "id": "entry-02"
+    },
+    {
+      "tag": "a",
+      "attributes": {
+        "id": "entry-03",
+        "class": "tile",
+        "href": "/listings.html?collection=Beacon"
+      },
+      "text": "Beacon",
+      "id": "entry-03"
+    },
+    {
+      "tag": "a",
+      "attributes": {
+        "id": "entry-04",
+        "class": "tile",
+        "href": "/listings.html?collection=Bridge"
+      },
+      "text": "Bridge",
+      "id": "entry-04"
+    },
+    {
+      "tag": "a",
+      "attributes": {
+        "id": "entry-05",
+        "class": "tile",
+        "href": "/listings.html?collection=Compass"
+      },
+      "text": "Compass",
+      "id": "entry-05"
+    },
+    {
+      "tag": "a",
+      "attributes": {
+        "id": "entry-06",
+        "class": "tile",
+        "href": "/listings.html?collection=Canopy"
+      },
+      "text": "Canopy",
+      "id": "entry-06"
+    },
+    {
+      "tag": "a",
+      "attributes": {
+        "id": "entry-07",
+        "class": "tile",
+        "href": "/listings.html?collection=Ripple"
+      },
+      "text": "Ripple",
+      "id": "entry-07"
+    },
+    {
+      "tag": "a",
+      "attributes": {
+        "id": "entry-08",
+        "class": "tile",
+        "href": "/listings.html?collection=Hearth"
+      },
+      "text": "Hearth",
+      "id": "entry-08"
+    },
+    {
+      "tag": "a",
+      "attributes": {
+        "id": "entry-09",
+        "class": "tile",
+        "href": "/listings.html?collection=Spark"
+      },
+      "text": "Spark",
+      "id": "entry-09"
+    },
+    {
+      "tag": "a",
+      "attributes": {
+        "id": "entry-10",
+        "class": "tile",
+        "href": "/listings.html?collection=Anchor"
+      },
+      "text": "Anchor",
+      "id": "entry-10"
+    },
+    {
+      "tag": "a",
+      "attributes": {
+        "id": "entry-11",
+        "class": "tile",
+        "href": "/listings.html?collection=Orbit"
+      },
+      "text": "Orbit",
+      "id": "entry-11"
+    },
+    {
+      "tag": "a",
+      "attributes": {
+        "id": "entry-12",
+        "class": "tile",
+        "href": "/listings.html?collection=Mosaic"
+      },
+      "text": "Mosaic",
+      "id": "entry-12"
+    },
+    {
+      "tag": "a",
+      "attributes": {
+        "id": "entry-13",
+        "class": "tile",
+        "href": "/listings.html?collection=Trail"
+      },
+      "text": "Trail",
+      "id": "entry-13"
+    },
+    {
+      "tag": "section",
+      "attributes": {
+        "id": "featured"
+      },
+      "text": "Recent listingsGarden starter fundSupport for garden starter fund in Millford County.Up to $1,500 \u00b7 Millford Garden TrustEligible: Resident groups in Millford CountyDeadline: 2026-12-04Neighborhood arts fundSupport for neighborhood arts fund in Millford County.Up to $3,000 \u00b7 River Arts CouncilEligible: Nonprofits and artist collectives in Millford CountyDeadline: 2026-12-11View all grant listings",
+      "id": "featured"
+    },
+    {
+      "tag": "article",
+      "attributes": {
+        "id": "g01"
+      },
+      "text": "Garden starter fundSupport for garden starter fund in Millford County.Up to $1,500 \u00b7 Millford Garden TrustEligible: Resident groups in Millford CountyDeadline: 2026-12-04",
+      "id": "g01"
+    },
+    {
+      "tag": "p",
+      "attributes": {
+        "id": "g01-eligibility"
+      },
+      "text": "Eligible: Resident groups in Millford County",
+      "id": "g01-eligibility"
+    },
+    {
+      "tag": "p",
+      "attributes": {
+        "id": "g01-deadline"
+      },
+      "text": "Deadline: 2026-12-04",
+      "id": "g01-deadline"
+    },
+    {
+      "tag": "article",
+      "attributes": {
+        "id": "g02"
+      },
+      "text": "Neighborhood arts fundSupport for neighborhood arts fund in Millford County.Up to $3,000 \u00b7 River Arts CouncilEligible: Nonprofits and artist collectives in Millford CountyDeadline: 2026-12-11",
+      "id": "g02"
+    },
+    {
+      "tag": "p",
+      "attributes": {
+        "id": "g02-eligibility"
+      },
+      "text": "Eligible: Nonprofits and artist collectives in Millford County",
+      "id": "g02-eligibility"
+    },
+    {
+      "tag": "p",
+      "attributes": {
+        "id": "g02-deadline"
+      },
+      "text": "Deadline: 2026-12-11",
+      "id": "g02-deadline"
+    },
+    {
+      "tag": "a",
+      "attributes": {
+        "id": "all-listings",
+        "href": "/listings.html"
+      },
+      "text": "View all grant listings",
+      "id": "all-listings"
+    },
+    {
+      "tag": "section",
+      "attributes": {
+        "id": "about"
+      },
+      "text": "About Common Ground ExchangeOur volunteers maintain a directory of community grants from independent funders for Millford County projects. We do not offer consulting or assess applications.",
+      "id": "about"
+    },
+    {
+      "tag": "section",
+      "attributes": {
+        "id": "conversation"
+      },
+      "text": "ContactFor directory corrections, contact our commmunity team at hello@commonground.example.",
+      "id": "conversation"
+    },
+    {
+      "tag": "p",
+      "attributes": {
+        "id": "contact-copy"
+      },
+      "text": "For directory corrections, contact our commmunity team at hello@commonground.example.",
+      "id": "contact-copy"
+    },
+    {
+      "tag": "section",
+      "attributes": {
+        "id": "volunteer"
+      },
+      "text": "VolunteerHelp keep funder notices current. Email hello@commonground.example to ask about the next volunteer orientation.",
+      "id": "volunteer"
+    }
+  ]
+}

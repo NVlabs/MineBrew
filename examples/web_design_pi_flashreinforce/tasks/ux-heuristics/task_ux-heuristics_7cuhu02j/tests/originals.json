@@ -1,0 +1,12 @@
+{
+  "README.md": "5505c017e382c0fe0816ee0e52992c33c8bfe5f1c98dbbb78f23fc211553e3bb",
+  "fixtures/assets.json": "dfee161b2aacf68136a421f41904bf29e197a504dd42e979180ebcc0a5195f76",
+  "notes/interaction-measurements.csv": "2a29386ea8cf79b5dd7031e27292830ff2ca899918f809590ab8516a0b3af23f",
+  "notes/workflow.md": "dead98b3f3463a0625726a1331b8cb95e26760ffbd3d6c683b7c768cd0e3cf5e",
+  "server.py": "3c76ce0d709ec3929fb1e767cd990c8831409130790397a11b23af5ab9a19dee",
+  "service.py": "bd2245d93f96ab677f70fddc56f959a9667132f07d0e161165261f8d9e49ddec",
+  "web/app.js": "edff6f08828e951ba596822872380bacae928e7ef5f12612d4888c083ae25e11",
+  "web/index.html": "addd6579344986ce84fe52581ec6acc30558f5c3c60eabccb49412ac95056f73",
+  "web/styles.css": "286e969217547b437974eae45fa6189b8058506b9f99e18f687de7094da68b76",
+  "web/variants.json": "dbc2c372445e6f521c4c48b008ea442225960dffcc1a254600b1c32b7e68cbc9"
+}

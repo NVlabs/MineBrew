@@ -1,0 +1,28 @@
+:root { font-family: system-ui, sans-serif; color: #243342; background: #f3f5f6; font-synthesis: none; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+.site-header { display: flex; align-items: center; gap: 24px; padding: 24px 32px; border-bottom: 1px solid #dce3e7; background: #fff; font-size: .875rem; color: #52616d; }
+.wordmark { font-size: 1.25rem; font-weight: 700; color: #245b59; }
+main { max-width: 864px; margin: 48px auto; padding: 0 24px; }
+h1 { font-size: 1.875rem; margin: 8px 0; line-height: 1.2; }
+h2 { font-size: 1.125rem; margin: 0 0 8px; line-height: 1.25; }
+p { line-height: 1.5; margin: 0 0 16px; }
+.eyebrow { font-size: .75rem; text-transform: uppercase; letter-spacing: .08em; color: #52616d; margin-bottom: 8px; }
+.page-intro { margin-bottom: 32px; }
+.library-summary { display: flex; gap: 16px; padding: 16px 0; color: #52616d; }
+.library-summary strong { color: #243342; }
+.toolbar { display: flex; justify-content: space-between; gap: 24px; margin: 16px 0 24px; }
+label { display: flex; flex-direction: column; gap: 8px; font-size: .875rem; color: #52616d; }
+input, select { padding: 8px 16px; border: 1px solid #aebdc5; border-radius: 4px; background: white; color: #243342; font: inherit; min-height: 40px; }
+.collection { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 24px; margin-bottom: 16px; background: white; border: 1px solid #dce3e7; border-radius: 8px; }
+.collection p { margin: 0; color: #52616d; font-size: .875rem; }
+button { font: inherit; cursor: pointer; padding: 8px 16px; min-height: 40px; border-radius: 4px; border: 1px solid transparent; }
+.danger { background: #c92532; color: #fff; }
+.danger:hover { background: #aa1b28; }
+.library-note, .empty { font-size: .875rem; color: #52616d; margin-top: 24px; }
+.overlay { position: fixed; inset: 0; display: grid; place-items: center; z-index: 10; }
+.delete-dialog { width: 90vw; height: 65vh; padding: 32px; background: white; border: 1px solid #dce3e7; border-radius: 8px; }
+.delete-dialog h2 { font-size: 1.5rem; }
+.dialog-actions { display: flex; justify-content: flex-end; gap: 16px; margin-top: 24px; }
+button:focus, input:focus, select:focus { outline: none; }
+@media (max-width: 600px) { main { margin: 24px auto; } .toolbar { flex-direction: column; } .collection { padding: 16px; } }

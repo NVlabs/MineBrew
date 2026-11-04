@@ -1,0 +1,1592 @@
+{
+  "webtypography": [
+    "other"
+  ],
+  "coreprinciple": [
+    "other"
+  ],
+  "typographyisthevoiceofyourcontent": [
+    "other"
+  ],
+  "scoring": [
+    "other"
+  ],
+  "goal1010": [
+    "other"
+  ],
+  "910": [
+    "other"
+  ],
+  "56": [
+    "other"
+  ],
+  "3": [
+    "diagnostic"
+  ],
+  "twocontextsfortype": [
+    "other"
+  ],
+  "context": [
+    "other"
+  ],
+  "typeforamoment": [
+    "other"
+  ],
+  "typetolivewith": [
+    "other"
+  ],
+  "workhorsetypefaces": [
+    "other"
+  ],
+  "typographyframework": [
+    "other"
+  ],
+  "howweread": [
+    "other"
+  ],
+  "coreconcept": [
+    "other"
+  ],
+  "whyitworks": [
+    "other"
+  ],
+  "keyinsights": [
+    "other"
+  ],
+  "saccades": [
+    "other"
+  ],
+  "fixations": [
+    "other"
+  ],
+  "wordshapesbouma": [
+    "other"
+  ],
+  "legibilityvsreadability": [
+    "other"
+  ],
+  "productapplications": [
+    "other"
+  ],
+  "longformcontent": [
+    "other"
+  ],
+  "dashboardui": [
+    "other"
+  ],
+  "mobilereading": [
+    "other"
+  ],
+  "copypatterns": [
+    "other"
+  ],
+  "evaluatingtypefaces": [
+    "other"
+  ],
+  "technicalquality": [
+    "matching"
+  ],
+  "structuralassessment": [
+    "other"
+  ],
+  "practicalneeds": [
+    "other"
+  ],
+  "realcontenttesting": [
+    "other"
+  ],
+  "bodytextselection": [
+    "other"
+  ],
+  "uisystemtext": [
+    "other"
+  ],
+  "multilingualproduct": [
+    "other"
+  ],
+  "ethicalboundary": [
+    "other"
+  ],
+  "choosingtypefaces": [
+    "other"
+  ],
+  "definethejobfirst": [
+    "other"
+  ],
+  "matchtonetocontent": [
+    "other"
+  ],
+  "checkthefamily": [
+    "matching"
+  ],
+  "safestartingpoints": [
+    "other"
+  ],
+  "contentheavysite": [
+    "other"
+  ],
+  "saasdashboard": [
+    "other"
+  ],
+  "accessibilityfocused": [
+    "other"
+  ],
+  "pairingtypefaces": [
+    "other"
+  ],
+  "contrasttypes": [
+    "other"
+  ],
+  "samedesignerstrategy": [
+    "other"
+  ],
+  "superfamilies": [
+    "other"
+  ],
+  "pairingfailures": [
+    "other"
+  ],
+  "editorialsite": [
+    "other"
+  ],
+  "documentation": [
+    "other"
+  ],
+  "minimalbrand": [
+    "other"
+  ],
+  "typographicmeasurements": [
+    "other"
+  ],
+  "bodysize": [
+    "other"
+  ],
+  "linelengthmeasure": [
+    "other"
+  ],
+  "lineheight": [
+    "other"
+  ],
+  "headingscale": [
+    "other"
+  ],
+  "blogarticle": [
+    "other"
+  ],
+  "dashboard": [
+    "other"
+  ],
+  "landingpage": [
+    "other"
+  ],
+  "buildingtypehierarchies": [
+    "other"
+  ],
+  "threelevers": [
+    "other"
+  ],
+  "thesquinttest": [
+    "other"
+  ],
+  "consistentscale": [
+    "other"
+  ],
+  "dontskiplevels": [
+    "other"
+  ],
+  "contentpage": [
+    "other"
+  ],
+  "formui": [
+    "other"
+  ],
+  "responsivetypographyandwebfontperformance": [
+    "loading",
+    "fallback"
+  ],
+  "fluidtypography": [
+    "other"
+  ],
+  "breakpointadjustments": [
+    "other"
+  ],
+  "loadingstrategy": [
+    "loading"
+  ],
+  "performancebudget": [
+    "other"
+  ],
+  "contentsite": [
+    "other"
+  ],
+  "ecommerce": [
+    "other"
+  ],
+  "globalproduct": [
+    "other"
+  ],
+  "commonmistakes": [
+    "other"
+  ],
+  "mistake": [
+    "other"
+  ],
+  "textfeelscramped": [
+    "other"
+  ],
+  "linestoolong": [
+    "other"
+  ],
+  "headingslookdisconnected": [
+    "other"
+  ],
+  "textlooksblurry": [
+    "other"
+  ],
+  "fontsloadingslowly": [
+    "loading"
+  ],
+  "bodytexttoosmall": [
+    "other"
+  ],
+  "hierarchyisunclear": [
+    "other"
+  ],
+  "typefacesclash": [
+    "other"
+  ],
+  "loremipsumtesting": [
+    "other"
+  ],
+  "quickdiagnostic": [
+    "other"
+  ],
+  "question": [
+    "other"
+  ],
+  "isbodytext16pxorlarger": [
+    "diagnostic"
+  ],
+  "islinelengthunder75characters": [
+    "diagnostic"
+  ],
+  "islineheight14forbody": [
+    "diagnostic"
+  ],
+  "isthereclearcontrastbetweentypelevels": [
+    "diagnostic"
+  ],
+  "testedatactualsizesonrealscreens": [
+    "diagnostic"
+  ],
+  "istotalfontpayloadunder200kb": [
+    "diagnostic"
+  ],
+  "arefallbackfontsspecified": [
+    "diagnostic"
+  ],
+  "doesthepageworkat200zoom": [
+    "diagnostic"
+  ],
+  "areheadingsfreeoforphanedwords": [
+    "diagnostic"
+  ],
+  "arelinksvisuallydistinct": [
+    "diagnostic"
+  ],
+  "furtherreading": [
+    "other"
+  ],
+  "abouttheauthor": [
+    "other"
+  ],
+  "jasonsantamaria": [
+    "other"
+  ],
+  "typefaceanatomyclassification": [
+    "other"
+  ],
+  "typefacevsfont": [
+    "other"
+  ],
+  "typeface": [
+    "other"
+  ],
+  "font": [
+    "other"
+  ],
+  "letterformanatomy": [
+    "other"
+  ],
+  "verticalmeasurements": [
+    "fallback"
+  ],
+  "term": [
+    "other"
+  ],
+  "baseline": [
+    "other"
+  ],
+  "xheight": [
+    "fallback"
+  ],
+  "capheight": [
+    "other"
+  ],
+  "ascender": [
+    "other"
+  ],
+  "descender": [
+    "other"
+  ],
+  "whyxheightmatters": [
+    "other"
+  ],
+  "horizontalmeasurements": [
+    "other"
+  ],
+  "counter": [
+    "other"
+  ],
+  "aperture": [
+    "other"
+  ],
+  "bowl": [
+    "other"
+  ],
+  "setwidth": [
+    "other"
+  ],
+  "opencountersandapertures": [
+    "other"
+  ],
+  "strokefeatures": [
+    "other"
+  ],
+  "stroke": [
+    "other"
+  ],
+  "stem": [
+    "other"
+  ],
+  "crossbar": [
+    "other"
+  ],
+  "arm": [
+    "other"
+  ],
+  "leg": [
+    "other"
+  ],
+  "shoulder": [
+    "other"
+  ],
+  "tail": [
+    "other"
+  ],
+  "ear": [
+    "other"
+  ],
+  "linkneck": [
+    "other"
+  ],
+  "spine": [
+    "other"
+  ],
+  "terminalsandserifs": [
+    "other"
+  ],
+  "serif": [
+    "other"
+  ],
+  "sansserif": [
+    "other"
+  ],
+  "terminal": [
+    "other"
+  ],
+  "ballterminal": [
+    "other"
+  ],
+  "finial": [
+    "other"
+  ],
+  "spur": [
+    "other"
+  ],
+  "bracket": [
+    "other"
+  ],
+  "strokecontrast": [
+    "other"
+  ],
+  "contrastlevel": [
+    "other"
+  ],
+  "highcontrast": [
+    "other"
+  ],
+  "mediumcontrast": [
+    "other"
+  ],
+  "lowcontrast": [
+    "other"
+  ],
+  "monolinear": [
+    "other"
+  ],
+  "highcontrasttypefaces": [
+    "other"
+  ],
+  "typefaceclassification": [
+    "other"
+  ],
+  "seriftypes": [
+    "other"
+  ],
+  "category": [
+    "other"
+  ],
+  "oldstyle": [
+    "other"
+  ],
+  "transitional": [
+    "other"
+  ],
+  "moderndidone": [
+    "other"
+  ],
+  "slabserif": [
+    "other"
+  ],
+  "sansseriftypes": [
+    "other"
+  ],
+  "grotesque": [
+    "other"
+  ],
+  "neogrotesque": [
+    "other"
+  ],
+  "humanist": [
+    "other"
+  ],
+  "geometric": [
+    "other"
+  ],
+  "othercategories": [
+    "other"
+  ],
+  "script": [
+    "other"
+  ],
+  "display": [
+    "other"
+  ],
+  "monospace": [
+    "other"
+  ],
+  "checkingfamilycompleteness": [
+    "matching"
+  ],
+  "essential": [
+    "matching"
+  ],
+  "ideal": [
+    "other"
+  ],
+  "figurestyles": [
+    "other"
+  ],
+  "style": [
+    "other"
+  ],
+  "liningfigures": [
+    "other"
+  ],
+  "oldstylefigures": [
+    "other"
+  ],
+  "tabularfigures": [
+    "other"
+  ],
+  "proportionalfigures": [
+    "other"
+  ],
+  "quickrecognitionguide": [
+    "other"
+  ],
+  "character": [
+    "other"
+  ],
+  "a": [
+    "other"
+  ],
+  "g": [
+    "other"
+  ],
+  "r": [
+    "other"
+  ],
+  "q": [
+    "other"
+  ],
+  "": [
+    "other"
+  ],
+  "il1": [
+    "other"
+  ],
+  "o0": [
+    "other"
+  ],
+  "terminologyforcommunication": [
+    "other"
+  ],
+  "insteadof": [
+    "other"
+  ],
+  "say": [
+    "other"
+  ],
+  "responsivetypography": [
+    "other"
+  ],
+  "tableofcontents": [
+    "other"
+  ],
+  "typographymustrespondtocontext": [
+    "other"
+  ],
+  "theproblemwithfixedsizes": [
+    "other"
+  ],
+  "fluidtypographywithclamp": [
+    "other"
+  ],
+  "howclampworks": [
+    "other"
+  ],
+  "part": [
+    "other"
+  ],
+  "minimum": [
+    "other"
+  ],
+  "preferred": [
+    "other"
+  ],
+  "maximum": [
+    "other"
+  ],
+  "bodytextformula": [
+    "other"
+  ],
+  "headingformulas": [
+    "other"
+  ],
+  "generatingclampvalues": [
+    "other"
+  ],
+  "formulaforcalculating": [
+    "other"
+  ],
+  "simplifiedapproach": [
+    "other"
+  ],
+  "tools": [
+    "other"
+  ],
+  "completefluidtypesystem": [
+    "other"
+  ],
+  "responsivelinelength": [
+    "other"
+  ],
+  "usingchunits": [
+    "other"
+  ],
+  "note": [
+    "other"
+  ],
+  "responsiveconstraints": [
+    "other"
+  ],
+  "responsivelineheight": [
+    "other"
+  ],
+  "breakpointstrategy": [
+    "other"
+  ],
+  "mobilefirstrecommended": [
+    "other"
+  ],
+  "keybreakpoints": [
+    "other"
+  ],
+  "breakpoint": [
+    "other"
+  ],
+  "640px": [
+    "other"
+  ],
+  "768px": [
+    "other"
+  ],
+  "1024px": [
+    "other"
+  ],
+  "1440px": [
+    "other"
+  ],
+  "containerqueriesmodernapproach": [
+    "other"
+  ],
+  "usecase": [
+    "other"
+  ],
+  "readingdistanceconsiderations": [
+    "other"
+  ],
+  "device": [
+    "other"
+  ],
+  "phone": [
+    "other"
+  ],
+  "tablet": [
+    "other"
+  ],
+  "desktop": [
+    "other"
+  ],
+  "tvlargedisplay": [
+    "other"
+  ],
+  "forphones": [
+    "other"
+  ],
+  "viewportunitsreference": [
+    "other"
+  ],
+  "unit": [
+    "other"
+  ],
+  "vw": [
+    "other"
+  ],
+  "vh": [
+    "other"
+  ],
+  "vmin": [
+    "other"
+  ],
+  "vmax": [
+    "other"
+  ],
+  "dvh": [
+    "other"
+  ],
+  "warning": [
+    "other"
+  ],
+  "practicalresponsivechecklist": [
+    "loading",
+    "fallback"
+  ],
+  "completeexample": [
+    "other"
+  ],
+  "toolsandresources": [
+    "other"
+  ],
+  "fluidtypecalculators": [
+    "other"
+  ],
+  "testing": [
+    "other"
+  ],
+  "qualityindicators": [
+    "other"
+  ],
+  "visualconsistency": [
+    "other"
+  ],
+  "check": [
+    "other"
+  ],
+  "strokeweight": [
+    "other"
+  ],
+  "color": [
+    "other"
+  ],
+  "proportion": [
+    "other"
+  ],
+  "curves": [
+    "other"
+  ],
+  "quicktest": [
+    "other"
+  ],
+  "criterion": [
+    "other"
+  ],
+  "kerning": [
+    "other"
+  ],
+  "hinting": [
+    "other"
+  ],
+  "spacing": [
+    "other"
+  ],
+  "rendering": [
+    "other"
+  ],
+  "charactersetcompleteness": [
+    "other"
+  ],
+  "minimumrequirements": [
+    "other"
+  ],
+  "better": [
+    "other"
+  ],
+  "checkcharactersupport": [
+    "other"
+  ],
+  "structuralanalysis": [
+    "other"
+  ],
+  "xheightassessment": [
+    "fallback"
+  ],
+  "whentopreferlargerxheight": [
+    "other"
+  ],
+  "whensmallerxheightworks": [
+    "other"
+  ],
+  "counterandapertureopenness": [
+    "other"
+  ],
+  "e": [
+    "other"
+  ],
+  "c": [
+    "other"
+  ],
+  "s": [
+    "other"
+  ],
+  "contrast": [
+    "other"
+  ],
+  "lownone": [
+    "other"
+  ],
+  "medium": [
+    "other"
+  ],
+  "high": [
+    "other"
+  ],
+  "rule": [
+    "other"
+  ],
+  "distinguishablecharacters": [
+    "other"
+  ],
+  "set": [
+    "other"
+  ],
+  "rnvsm": [
+    "other"
+  ],
+  "clvsd": [
+    "other"
+  ],
+  "5s": [
+    "other"
+  ],
+  "6b9q": [
+    "other"
+  ],
+  "testingprotocol": [
+    "other"
+  ],
+  "testatactualsizes": [
+    "other"
+  ],
+  "bodytext": [
+    "other"
+  ],
+  "secondarytext": [
+    "other"
+  ],
+  "headlines": [
+    "other"
+  ],
+  "uitext": [
+    "other"
+  ],
+  "testwithrealcontent": [
+    "other"
+  ],
+  "testincontext": [
+    "other"
+  ],
+  "testatscale": [
+    "other"
+  ],
+  "practicalevaluationchecklist": [
+    "other"
+  ],
+  "bodytextcandidates": [
+    "other"
+  ],
+  "headlinecandidates": [
+    "other"
+  ],
+  "uitextcandidates": [
+    "other"
+  ],
+  "freevspaidconsiderations": [
+    "other"
+  ],
+  "freefontsgooglefontsfontsquirreletc": [
+    "other"
+  ],
+  "advantages": [
+    "other"
+  ],
+  "considerations": [
+    "other"
+  ],
+  "qualityfreeoptions": [
+    "other"
+  ],
+  "paidfonts": [
+    "other"
+  ],
+  "whentopay": [
+    "other"
+  ],
+  "webfontperformance": [
+    "loading",
+    "fallback"
+  ],
+  "quality": [
+    "other"
+  ],
+  "fast": [
+    "other"
+  ],
+  "acceptable": [
+    "other"
+  ],
+  "heavy": [
+    "other"
+  ],
+  "optimizationstrategies": [
+    "loading",
+    "fallback"
+  ],
+  "subset": [
+    "other"
+  ],
+  "choosewisely": [
+    "other"
+  ],
+  "woff2format": [
+    "format"
+  ],
+  "variablefonts": [
+    "matching"
+  ],
+  "formatpriority": [
+    "format"
+  ],
+  "redflags": [
+    "other"
+  ],
+  "redflag": [
+    "other"
+  ],
+  "nohinting": [
+    "other"
+  ],
+  "verythinweights": [
+    "other"
+  ],
+  "incompletekerning": [
+    "other"
+  ],
+  "missingbasiccharacters": [
+    "other"
+  ],
+  "poorscreenrendering": [
+    "other"
+  ],
+  "unusuallicensing": [
+    "other"
+  ],
+  "inspiredbyknockoffs": [
+    "other"
+  ],
+  "onlyoneweight": [
+    "other"
+  ],
+  "quickcomparisonmethod": [
+    "other"
+  ],
+  "typefacepairingstrategies": [
+    "other"
+  ],
+  "thefundamentalrule": [
+    "other"
+  ],
+  "onetotwotypefacesmaximum": [
+    "other"
+  ],
+  "thecontrastprinciple": [
+    "other"
+  ],
+  "clearintentionalcontrast": [
+    "other"
+  ],
+  "thisworks": [
+    "other"
+  ],
+  "thisdoesnt": [
+    "other"
+  ],
+  "typesofcontrast": [
+    "other"
+  ],
+  "contrasttype": [
+    "other"
+  ],
+  "structure": [
+    "other"
+  ],
+  "weight": [
+    "other"
+  ],
+  "width": [
+    "other"
+  ],
+  "era": [
+    "other"
+  ],
+  "mood": [
+    "other"
+  ],
+  "pairingstrategies": [
+    "other"
+  ],
+  "serifsansseriftheclassic": [
+    "other"
+  ],
+  "serifheadlinessansbody": [
+    "other"
+  ],
+  "sansheadlinesserifbody": [
+    "other"
+  ],
+  "playfairdisplay": [
+    "other"
+  ],
+  "lora": [
+    "other"
+  ],
+  "merriweather": [
+    "other"
+  ],
+  "freighttext": [
+    "other"
+  ],
+  "georgia": [
+    "other"
+  ],
+  "ptserif": [
+    "other"
+  ],
+  "samedesignerharmony": [
+    "other"
+  ],
+  "designer": [
+    "other"
+  ],
+  "erikspiekermann": [
+    "other"
+  ],
+  "matthewcarter": [
+    "other"
+  ],
+  "marksimonson": [
+    "other"
+  ],
+  "paratype": [
+    "other"
+  ],
+  "christianschwartz": [
+    "other"
+  ],
+  "superfamily": [
+    "other"
+  ],
+  "roboto": [
+    "other"
+  ],
+  "ibmplex": [
+    "other"
+  ],
+  "source": [
+    "other"
+  ],
+  "noto": [
+    "other"
+  ],
+  "ffmeta": [
+    "other"
+  ],
+  "sameerapairing": [
+    "other"
+  ],
+  "renaissance": [
+    "other"
+  ],
+  "neoclassical": [
+    "other"
+  ],
+  "victorian": [
+    "other"
+  ],
+  "modernist": [
+    "other"
+  ],
+  "contemporary": [
+    "other"
+  ],
+  "contrastbyrole": [
+    "other"
+  ],
+  "role": [
+    "other"
+  ],
+  "body": [
+    "other"
+  ],
+  "uinavigation": [
+    "other"
+  ],
+  "captions": [
+    "other"
+  ],
+  "provenpairings": [
+    "other"
+  ],
+  "editorialpublishing": [
+    "other"
+  ],
+  "headline": [
+    "other"
+  ],
+  "cormorantgaramond": [
+    "other"
+  ],
+  "librebaskerville": [
+    "other"
+  ],
+  "techmodern": [
+    "other"
+  ],
+  "inter": [
+    "other"
+  ],
+  "poppins": [
+    "other"
+  ],
+  "manrope": [
+    "other"
+  ],
+  "spacegrotesk": [
+    "other"
+  ],
+  "warmfriendly": [
+    "other"
+  ],
+  "nunito": [
+    "other"
+  ],
+  "fraunces": [
+    "other"
+  ],
+  "dmserifdisplay": [
+    "other"
+  ],
+  "corporateprofessional": [
+    "other"
+  ],
+  "montserrat": [
+    "other"
+  ],
+  "raleway": [
+    "other"
+  ],
+  "worksans": [
+    "other"
+  ],
+  "outfit": [
+    "other"
+  ],
+  "whenonetypefaceisenough": [
+    "other"
+  ],
+  "useonetypefacewhen": [
+    "other"
+  ],
+  "createvarietywithinoneface": [
+    "other"
+  ],
+  "greatsinglefamilychoices": [
+    "other"
+  ],
+  "pairingmistakestoavoid": [
+    "other"
+  ],
+  "toosimilar": [
+    "other"
+  ],
+  "competingpersonality": [
+    "other"
+  ],
+  "eraclash": [
+    "other"
+  ],
+  "weightimbalance": [
+    "other"
+  ],
+  "scriptoveruse": [
+    "other"
+  ],
+  "testingyourpairing": [
+    "other"
+  ],
+  "quicktests": [
+    "other"
+  ],
+  "thezoomtest": [
+    "other"
+  ],
+  "thereadtest": [
+    "other"
+  ],
+  "theswaptest": [
+    "other"
+  ],
+  "thecontexttest": [
+    "other"
+  ],
+  "redflagswhiletesting": [
+    "other"
+  ],
+  "signsofagoodpairing": [
+    "other"
+  ],
+  "processforfindingpairs": [
+    "other"
+  ],
+  "startwithbodytext": [
+    "other"
+  ],
+  "defineneededcontrast": [
+    "other"
+  ],
+  "testcandidates": [
+    "other"
+  ],
+  "checkthedetails": [
+    "other"
+  ],
+  "sleeponit": [
+    "other"
+  ],
+  "pairingresources": [
+    "other"
+  ],
+  "forexploration": [
+    "other"
+  ],
+  "forvalidation": [
+    "other"
+  ],
+  "csstypographyimplementation": [
+    "other"
+  ],
+  "fontfacefundamentals": [
+    "matching"
+  ],
+  "basicsyntax": [
+    "matching"
+  ],
+  "skiptheseformats": [
+    "other"
+  ],
+  "fontdisplaystrategies": [
+    "display"
+  ],
+  "value": [
+    "other"
+  ],
+  "recommendedapproach": [
+    "display"
+  ],
+  "fontloadingoptimization": [
+    "loading"
+  ],
+  "preloadcriticalfonts": [
+    "loading"
+  ],
+  "onlypreload": [
+    "other"
+  ],
+  "reducefontfiles": [
+    "loading"
+  ],
+  "subsetfonts": [
+    "other"
+  ],
+  "usingpyftsubsetfonttools": [
+    "other"
+  ],
+  "onlinetools": [
+    "other"
+  ],
+  "loadweightsstrategically": [
+    "loading"
+  ],
+  "basicvariablefontsetup": [
+    "matching"
+  ],
+  "variablefontaxes": [
+    "matching"
+  ],
+  "variablefontbenefits": [
+    "other"
+  ],
+  "advantage": [
+    "other"
+  ],
+  "smallertotalsize": [
+    "other"
+  ],
+  "granularcontrol": [
+    "other"
+  ],
+  "responsiveweight": [
+    "other"
+  ],
+  "animation": [
+    "other"
+  ],
+  "popularvariablefonts": [
+    "other"
+  ],
+  "robotoflex": [
+    "other"
+  ],
+  "sourcesans3": [
+    "other"
+  ],
+  "recursive": [
+    "other"
+  ],
+  "systemfontstacks": [
+    "other"
+  ],
+  "modernsystemstack": [
+    "other"
+  ],
+  "systemuikeyword": [
+    "other"
+  ],
+  "monospacesystemstack": [
+    "other"
+  ],
+  "fallbackstrategies": [
+    "fallback"
+  ],
+  "matchingfallbacks": [
+    "fallback"
+  ],
+  "adjustingfallbackmetrics": [
+    "fallback"
+  ],
+  "opentypefeatures": [
+    "other"
+  ],
+  "commonfeatures": [
+    "other"
+  ],
+  "featuredetection": [
+    "other"
+  ],
+  "coretypographycss": [
+    "other"
+  ],
+  "basesetup": [
+    "other"
+  ],
+  "headingstyles": [
+    "other"
+  ],
+  "paragraphandprose": [
+    "other"
+  ],
+  "linksandemphasis": [
+    "other"
+  ],
+  "performancechecklist": [
+    "loading",
+    "fallback"
+  ],
+  "quickreference": [
+    "other"
+  ],
+  "fontweightvalues": [
+    "matching"
+  ],
+  "100": [
+    "other"
+  ],
+  "200": [
+    "other"
+  ],
+  "300": [
+    "other"
+  ],
+  "400": [
+    "other"
+  ],
+  "500": [
+    "other"
+  ],
+  "600": [
+    "other"
+  ],
+  "700": [
+    "other"
+  ],
+  "800": [
+    "other"
+  ],
+  "900": [
+    "other"
+  ],
+  "usefulunits": [
+    "other"
+  ],
+  "rem": [
+    "other"
+  ],
+  "em": [
+    "other"
+  ],
+  "ch": [
+    "other"
+  ],
+  "browsersupport": [
+    "other"
+  ],
+  "feature": [
+    "other"
+  ],
+  "woff2": [
+    "other"
+  ],
+  "fontdisplay": [
+    "other"
+  ],
+  "clamp": [
+    "other"
+  ],
+  "fontvariant": [
+    "other"
+  ],
+  "preferstandardpropertieswhenavailable": [
+    "matching"
+  ],
+  "fontweight": [
+    "matching"
+  ],
+  "fontstyle": [
+    "matching"
+  ],
+  "criticalfontspreloaded": [
+    "loading"
+  ],
+  "mostcommonlyusedweights": [
+    "loading"
+  ],
+  "fontsvisibleabovethefold": [
+    "loading"
+  ],
+  "fallbackfontshavesimilarmetrics": [
+    "fallback"
+  ],
+  "nolayoutshiftfromfontloading": [
+    "fallback"
+  ],
+  "fontloadingdoesntcausemajorlayoutshift": [
+    "fallback"
+  ],
+  "fontdisplaysetappropriately": [
+    "display"
+  ],
+  "fontsinwoff2format": [
+    "format"
+  ],
+  "1howweread": [
+    "other"
+  ],
+  "2evaluatingtypefaces": [
+    "other"
+  ],
+  "3choosingtypefaces": [
+    "other"
+  ],
+  "4pairingtypefaces": [
+    "other"
+  ],
+  "5typographicmeasurements": [
+    "other"
+  ],
+  "6buildingtypehierarchies": [
+    "other"
+  ],
+  "7responsivetypographyandwebfontperformance": [
+    "loading",
+    "fallback"
+  ],
+  "quickdiagnostic1": [
+    "diagnostic"
+  ],
+  "diagnosticrow1": [
+    "diagnostic"
+  ],
+  "row1": [
+    "diagnostic"
+  ],
+  "1": [
+    "diagnostic"
+  ],
+  "quickdiagnostic2": [
+    "diagnostic"
+  ],
+  "diagnosticrow2": [
+    "diagnostic"
+  ],
+  "row2": [
+    "diagnostic"
+  ],
+  "2": [
+    "diagnostic"
+  ],
+  "quickdiagnostic3": [
+    "diagnostic"
+  ],
+  "diagnosticrow3": [
+    "diagnostic"
+  ],
+  "row3": [
+    "diagnostic"
+  ],
+  "quickdiagnostic4": [
+    "diagnostic"
+  ],
+  "diagnosticrow4": [
+    "diagnostic"
+  ],
+  "row4": [
+    "diagnostic"
+  ],
+  "4": [
+    "diagnostic"
+  ],
+  "quickdiagnostic5": [
+    "diagnostic"
+  ],
+  "diagnosticrow5": [
+    "diagnostic"
+  ],
+  "row5": [
+    "diagnostic"
+  ],
+  "5": [
+    "diagnostic"
+  ],
+  "quickdiagnostic6": [
+    "diagnostic"
+  ],
+  "diagnosticrow6": [
+    "diagnostic"
+  ],
+  "row6": [
+    "diagnostic"
+  ],
+  "6": [
+    "diagnostic"
+  ],
+  "quickdiagnostic7": [
+    "diagnostic"
+  ],
+  "diagnosticrow7": [
+    "diagnostic"
+  ],
+  "row7": [
+    "diagnostic"
+  ],
+  "7": [
+    "diagnostic"
+  ],
+  "quickdiagnostic8": [
+    "diagnostic"
+  ],
+  "diagnosticrow8": [
+    "diagnostic"
+  ],
+  "row8": [
+    "diagnostic"
+  ],
+  "8": [
+    "diagnostic"
+  ],
+  "quickdiagnostic9": [
+    "diagnostic"
+  ],
+  "diagnosticrow9": [
+    "diagnostic"
+  ],
+  "row9": [
+    "diagnostic"
+  ],
+  "9": [
+    "diagnostic"
+  ],
+  "quickdiagnostic10": [
+    "diagnostic"
+  ],
+  "diagnosticrow10": [
+    "diagnostic"
+  ],
+  "row10": [
+    "diagnostic"
+  ],
+  "10": [
+    "diagnostic"
+  ]
+}

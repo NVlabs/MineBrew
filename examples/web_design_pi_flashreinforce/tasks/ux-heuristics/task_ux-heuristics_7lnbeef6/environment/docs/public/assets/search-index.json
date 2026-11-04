@@ -1,0 +1,27 @@
+[
+  {
+    "url": "/getting-started/index.html",
+    "title": "Getting started",
+    "text": "<p>Harborline sends scheduled CSV snapshots from your workspace to your storage bucket.</p><div id=\"instructions\"><h2>Connect your first workspace</h2><ol><li>Create a workspace in the Harborline console.</li><li>Open Connections, choose your database, and enter its read-only credentials.</li><li>Run Test connection, then save.</li></ol><p>Next: <a href=\"/accounts/invite.html\">Invite teammates</a>, then <a href=\"/exports/schedule.html\">Schedule an export</a>.</p></div>"
+  },
+  {
+    "url": "/accounts/invite.html",
+    "title": "Invite teammates",
+    "text": "<p>Owners can invite editors and viewers to a workspace.</p><div id=\"instructions\"><h2>Send an invitation</h2><ol><li>Open Workspace, then Members in the console.</li><li>Select Invite teammate and enter an email address.</li><li>Choose Editor to allow export changes or Viewer for read-only access.</li><li>Select Send invitation. The invitation expires after seven days.</li></ol><p>After your team joins, <a href=\"/exports/schedule.html\">Schedule an export</a>.</p></div>"
+  },
+  {
+    "url": "/exports/schedule.html",
+    "title": "Schedule an export",
+    "text": "<p>Schedule a CSV snapshot after connecting a workspace.</p><div id=\"instructions\"><h2>Create the schedule</h2><ol><li>Open Exports in the console and choose New export.</li><li>Select a connection and table.</li><li>Choose CSV, a timezone, and a daily run time.</li><li>Select Save schedule. The next run time appears beside the export name.</li></ol></div><aside id=\"delivery-help\"><p>Need to send the file to a storage bucket? <a href=\"/exports/types.html\">Help with delivery setup</a></p></aside>"
+  },
+  {
+    "url": "/exports/delivery.html",
+    "title": "Configure delivery",
+    "text": "<p>Send your scheduled export to an S3-compatible bucket.</p><div id=\"instructions\"><h2>Configure a destination</h2><ol><li>Open the export, then Delivery.</li><li>Choose S3-compatible storage.</li><li>Enter the bucket name, region, and destination prefix.</li><li>Paste an access key with PutObject permission for that prefix.</li><li>Select Test delivery. After the test file arrives, select Save destination.</li></ol><p>If the test returns Access denied, check the bucket policy and the key's prefix permission, then test again.</p></div><p id=\"related-retries\">Related: <a href=\"/exports/retries.html\">Retry a failed delivery</a></p>"
+  },
+  {
+    "url": "/exports/types.html",
+    "title": "API types",
+    "text": "<p>Wire types returned by the export metadata endpoint.</p><div id=\"type-index\"><h2>Types</h2><dl><dt>ExportId</dt><dd>A UUID identifying a scheduled export.</dd><dt>RunState</dt><dd>One of queued, running, complete, failed.</dd><dt>ColumnDescriptor</dt><dd>A pair of field name and scalar type.</dd></dl></div>"
+  }
+]

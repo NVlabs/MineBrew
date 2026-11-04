@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>Folio interaction desk</title>
+<link rel="stylesheet" href="/prototypes/style.css">
+<header><strong>Folio</strong> / Interaction desk <small>Local fixtures</small></header>
+<main>
+<aside><label>Demo <select id="candidate"></select></label>
+<label><input type="checkbox" id="plan"> Preview planning proposal</label>
+<label><input type="checkbox" id="reduced"> Reduced motion</label>
+<label><input type="checkbox" id="audio"> Sound enabled by user</label>
+<label>Prior uses <input type="number" min="1" value="1" id="use"></label>
+<button id="reset">Reset</button></aside>
+<section><h1 id="title"></h1><p id="source"></p><div id="invoices"></div>
+<button id="action"></button> <button id="next">Next client →</button>
+<div id="drawing" aria-hidden="true"></div><p role="status" aria-live="polite" id="status"></p>
+<h2>Activity</h2><div id="activity"></div></section>
+</main><script type="module" src="/prototypes/browser.mjs"></script></html>

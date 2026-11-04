@@ -1,0 +1,32 @@
+[
+  {
+    "ticket": "R-204",
+    "subject": "First payment",
+    "customer": "I budgeted for the \u00a369 offer. After I entered the card details the review was \u00a3101. I did not mean to order a pack.",
+    "agent": "Receipt: membership 69, enrolment 14, materials 18. Refund request open."
+  },
+  {
+    "ticket": "R-209",
+    "subject": "Practice library",
+    "customer": "I pressed the little cross to get back to the page. A week later there was a \u00a312 library charge.",
+    "agent": "Trial began on popup action. Customer did not use library. Refund issued."
+  },
+  {
+    "ticket": "S-211",
+    "subject": "End membership",
+    "customer": "I joined online at night. After the two keep-going pages it told me to call on Tuesday. I was at work and another renewal went through.",
+    "agent": "Phone queue closed outside Tue/Thu 10\u201312. Membership still active."
+  },
+  {
+    "ticket": "S-218",
+    "subject": "Emails",
+    "customer": "I read that checkbox twice and still chose the wrong setting. Please stop the offers.",
+    "agent": "Marketing preference changed to off."
+  },
+  {
+    "ticket": "S-221",
+    "subject": "Places",
+    "customer": "Can my partner come too?",
+    "agent": "Eleven confirmed members out of sixteen benches. Two cancelled bookings are not counted."
+  }
+]

@@ -1,0 +1,107 @@
+{
+  "texts": [
+    "Fieldwork",
+    "Projects",
+    "Studio",
+    "Contact",
+    "01 / Adaptive reuse",
+    "CourtyardHouse",
+    "01 — The courtyard brings daylight into the depth of the former workshop.",
+    "The account",
+    "A room open to the sky",
+    "The workshop had been added to for almost a century. Behind its quiet street elevation was a deep sequence of rooms, each darker than the last. Rather than clear the site, we began by asking what could be kept: the brick perimeter, a timber roof and the traces of work on the floor. These became the armature of a house for a family who wanted to live close to the garden.",
+    "Removing one bay made space for a courtyard at the centre of the plan. The new opening gives every shared room a second aspect and a view of the weather. In summer the doors fold back and the house becomes a covered edge to the garden; in winter the courtyard catches low light and holds it against the old walls. The smallest intervention has changed the way the whole building is inhabited.",
+    "“We wanted the garden to feel like another room, with the sky as its ceiling.”— The clients, after their first summer",
+    "— The clients, after their first summer",
+    "Keep what holds memory.",
+    "Location",
+    "Bristol, UK",
+    "Programme",
+    "Family home",
+    "Completed",
+    "2024",
+    "Area",
+    "186 m²",
+    "Structure",
+    "Retained brick / new timber",
+    "Working with the grain",
+    "A narrow entrance passage opens into the kitchen and then the courtyard. New joinery stops short of the existing beams so that the original structure can still be read. Bedrooms sit in the quieter rear wing, while the shared spaces follow the sun around the open centre. Nothing is a corridor if it can also become a place to pause.",
+    "02 — Ground floor / north upThe courtyard occupies a former roof bay. Retained walls are drawn solid; the lighter line marks new timber and glazing. The entrance remains on the street, keeping the familiar threshold in use.",
+    "03 — Living spaces turn towards the new opening, away from the street.",
+    "04 — Existing surfaces carry the marks of the workshop into its next life.",
+    "All projects",
+    "Next: Tidal Rooms ↗"
+  ],
+  "links": [
+    {
+      "text": "Fieldwork",
+      "href": "/"
+    },
+    {
+      "text": "Projects",
+      "href": "/projects/"
+    },
+    {
+      "text": "Studio",
+      "href": "/studio/"
+    },
+    {
+      "text": "Contact",
+      "href": "mailto:hello@fieldwork.example"
+    },
+    {
+      "text": "All projects",
+      "href": "/projects/"
+    },
+    {
+      "text": "Next: Tidal Rooms ↗",
+      "href": "/projects/tidal/"
+    }
+  ],
+  "images": [
+    {
+      "src": "/images/courtyard.jpg",
+      "alt": "A sheltered courtyard framed by masonry and planting"
+    },
+    {
+      "src": "/images/threshold.jpg",
+      "alt": "Old masonry meets a new opening at the garden threshold"
+    },
+    {
+      "src": "/images/ground-floor.svg",
+      "alt": "Ground floor plan showing the entrance, shared rooms and central courtyard"
+    },
+    {
+      "src": "/images/interior.jpg",
+      "alt": "Light falls across a quiet interior beside the courtyard"
+    },
+    {
+      "src": "/images/brickwork.jpg",
+      "alt": "The texture of retained masonry and the new garden edge"
+    }
+  ],
+  "story": [
+    "The workshop had been added to for almost a century. Behind its quiet street elevation was a deep sequence of rooms, each darker than the last. Rather than clear the site, we began by asking what could be kept: the brick perimeter, a timber roof and the traces of work on the floor. These became the armature of a house for a family who wanted to live close to the garden.",
+    "Removing one bay made space for a courtyard at the centre of the plan. The new opening gives every shared room a second aspect and a view of the weather. In summer the doors fold back and the house becomes a covered edge to the garden; in winter the courtyard catches low light and holds it against the old walls. The smallest intervention has changed the way the whole building is inhabited."
+  ],
+  "plan": "A narrow entrance passage opens into the kitchen and then the courtyard. New joinery stops short of the existing beams so that the original structure can still be read. Bedrooms sit in the quieter rear wing, while the shared spaces follow the sun around the open centre. Nothing is a corridor if it can also become a place to pause.",
+  "captions": [
+    "01 — The courtyard brings daylight into the depth of the former workshop.",
+    "02 — Ground floor / north upThe courtyard occupies a former roof bay. Retained walls are drawn solid; the lighter line marks new timber and glazing. The entrance remains on the street, keeping the familiar threshold in use.",
+    "03 — Living spaces turn towards the new opening, away from the street.",
+    "04 — Existing surfaces carry the marks of the workshop into its next life."
+  ],
+  "facts": [
+    "Keep what holds memory.",
+    "Location",
+    "Bristol, UK",
+    "Programme",
+    "Family home",
+    "Completed",
+    "2024",
+    "Area",
+    "186 m²",
+    "Structure",
+    "Retained brick / new timber"
+  ]
+}

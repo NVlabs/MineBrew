@@ -1,0 +1,23 @@
+[
+  {
+    "name": "Ember Vessel",
+    "material": "Iron-rich stoneware, ash glaze",
+    "price": 86,
+    "image": "/images/ember-vessel.webp",
+    "alt": "Rust brown round vessel with an irregular lip"
+  },
+  {
+    "name": "Chalk Bowl",
+    "material": "Stoneware, chalk satin glaze",
+    "price": 48,
+    "image": "/images/chalk-bowl.webp",
+    "alt": "Low pale glazed bowl with an exposed clay foot"
+  },
+  {
+    "name": "Ochre Cup",
+    "material": "Stoneware, ochre slip",
+    "price": 32,
+    "image": "/images/ochre-cup.webp",
+    "alt": "Small ochre cup with a softly pinched handle"
+  }
+]

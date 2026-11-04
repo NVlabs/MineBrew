@@ -1,0 +1,6 @@
+{
+  "new-household": {"name":"New household", "appVisits":0, "activity":{"search":{"completed":0}, "rearrange":{"completed":0}}, "order":["lentils","salmon","noodles","tacos"]},
+  "search-regular": {"name":"Mira", "appVisits":482, "activity":{"search":{"completed":906}, "rearrange":{"completed":0}}, "order":["noodles","lentils","tacos","salmon"]},
+  "returning-cook": {"name":"Elliot", "appVisits":2, "activity":{"search":{"completed":18}, "rearrange":{"completed":9}}, "order":["salmon","tacos","lentils","noodles"]},
+  "frequent-rearranger": {"name":"Noor", "appVisits":1, "activity":{"search":{"completed":0}, "rearrange":{"completed":99}}, "order":["tacos","noodles","salmon","lentils"]}
+}

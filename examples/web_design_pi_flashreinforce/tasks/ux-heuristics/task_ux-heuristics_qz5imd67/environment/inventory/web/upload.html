@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>New supplier import · Stockroom</title><link rel="stylesheet" href="/base.css"></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><a class="brand" href="/imports/new">Stockroom / Inventory</a>
+<nav id="main-nav" aria-label="Main"><a href="/imports/new" aria-current="page">New import</a><a id="import-history" href="/imports" >Import history</a></nav>
+<form action="/imports" method="get" role="search"><label for="history-search">Search imports</label><input id="history-search" name="q" type="search" placeholder="File, job, or status"><button>Search</button></form></header><main id="main"><p class="crumb">Inventory &gt; Imports &gt; New supplier import</p><h1>New supplier import</h1>
+<p>Add received quantities to catalog stock. Each import adds the quantities in its file.</p>
+<form id="import-form">
+<label for="supplier-file">Supplier CSV</label><input id="supplier-file" type="file" accept=".csv" required>
+<label for="format-picker">File format</label><select id="format-picker"><option value=",">Comma-separated CSV</option><option value=";">Semicolon-separated CSV</option></select>
+<fieldset id="column-mapping"><legend>Column mapping</legend>
+<label for="sku-column">SKU column</label><select id="sku-column" required><option value="">Choose a column</option></select>
+<label for="quantity-column">Quantity column</label><select id="quantity-column" required><option value="">Choose a column</option></select>
+</fieldset>
+<p id="upload-result" role="status" aria-live="polite"></p>
+<button id="start-import" class="primary" type="submit">Start import</button>
+</form>
+<aside><h2>Optional shift notes</h2><label for="shift-notes">Notes (optional)</label><textarea id="shift-notes"></textarea><button id="save-notes">Save notes</button><p id="notes-saved">Last saved: —</p></aside>
+</main><script src="/import.js" defer></script></body></html>

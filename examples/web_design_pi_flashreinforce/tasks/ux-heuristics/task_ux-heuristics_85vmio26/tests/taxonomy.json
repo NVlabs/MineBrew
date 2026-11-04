@@ -1,0 +1,444 @@
+{
+  "1.1": [
+    "1.1",
+    "Text Alternatives",
+    "Informative images have descriptive alt text",
+    "Decorative images have empty alt (`alt=\"\"`)",
+    "Complex images (charts, diagrams) have extended descriptions",
+    "Icons have accessible names",
+    "CAPTCHA provides audio alternative"
+  ],
+  "1.1.1": [
+    "1.1.1",
+    "Non-text Content"
+  ],
+  "1.2": [
+    "1.2",
+    "Time-based Media",
+    "Videos have synchronized captions",
+    "Captions are accurate and complete",
+    "Audio descriptions available for important visual content",
+    "Transcripts available for audio-only content"
+  ],
+  "1.2.1": [
+    "1.2.1",
+    "Audio/Video (prerecorded)"
+  ],
+  "1.2.2": [
+    "1.2.2",
+    "Captions"
+  ],
+  "1.2.3": [
+    "1.2.3",
+    "Audio Description"
+  ],
+  "1.2.5": [
+    "1.2.5",
+    "Audio Description (AA)"
+  ],
+  "1.3": [
+    "1.3",
+    "Adaptable",
+    "Headings use proper h1-h6 hierarchy",
+    "Lists use `<ul>`, `<ol>`, `<dl>` elements",
+    "Forms have proper labels associated with inputs",
+    "Tables have headers marked with `<th>`",
+    "Reading order is logical without CSS",
+    "Works in both orientations",
+    "Input fields have appropriate autocomplete values"
+  ],
+  "1.3.1": [
+    "1.3.1",
+    "Info and Relationships"
+  ],
+  "1.3.2": [
+    "1.3.2",
+    "Meaningful Sequence"
+  ],
+  "1.3.3": [
+    "1.3.3",
+    "Sensory Characteristics"
+  ],
+  "1.3.4": [
+    "1.3.4",
+    "Orientation (AA)"
+  ],
+  "1.3.5": [
+    "1.3.5",
+    "Identify Input Purpose (AA)"
+  ],
+  "1.4": [
+    "1.4",
+    "Distinguishable",
+    "Normal text has 4.5:1 contrast ratio minimum",
+    "Large text (18pt+) has 3:1 contrast ratio minimum",
+    "UI components have 3:1 contrast",
+    "Text resizes to 200% without loss",
+    "No horizontal scrolling at 320px width",
+    "Tooltips are dismissible, hoverable, persistent",
+    "Color alone doesn't convey meaning"
+  ],
+  "1.4.1": [
+    "1.4.1",
+    "Use of Color"
+  ],
+  "1.4.2": [
+    "1.4.2",
+    "Audio Control"
+  ],
+  "1.4.3": [
+    "1.4.3",
+    "Contrast (Minimum)",
+    "Low contrast text",
+    "Low contrast"
+  ],
+  "1.4.4": [
+    "1.4.4",
+    "Resize Text"
+  ],
+  "1.4.5": [
+    "1.4.5",
+    "Images of Text"
+  ],
+  "1.4.10": [
+    "1.4.10",
+    "Reflow (AA)"
+  ],
+  "1.4.11": [
+    "1.4.11",
+    "Non-text Contrast (AA)"
+  ],
+  "1.4.12": [
+    "1.4.12",
+    "Text Spacing (AA)"
+  ],
+  "1.4.13": [
+    "1.4.13",
+    "Content on Hover/Focus (AA)"
+  ],
+  "2.1": [
+    "2.1",
+    "Keyboard Accessible",
+    "All interactive elements are focusable",
+    "All actions can be performed via keyboard",
+    "Focus is never trapped",
+    "Single-key shortcuts can be disabled or remapped",
+    "Tab order follows logical sequence"
+  ],
+  "2.1.1": [
+    "2.1.1",
+    "Keyboard"
+  ],
+  "2.1.2": [
+    "2.1.2",
+    "No Keyboard Trap"
+  ],
+  "2.1.4": [
+    "2.1.4",
+    "Character Key Shortcuts (AA)"
+  ],
+  "2.2": [
+    "2.2",
+    "Enough Time",
+    "Session timeouts have 20-second warning",
+    "Users can extend time limits",
+    "Auto-playing content has pause control",
+    "Animations can be stopped"
+  ],
+  "2.2.1": [
+    "2.2.1",
+    "Timing Adjustable"
+  ],
+  "2.2.2": [
+    "2.2.2",
+    "Pause, Stop, Hide"
+  ],
+  "2.3": [
+    "2.3",
+    "Seizures",
+    "No flashing content above threshold",
+    "Animations don't cause seizure risk"
+  ],
+  "2.3.1": [
+    "2.3.1",
+    "Three Flashes"
+  ],
+  "2.4": [
+    "2.4",
+    "Navigable",
+    "Skip link present at top of page",
+    "Page titles are unique and descriptive",
+    "Tab order follows visual order",
+    "Link text is meaningful (\"Read more about X\" not \"Click here\")",
+    "Multiple navigation methods available",
+    "All headings are descriptive",
+    "Focus indicator is clearly visible"
+  ],
+  "2.4.1": [
+    "2.4.1",
+    "Bypass Blocks"
+  ],
+  "2.4.2": [
+    "2.4.2",
+    "Page Titled"
+  ],
+  "2.4.3": [
+    "2.4.3",
+    "Focus Order"
+  ],
+  "2.4.4": [
+    "2.4.4",
+    "Link Purpose"
+  ],
+  "2.4.5": [
+    "2.4.5",
+    "Multiple Ways (AA)"
+  ],
+  "2.4.6": [
+    "2.4.6",
+    "Headings and Labels (AA)"
+  ],
+  "2.4.7": [
+    "2.4.7",
+    "Focus Visible (AA)"
+  ],
+  "2.5": [
+    "2.5",
+    "Input Modalities",
+    "Pinch, swipe have tap alternatives",
+    "Click actions happen on release (up-event)",
+    "Dragging outside target cancels action",
+    "Accessible names include visible text",
+    "Shake/tilt actions have button alternatives",
+    "Tiny tap targets"
+  ],
+  "2.5.1": [
+    "2.5.1",
+    "Pointer Gestures (AA)"
+  ],
+  "2.5.2": [
+    "2.5.2",
+    "Pointer Cancellation (AA)"
+  ],
+  "2.5.3": [
+    "2.5.3",
+    "Label in Name (AA)"
+  ],
+  "2.5.4": [
+    "2.5.4",
+    "Motion Actuation (AA)"
+  ],
+  "3.1": [
+    "3.1",
+    "Readable",
+    "HTML has lang attribute",
+    "Foreign language passages have lang attribute"
+  ],
+  "3.1.1": [
+    "3.1.1",
+    "Language of Page"
+  ],
+  "3.1.2": [
+    "3.1.2",
+    "Language of Parts (AA)"
+  ],
+  "3.2": [
+    "3.2",
+    "Predictable",
+    "Focus doesn't trigger context changes",
+    "Selecting options doesn't submit forms",
+    "Navigation is in same location on all pages",
+    "Same icons/labels used for same functions"
+  ],
+  "3.2.1": [
+    "3.2.1",
+    "On Focus"
+  ],
+  "3.2.2": [
+    "3.2.2",
+    "On Input"
+  ],
+  "3.2.3": [
+    "3.2.3",
+    "Consistent Navigation (AA)"
+  ],
+  "3.2.4": [
+    "3.2.4",
+    "Consistent Identification (AA)"
+  ],
+  "3.3": [
+    "3.3",
+    "Input Assistance",
+    "Errors are clearly described in text",
+    "Error messages explain how to fix",
+    "All inputs have visible labels",
+    "Required fields are indicated",
+    "Legal/financial submissions are reversible or confirmed"
+  ],
+  "3.3.1": [
+    "3.3.1",
+    "Error Identification"
+  ],
+  "3.3.2": [
+    "3.3.2",
+    "Labels or Instructions",
+    "Unclear required fields",
+    "Are all interactive elements labeled"
+  ],
+  "3.3.3": [
+    "3.3.3",
+    "Error Suggestion (AA)"
+  ],
+  "3.3.4": [
+    "3.3.4",
+    "Error Prevention (AA)"
+  ],
+  "4.1": [
+    "4.1",
+    "Compatible",
+    "HTML is valid (no duplicate IDs, proper nesting)",
+    "Custom controls have appropriate roles",
+    "States (expanded, selected) are programmatically set",
+    "Status messages use aria-live regions",
+    "axe DevTools shows 0 issues",
+    "Lighthouse accessibility score >90",
+    "All functionality works with keyboard",
+    "Focus visible on all elements",
+    "No keyboard traps",
+    "Skip link works",
+    "All content announced correctly",
+    "Form fields have labels",
+    "Images have alt text",
+    "Headings create logical outline",
+    "All text meets contrast requirements",
+    "Works at 200% zoom",
+    "Works at 320px width (mobile)",
+    "Color not sole indicator"
+  ],
+  "4.1.1": [
+    "4.1.1",
+    "Parsing"
+  ],
+  "4.1.2": [
+    "4.1.2",
+    "Name, Role, Value"
+  ],
+  "4.1.3": [
+    "4.1.3",
+    "Status Messages (AA)"
+  ],
+  "n1": [
+    "Visibility of System Status",
+    "Nielsen 1",
+    "Heuristic 1",
+    "1",
+    "No loading indicators",
+    "Does the system show what's happening",
+    "Every action needs acknowledgment"
+  ],
+  "n2": [
+    "Match Between System and Real World",
+    "Nielsen 2",
+    "Heuristic 2",
+    "2"
+  ],
+  "n3": [
+    "User Control and Freedom",
+    "Nielsen 3",
+    "Heuristic 3",
+    "3",
+    "No undo",
+    "Broken back button",
+    "Can users undo or go back"
+  ],
+  "n4": [
+    "Consistency and Standards",
+    "Nielsen 4",
+    "Heuristic 4",
+    "4",
+    "Inconsistent nav location"
+  ],
+  "n5": [
+    "Error Prevention",
+    "Nielsen 5",
+    "Heuristic 5",
+    "5",
+    "No inline validation"
+  ],
+  "n6": [
+    "Recognition Rather Than Recall",
+    "Nielsen 6",
+    "Heuristic 6",
+    "6",
+    "Too many choices",
+    "Unlabeled icons"
+  ],
+  "n7": [
+    "Flexibility and Efficiency of Use",
+    "Nielsen 7",
+    "Heuristic 7",
+    "7",
+    "Flexibility and Efficiency",
+    "Keyboard shortcuts for power users"
+  ],
+  "n8": [
+    "Aesthetic and Minimalist Design",
+    "Nielsen 8",
+    "Heuristic 8",
+    "8",
+    "Wall of text",
+    "Is the main action obvious"
+  ],
+  "n9": [
+    "Help Users Recognize, Diagnose, and Recover from Errors",
+    "Nielsen 9",
+    "Heuristic 9",
+    "9",
+    "Error Recovery",
+    "Help Users Recognize Diagnose and Recover from Errors",
+    "Poor error messages",
+    "Are error messages helpful"
+  ],
+  "n10": [
+    "Help and Documentation",
+    "Nielsen 10",
+    "Heuristic 10",
+    "10",
+    "Hover-only information",
+    "Does it work without hover",
+    "Contextual help"
+  ],
+  "k1": [
+    "Don't Make Me Think",
+    "Self-evident",
+    "Does anything make me stop and think huh",
+    "Jargon in labels"
+  ],
+  "k2": [
+    "It Doesn't Matter How Many Clicks"
+  ],
+  "k3": [
+    "Get Rid of Half the Words"
+  ],
+  "k4": [
+    "The Trunk Test",
+    "Navigation orientation",
+    "Mystery meat navigation",
+    "No you are here indicator",
+    "Is the navigation clear",
+    "Can I find the search",
+    "Can I tell what site/page this is immediately"
+  ],
+  "1": [
+    "Perceivable"
+  ],
+  "2": [
+    "Operable"
+  ],
+  "3": [
+    "Understandable"
+  ],
+  "4": [
+    "Robust"
+  ]
+}

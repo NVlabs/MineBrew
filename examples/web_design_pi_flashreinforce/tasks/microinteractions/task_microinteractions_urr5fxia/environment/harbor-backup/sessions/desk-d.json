@@ -1,0 +1,115 @@
+{
+  "origin": "2026-10-21T12:00:00Z",
+  "destination": "Travel SSD",
+  "events": [
+    {
+      "id": "D01",
+      "t": 0,
+      "kind": "sample",
+      "used_percent": 48
+    },
+    {
+      "id": "D02",
+      "t": 5,
+      "kind": "preferences",
+      "values": {
+        "global_mute": true
+      }
+    },
+    {
+      "id": "D03",
+      "t": 6,
+      "kind": "sample",
+      "used_percent": 94
+    },
+    {
+      "id": "D04",
+      "t": 7,
+      "kind": "dismiss"
+    },
+    {
+      "id": "D05",
+      "t": 10,
+      "kind": "preferences",
+      "values": {
+        "global_mute": false,
+        "category_mute": {
+          "storage": true
+        }
+      }
+    },
+    {
+      "id": "D06",
+      "t": 11,
+      "kind": "sample",
+      "used_percent": 95
+    },
+    {
+      "id": "D07",
+      "t": 12,
+      "kind": "dismiss"
+    },
+    {
+      "id": "D08",
+      "t": 20,
+      "kind": "preferences",
+      "values": {
+        "category_mute": {
+          "storage": false
+        },
+        "quiet_hours": {
+          "enabled": true
+        }
+      }
+    },
+    {
+      "id": "D09",
+      "t": 65,
+      "kind": "sample",
+      "used_percent": 96
+    },
+    {
+      "id": "D10",
+      "t": 66,
+      "kind": "dismiss"
+    },
+    {
+      "id": "D11",
+      "t": 70,
+      "kind": "sample",
+      "used_percent": 100,
+      "write_failed": true
+    },
+    {
+      "id": "D12",
+      "t": 80,
+      "kind": "sample",
+      "used_percent": 65
+    },
+    {
+      "id": "D13",
+      "t": 121,
+      "kind": "sample",
+      "used_percent": 94
+    },
+    {
+      "id": "D14",
+      "t": 122,
+      "kind": "preferences",
+      "values": {
+        "global_mute": true
+      }
+    },
+    {
+      "id": "D15",
+      "t": 123,
+      "kind": "resume_alerts"
+    },
+    {
+      "id": "D16",
+      "t": 124,
+      "kind": "sample",
+      "used_percent": 96
+    }
+  ]
+}

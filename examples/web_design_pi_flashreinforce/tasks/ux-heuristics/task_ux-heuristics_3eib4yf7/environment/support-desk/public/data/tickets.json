@@ -1,0 +1,56 @@
+[
+  {
+    "id": "TK-2048",
+    "phone": "+201012345678",
+    "customer": "Mariam Hassan",
+    "subject": {
+      "en": "Duplicate invoice charge",
+      "ar": "رسوم مكررة في الفاتورة"
+    },
+    "body": {
+      "en": "I see two charges on this invoice. Can you check the reference and call me?",
+      "ar": "أرى رسومًا مكررة في هذه الفاتورة. هل يمكنك التحقق من المرجع والاتصال بي؟"
+    },
+    "opened": "2026-10-24T14:05:00Z",
+    "amount": 1234.5,
+    "currency": "USD",
+    "clock": "14:05",
+    "equation": "3 × 25 = 75"
+  },
+  {
+    "id": "TK-2051",
+    "phone": "+442079460958",
+    "customer": "Omar Ali",
+    "subject": {
+      "en": "Update billing address",
+      "ar": "تحديث عنوان الفاتورة"
+    },
+    "body": {
+      "en": "Please update the address for my next invoice.",
+      "ar": "يرجى تحديث العنوان في فاتورتي القادمة."
+    },
+    "opened": "2026-11-01T09:30:00Z",
+    "amount": 89.25,
+    "currency": "EUR",
+    "clock": "09:30",
+    "equation": "2 × 40 = 80"
+  },
+  {
+    "id": "TK-2062",
+    "phone": "+971501234567",
+    "customer": "Noor Adel",
+    "subject": {
+      "en": "Missing credit",
+      "ar": "رصيد مفقود"
+    },
+    "body": {
+      "en": "The credit has not reached my account yet.",
+      "ar": "لم يصل الرصيد إلى حسابي بعد."
+    },
+    "opened": "2026-11-02T18:20:00Z",
+    "amount": 760,
+    "currency": "AED",
+    "clock": "18:20",
+    "equation": "4 × 15 = 60"
+  }
+]

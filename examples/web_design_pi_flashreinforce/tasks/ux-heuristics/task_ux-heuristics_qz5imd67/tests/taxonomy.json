@@ -1,0 +1,2471 @@
+{
+  "visibility of system status": [
+    "N1"
+  ],
+  "examples of good implementation": [
+    "N1",
+    "N2",
+    "N3"
+  ],
+  "situation": [
+    "N1"
+  ],
+  "file uploading": [
+    "N1"
+  ],
+  "form submitted": [
+    "N1"
+  ],
+  "action processing": [
+    "N1"
+  ],
+  "background task": [
+    "N1"
+  ],
+  "successful action": [
+    "N1"
+  ],
+  "common violations": [
+    "N1",
+    "N2",
+    "N3",
+    "N4",
+    "N5",
+    "N6",
+    "N7",
+    "N8",
+    "N9",
+    "N10"
+  ],
+  "no loading indicator": [
+    "N1"
+  ],
+  "silent failures": [
+    "N1"
+  ],
+  "delayed feedback": [
+    "N1"
+  ],
+  "no confirmation": [
+    "N1"
+  ],
+  "hidden status": [
+    "N1"
+  ],
+  "severity examples": [
+    "N1"
+  ],
+  "match between system and real world": [
+    "N2"
+  ],
+  "system term": [
+    "N2"
+  ],
+  "authenticate": [
+    "N2"
+  ],
+  "terminate": [
+    "N2"
+  ],
+  "query": [
+    "N2"
+  ],
+  "repository": [
+    "N2"
+  ],
+  "navigate to": [
+    "N2"
+  ],
+  "initiate": [
+    "N2"
+  ],
+  "real world metaphors": [
+    "N2"
+  ],
+  "digital element": [
+    "N2"
+  ],
+  "trash recycle bin": [
+    "N2"
+  ],
+  "folder": [
+    "N2"
+  ],
+  "desktop": [
+    "N2"
+  ],
+  "shopping cart": [
+    "N2"
+  ],
+  "bookmark": [
+    "N2"
+  ],
+  "technical jargon": [
+    "N2",
+    "N9"
+  ],
+  "internal names": [
+    "N2"
+  ],
+  "inconsistent terms": [
+    "N2"
+  ],
+  "unfamiliar icons": [
+    "N2"
+  ],
+  "illogical order": [
+    "N2"
+  ],
+  "user control and freedom": [
+    "N3"
+  ],
+  "action": [
+    "N3"
+  ],
+  "accidentally deleted email": [
+    "N3"
+  ],
+  "wrong menu opened": [
+    "N3"
+  ],
+  "filled form incorrectly": [
+    "N3"
+  ],
+  "navigated wrong": [
+    "N3"
+  ],
+  "started wrong workflow": [
+    "N3"
+  ],
+  "no undo": [
+    "N3"
+  ],
+  "forced wizards": [
+    "N3"
+  ],
+  "modal traps": [
+    "N3"
+  ],
+  "broken back button": [
+    "N3"
+  ],
+  "immediate deletion": [
+    "N3"
+  ],
+  "key principle": [
+    "N3"
+  ],
+  "consistency and standards": [
+    "N4"
+  ],
+  "types of consistency": [
+    "N4"
+  ],
+  "type": [
+    "N4",
+    "N10"
+  ],
+  "internal": [
+    "N4"
+  ],
+  "external": [
+    "N4"
+  ],
+  "visual": [
+    "N4"
+  ],
+  "functional": [
+    "N4"
+  ],
+  "linguistic": [
+    "N4"
+  ],
+  "platform conventions": [
+    "N4"
+  ],
+  "element": [
+    "N4",
+    "Cright to left rtl languages",
+    "Ctext considerations"
+  ],
+  "logo": [
+    "N4"
+  ],
+  "search": [
+    "N4"
+  ],
+  "cart": [
+    "N4"
+  ],
+  "menu mobile": [
+    "N4"
+  ],
+  "primary action": [
+    "N4"
+  ],
+  "cancel": [
+    "N4",
+    "N3"
+  ],
+  "different button styles": [
+    "N4"
+  ],
+  "same word different meanings": [
+    "N4"
+  ],
+  "unexpected link behavior": [
+    "N4"
+  ],
+  "non standard icons": [
+    "N4"
+  ],
+  "inconsistent layouts": [
+    "N4"
+  ],
+  "error prevention": [
+    "N5"
+  ],
+  "prevention strategies": [
+    "N5"
+  ],
+  "strategy": [
+    "N5"
+  ],
+  "constraints": [
+    "N5"
+  ],
+  "suggestions": [
+    "N5"
+  ],
+  "defaults": [
+    "N5"
+  ],
+  "confirmation": [
+    "N5"
+  ],
+  "warnings": [
+    "N5"
+  ],
+  "types of errors to prevent": [
+    "N5"
+  ],
+  "error type": [
+    "N5"
+  ],
+  "slips accidental": [
+    "N5"
+  ],
+  "mistakes wrong intention": [
+    "N5"
+  ],
+  "data errors": [
+    "N5"
+  ],
+  "navigation errors": [
+    "N5"
+  ],
+  "free text for constrained data": [
+    "N5"
+  ],
+  "no save warning": [
+    "N5"
+  ],
+  "easy destructive actions": [
+    "N5"
+  ],
+  "accepting bad input": [
+    "N5"
+  ],
+  "ambiguous choices": [
+    "N5"
+  ],
+  "recognition rather than recall": [
+    "N6"
+  ],
+  "recognition techniques": [
+    "N6"
+  ],
+  "instead of": [
+    "N6"
+  ],
+  "user remembers command": [
+    "N6"
+  ],
+  "user types from memory": [
+    "N6"
+  ],
+  "user remembers where they were": [
+    "N6"
+  ],
+  "user remembers codes": [
+    "N6"
+  ],
+  "user recalls previous info": [
+    "N6"
+  ],
+  "bad recall": [
+    "N6"
+  ],
+  "enter country code": [
+    "N6"
+  ],
+  "command line interface": [
+    "N6"
+  ],
+  "see page 47 for options": [
+    "N6"
+  ],
+  "re enter your email": [
+    "N6"
+  ],
+  "complex keyboard shortcuts": [
+    "N6"
+  ],
+  "empty form fields": [
+    "N6"
+  ],
+  "hidden actions": [
+    "N6"
+  ],
+  "no recent items": [
+    "N6"
+  ],
+  "unlabeled icons": [
+    "N6"
+  ],
+  "disconnected workflows": [
+    "N6"
+  ],
+  "flexibility and efficiency of use": [
+    "N7"
+  ],
+  "accelerators for experts": [
+    "N7"
+  ],
+  "feature": [
+    "N7"
+  ],
+  "keyboard shortcuts": [
+    "N7"
+  ],
+  "touch gestures": [
+    "N7"
+  ],
+  "recent favorites": [
+    "N7"
+  ],
+  "saved searches": [
+    "N7"
+  ],
+  "customization": [
+    "N7"
+  ],
+  "bulk actions": [
+    "N7"
+  ],
+  "progressive disclosure": [
+    "N7",
+    "N8"
+  ],
+  "user level": [
+    "N7"
+  ],
+  "novice": [
+    "N7"
+  ],
+  "intermediate": [
+    "N7"
+  ],
+  "expert": [
+    "N7"
+  ],
+  "no shortcuts": [
+    "N7"
+  ],
+  "no bulk operations": [
+    "N7"
+  ],
+  "required tutorials": [
+    "N7"
+  ],
+  "hidden power features": [
+    "N7"
+  ],
+  "no customization": [
+    "N7"
+  ],
+  "aesthetic and minimalist design": [
+    "N8"
+  ],
+  "principles": [
+    "N8"
+  ],
+  "signal noise": [
+    "N8"
+  ],
+  "visual hierarchy": [
+    "N8"
+  ],
+  "whitespace": [
+    "N8"
+  ],
+  "content priority": [
+    "N8"
+  ],
+  "what to remove": [
+    "N8"
+  ],
+  "remove": [
+    "N8"
+  ],
+  "rarely used features": [
+    "N8"
+  ],
+  "decorative elements": [
+    "N8"
+  ],
+  "redundant text": [
+    "N8"
+  ],
+  "unnecessary options": [
+    "N8"
+  ],
+  "instructions users skip": [
+    "N8"
+  ],
+  "cluttered screens": [
+    "N8"
+  ],
+  "everything is important": [
+    "N8"
+  ],
+  "long blocks of text": [
+    "N8"
+  ],
+  "too many colors": [
+    "N8"
+  ],
+  "dense layouts": [
+    "N8"
+  ],
+  "help users recognize diagnose and recover from errors": [
+    "N9"
+  ],
+  "bad error": [
+    "N9"
+  ],
+  "error 500": [
+    "N9"
+  ],
+  "invalid input": [
+    "N9"
+  ],
+  "failed": [
+    "N9"
+  ],
+  "null reference exception": [
+    "N9"
+  ],
+  "error message guidelines": [
+    "N9"
+  ],
+  "use plain language": [
+    "N9"
+  ],
+  "be specific": [
+    "N9"
+  ],
+  "provide action": [
+    "N9"
+  ],
+  "don t blame user": [
+    "N9"
+  ],
+  "maintain context": [
+    "N9"
+  ],
+  "no solution": [
+    "N9"
+  ],
+  "generic messages": [
+    "N9"
+  ],
+  "blaming language": [
+    "N9"
+  ],
+  "clearing form on error": [
+    "N9"
+  ],
+  "help and documentation": [
+    "N10"
+  ],
+  "characteristics of good help": [
+    "N10"
+  ],
+  "characteristic": [
+    "N10"
+  ],
+  "searchable": [
+    "N10"
+  ],
+  "task focused": [
+    "N10"
+  ],
+  "contextual": [
+    "N10"
+  ],
+  "scannable": [
+    "N10"
+  ],
+  "actionable": [
+    "N10"
+  ],
+  "types of help": [
+    "N10"
+  ],
+  "inline help": [
+    "N10"
+  ],
+  "contextual help": [
+    "N10"
+  ],
+  "searchable docs": [
+    "N10"
+  ],
+  "guided tours": [
+    "N10"
+  ],
+  "chat support": [
+    "N10"
+  ],
+  "no search in docs": [
+    "N10"
+  ],
+  "long documentation": [
+    "N10"
+  ],
+  "generic help": [
+    "N10"
+  ],
+  "hidden help": [
+    "N10"
+  ],
+  "no contextual help": [
+    "N10"
+  ],
+  "1 visibility of system status": [
+    "N1"
+  ],
+  "loading states are shown": [
+    "N1"
+  ],
+  "actions provide immediate feedback": [
+    "N1"
+  ],
+  "errors are communicated clearly": [
+    "N1"
+  ],
+  "success is confirmed": [
+    "N1"
+  ],
+  "progress is visible for long tasks": [
+    "N1"
+  ],
+  "2 match between system and real world": [
+    "N2"
+  ],
+  "uses user s language not jargon": [
+    "N2"
+  ],
+  "icons are recognizable": [
+    "N2"
+  ],
+  "order follows real world logic": [
+    "N2"
+  ],
+  "metaphors are appropriate": [
+    "N2"
+  ],
+  "terms are consistent with industry": [
+    "N2"
+  ],
+  "3 user control and freedom": [
+    "N3"
+  ],
+  "undo is available": [
+    "N3"
+  ],
+  "cancel exit is always accessible": [
+    "N3"
+  ],
+  "back button works as expected": [
+    "N3"
+  ],
+  "users can skip optional steps": [
+    "N3"
+  ],
+  "modals have clear close options": [
+    "N3"
+  ],
+  "4 consistency and standards": [
+    "N4"
+  ],
+  "same terms for same concepts": [
+    "N4"
+  ],
+  "buttons links styled consistently": [
+    "N4"
+  ],
+  "follows platform conventions": [
+    "N4"
+  ],
+  "layout is predictable": [
+    "N4"
+  ],
+  "same actions work the same way": [
+    "N4"
+  ],
+  "5 error prevention": [
+    "N5"
+  ],
+  "destructive actions require confirmation": [
+    "N5"
+  ],
+  "inline validation prevents bad submissions": [
+    "N5"
+  ],
+  "constrained inputs prevent errors": [
+    "N5"
+  ],
+  "defaults are sensible": [
+    "N5"
+  ],
+  "unsaved changes warning exists": [
+    "N5"
+  ],
+  "6 recognition rather than recall": [
+    "N6"
+  ],
+  "options are visible not hidden": [
+    "N6"
+  ],
+  "recent items history is accessible": [
+    "N6"
+  ],
+  "icons have labels": [
+    "N6"
+  ],
+  "instructions are in context": [
+    "N6"
+  ],
+  "previous input is remembered": [
+    "N6"
+  ],
+  "flexibility and efficiency": [
+    "N7"
+  ],
+  "7 flexibility and efficiency": [
+    "N7"
+  ],
+  "keyboard shortcuts for power users": [
+    "N7"
+  ],
+  "bulk actions available": [
+    "N7"
+  ],
+  "customization options exist": [
+    "N7"
+  ],
+  "frequent tasks are quick": [
+    "N7"
+  ],
+  "advanced features don t clutter basics": [
+    "N7"
+  ],
+  "8 aesthetic and minimalist design": [
+    "N8"
+  ],
+  "only essential info is shown": [
+    "N8"
+  ],
+  "visual hierarchy is clear": [
+    "N8"
+  ],
+  "whitespace is used effectively": [
+    "N8"
+  ],
+  "no unnecessary decoration": [
+    "N8"
+  ],
+  "primary action is obvious": [
+    "N8"
+  ],
+  "error recovery": [
+    "N9",
+    "F5"
+  ],
+  "9 error recovery": [
+    "N9"
+  ],
+  "error messages are in plain language": [
+    "N9"
+  ],
+  "errors explain what went wrong": [
+    "N9"
+  ],
+  "errors suggest how to fix": [
+    "N9"
+  ],
+  "user input is preserved on error": [
+    "N9"
+  ],
+  "error location is highlighted": [
+    "N9"
+  ],
+  "10 help and documentation": [
+    "N10"
+  ],
+  "help is searchable": [
+    "N10"
+  ],
+  "contextual help is available": [
+    "N10"
+  ],
+  "documentation is task focused": [
+    "N10"
+  ],
+  "tooltips explain non obvious features": [
+    "N10"
+  ],
+  "support is accessible": [
+    "N10"
+  ],
+  "can i tell what site page this is immediately": [
+    "Q1"
+  ],
+  "is the main action obvious": [
+    "Q2"
+  ],
+  "is the navigation clear": [
+    "Q3"
+  ],
+  "can i find the search": [
+    "Q4"
+  ],
+  "does the system show what s happening": [
+    "Q5"
+  ],
+  "are error messages helpful": [
+    "Q6"
+  ],
+  "can users undo or go back": [
+    "Q7"
+  ],
+  "does it work without hover": [
+    "Q8"
+  ],
+  "are all interactive elements labeled": [
+    "Q9"
+  ],
+  "does anything make me stop and think huh": [
+    "Q10"
+  ],
+  "don t make me think": [
+    "K1"
+  ],
+  "it doesn t matter how many clicks": [
+    "K2"
+  ],
+  "get rid of half the words": [
+    "K3"
+  ],
+  "the trunk test": [
+    "K4",
+    "Knavigation must haves"
+  ],
+  "table of contents": [
+    "Wtable of contents",
+    "Dtable of contents",
+    "Ctable of contents"
+  ],
+  "perceivable": [
+    "Wperceivable"
+  ],
+  "text alternatives": [
+    "W1.1"
+  ],
+  "criterion": [
+    "W1.1",
+    "W1.2",
+    "W1.3",
+    "W1.4",
+    "W2.1",
+    "W2.2",
+    "W2.3",
+    "W2.4",
+    "W2.5",
+    "W3.1",
+    "W3.2",
+    "W3.3",
+    "W4.1"
+  ],
+  "1 1 1 non text content": [
+    "W1.1"
+  ],
+  "informative images have descriptive alt text": [
+    "W1.1"
+  ],
+  "decorative images have empty alt alt": [
+    "W1.1"
+  ],
+  "complex images charts diagrams have extended descriptions": [
+    "W1.1"
+  ],
+  "icons have accessible names": [
+    "W1.1"
+  ],
+  "captcha provides audio alternative": [
+    "W1.1"
+  ],
+  "time based media": [
+    "W1.2"
+  ],
+  "1 2 1 audio video prerecorded": [
+    "W1.2"
+  ],
+  "1 2 2 captions": [
+    "W1.2"
+  ],
+  "1 2 3 audio description": [
+    "W1.2"
+  ],
+  "1 2 5 audio description aa": [
+    "W1.2"
+  ],
+  "videos have synchronized captions": [
+    "W1.2"
+  ],
+  "captions are accurate and complete": [
+    "W1.2"
+  ],
+  "audio descriptions available for important visual content": [
+    "W1.2"
+  ],
+  "transcripts available for audio only content": [
+    "W1.2"
+  ],
+  "adaptable": [
+    "W1.3"
+  ],
+  "1 3 1 info and relationships": [
+    "W1.3"
+  ],
+  "1 3 2 meaningful sequence": [
+    "W1.3"
+  ],
+  "1 3 3 sensory characteristics": [
+    "W1.3"
+  ],
+  "1 3 4 orientation aa": [
+    "W1.3"
+  ],
+  "1 3 5 identify input purpose aa": [
+    "W1.3"
+  ],
+  "headings use proper h1 h6 hierarchy": [
+    "W1.3"
+  ],
+  "lists use ul ol dl elements": [
+    "W1.3"
+  ],
+  "forms have proper labels associated with inputs": [
+    "W1.3"
+  ],
+  "tables have headers marked with th": [
+    "W1.3"
+  ],
+  "reading order is logical without css": [
+    "W1.3"
+  ],
+  "works in both orientations": [
+    "W1.3"
+  ],
+  "input fields have appropriate autocomplete values": [
+    "W1.3"
+  ],
+  "distinguishable": [
+    "W1.4"
+  ],
+  "1 4 1 use of color": [
+    "W1.4"
+  ],
+  "1 4 2 audio control": [
+    "W1.4"
+  ],
+  "1 4 3 contrast minimum": [
+    "W1.4"
+  ],
+  "1 4 4 resize text": [
+    "W1.4"
+  ],
+  "1 4 5 images of text": [
+    "W1.4"
+  ],
+  "1 4 10 reflow aa": [
+    "W1.4"
+  ],
+  "1 4 11 non text contrast aa": [
+    "W1.4"
+  ],
+  "1 4 12 text spacing aa": [
+    "W1.4"
+  ],
+  "1 4 13 content on hover focus aa": [
+    "W1.4"
+  ],
+  "normal text has 4 5 1 contrast ratio minimum": [
+    "W1.4"
+  ],
+  "large text 18pt has 3 1 contrast ratio minimum": [
+    "W1.4"
+  ],
+  "ui components have 3 1 contrast": [
+    "W1.4"
+  ],
+  "text resizes to 200 without loss": [
+    "W1.4"
+  ],
+  "no horizontal scrolling at 320px width": [
+    "W1.4"
+  ],
+  "tooltips are dismissible hoverable persistent": [
+    "W1.4"
+  ],
+  "color alone doesn t convey meaning": [
+    "W1.4"
+  ],
+  "operable": [
+    "Woperable"
+  ],
+  "keyboard accessible": [
+    "W2.1"
+  ],
+  "2 1 1 keyboard": [
+    "W2.1"
+  ],
+  "2 1 2 no keyboard trap": [
+    "W2.1"
+  ],
+  "2 1 4 character key shortcuts aa": [
+    "W2.1"
+  ],
+  "all interactive elements are focusable": [
+    "W2.1"
+  ],
+  "all actions can be performed via keyboard": [
+    "W2.1"
+  ],
+  "focus is never trapped": [
+    "W2.1"
+  ],
+  "single key shortcuts can be disabled or remapped": [
+    "W2.1"
+  ],
+  "tab order follows logical sequence": [
+    "W2.1"
+  ],
+  "enough time": [
+    "W2.2"
+  ],
+  "2 2 1 timing adjustable": [
+    "W2.2"
+  ],
+  "2 2 2 pause stop hide": [
+    "W2.2"
+  ],
+  "session timeouts have 20 second warning": [
+    "W2.2"
+  ],
+  "users can extend time limits": [
+    "W2.2"
+  ],
+  "auto playing content has pause control": [
+    "W2.2"
+  ],
+  "animations can be stopped": [
+    "W2.2"
+  ],
+  "seizures": [
+    "W2.3"
+  ],
+  "2 3 1 three flashes": [
+    "W2.3"
+  ],
+  "no flashing content above threshold": [
+    "W2.3"
+  ],
+  "animations don t cause seizure risk": [
+    "W2.3"
+  ],
+  "navigable": [
+    "W2.4"
+  ],
+  "2 4 1 bypass blocks": [
+    "W2.4"
+  ],
+  "2 4 2 page titled": [
+    "W2.4"
+  ],
+  "2 4 3 focus order": [
+    "W2.4"
+  ],
+  "2 4 4 link purpose": [
+    "W2.4"
+  ],
+  "2 4 5 multiple ways aa": [
+    "W2.4"
+  ],
+  "2 4 6 headings and labels aa": [
+    "W2.4"
+  ],
+  "2 4 7 focus visible aa": [
+    "W2.4"
+  ],
+  "skip link present at top of page": [
+    "W2.4"
+  ],
+  "page titles are unique and descriptive": [
+    "W2.4"
+  ],
+  "tab order follows visual order": [
+    "W2.4"
+  ],
+  "link text is meaningful read more about x not click here": [
+    "W2.4"
+  ],
+  "multiple navigation methods available": [
+    "W2.4"
+  ],
+  "all headings are descriptive": [
+    "W2.4"
+  ],
+  "focus indicator is clearly visible": [
+    "W2.4"
+  ],
+  "input modalities": [
+    "W2.5"
+  ],
+  "2 5 1 pointer gestures aa": [
+    "W2.5"
+  ],
+  "2 5 2 pointer cancellation aa": [
+    "W2.5"
+  ],
+  "2 5 3 label in name aa": [
+    "W2.5"
+  ],
+  "2 5 4 motion actuation aa": [
+    "W2.5"
+  ],
+  "pinch swipe have tap alternatives": [
+    "W2.5"
+  ],
+  "click actions happen on release up event": [
+    "W2.5"
+  ],
+  "dragging outside target cancels action": [
+    "W2.5"
+  ],
+  "accessible names include visible text": [
+    "W2.5"
+  ],
+  "shake tilt actions have button alternatives": [
+    "W2.5"
+  ],
+  "understandable": [
+    "Wunderstandable"
+  ],
+  "readable": [
+    "W3.1"
+  ],
+  "3 1 1 language of page": [
+    "W3.1"
+  ],
+  "3 1 2 language of parts aa": [
+    "W3.1"
+  ],
+  "html has lang attribute": [
+    "W3.1"
+  ],
+  "foreign language passages have lang attribute": [
+    "W3.1"
+  ],
+  "predictable": [
+    "W3.2"
+  ],
+  "3 2 1 on focus": [
+    "W3.2"
+  ],
+  "3 2 2 on input": [
+    "W3.2"
+  ],
+  "3 2 3 consistent navigation aa": [
+    "W3.2"
+  ],
+  "3 2 4 consistent identification aa": [
+    "W3.2"
+  ],
+  "focus doesn t trigger context changes": [
+    "W3.2"
+  ],
+  "selecting options doesn t submit forms": [
+    "W3.2"
+  ],
+  "navigation is in same location on all pages": [
+    "W3.2"
+  ],
+  "same icons labels used for same functions": [
+    "W3.2"
+  ],
+  "input assistance": [
+    "W3.3"
+  ],
+  "3 3 1 error identification": [
+    "W3.3"
+  ],
+  "3 3 2 labels or instructions": [
+    "W3.3"
+  ],
+  "3 3 3 error suggestion aa": [
+    "W3.3"
+  ],
+  "3 3 4 error prevention aa": [
+    "W3.3"
+  ],
+  "errors are clearly described in text": [
+    "W3.3"
+  ],
+  "error messages explain how to fix": [
+    "W3.3"
+  ],
+  "all inputs have visible labels": [
+    "W3.3"
+  ],
+  "required fields are indicated": [
+    "W3.3"
+  ],
+  "legal financial submissions are reversible or confirmed": [
+    "W3.3"
+  ],
+  "robust": [
+    "Wrobust"
+  ],
+  "compatible": [
+    "W4.1"
+  ],
+  "4 1 1 parsing": [
+    "W4.1"
+  ],
+  "4 1 2 name role value": [
+    "W4.1"
+  ],
+  "4 1 3 status messages aa": [
+    "W4.1"
+  ],
+  "html is valid no duplicate ids proper nesting": [
+    "W4.1"
+  ],
+  "custom controls have appropriate roles": [
+    "W4.1"
+  ],
+  "states expanded selected are programmatically set": [
+    "W4.1"
+  ],
+  "status messages use aria live regions": [
+    "W4.1"
+  ],
+  "testing tools": [
+    "Wtesting tools"
+  ],
+  "automated testing": [
+    "Wtesting tools"
+  ],
+  "tool": [
+    "Wtesting tools"
+  ],
+  "axe devtools": [
+    "Wtesting tools"
+  ],
+  "wave": [
+    "Wtesting tools"
+  ],
+  "lighthouse": [
+    "Wtesting tools"
+  ],
+  "pa11y": [
+    "Wtesting tools"
+  ],
+  "manual testing required": [
+    "Wtesting tools"
+  ],
+  "area": [
+    "Wtesting tools"
+  ],
+  "keyboard navigation": [
+    "Wtesting tools"
+  ],
+  "screen reader": [
+    "Wtesting tools"
+  ],
+  "zoom": [
+    "Wtesting tools"
+  ],
+  "color contrast": [
+    "Wtesting tools"
+  ],
+  "color blindness": [
+    "Wtesting tools"
+  ],
+  "screen reader testing": [
+    "Wtesting tools"
+  ],
+  "quick reference common failures": [
+    "Wquick reference common failures"
+  ],
+  "missing alt text": [
+    "Wquick reference common failures"
+  ],
+  "low contrast": [
+    "Wquick reference common failures"
+  ],
+  "no focus indicator": [
+    "Wquick reference common failures"
+  ],
+  "keyboard inaccessible": [
+    "Wquick reference common failures"
+  ],
+  "missing form labels": [
+    "Wquick reference common failures"
+  ],
+  "no skip link": [
+    "Wquick reference common failures"
+  ],
+  "missing page title": [
+    "Wquick reference common failures"
+  ],
+  "color only meaning": [
+    "Wquick reference common failures"
+  ],
+  "no lang attribute": [
+    "Wquick reference common failures"
+  ],
+  "ambiguous links": [
+    "Wquick reference common failures"
+  ],
+  "testing checklist summary": [
+    "Wtesting checklist summary"
+  ],
+  "axe devtools shows 0 issues": [
+    "Wtesting checklist summary"
+  ],
+  "lighthouse accessibility score 90": [
+    "Wtesting checklist summary"
+  ],
+  "all functionality works with keyboard": [
+    "Wtesting checklist summary"
+  ],
+  "focus visible on all elements": [
+    "Wtesting checklist summary"
+  ],
+  "no keyboard traps": [
+    "Wtesting checklist summary"
+  ],
+  "skip link works": [
+    "Wtesting checklist summary"
+  ],
+  "all content announced correctly": [
+    "Wtesting checklist summary"
+  ],
+  "form fields have labels": [
+    "Wtesting checklist summary"
+  ],
+  "images have alt text": [
+    "Wtesting checklist summary"
+  ],
+  "headings create logical outline": [
+    "Wtesting checklist summary"
+  ],
+  "all text meets contrast requirements": [
+    "Wtesting checklist summary"
+  ],
+  "works at 200 zoom": [
+    "Wtesting checklist summary"
+  ],
+  "works at 320px width mobile": [
+    "Wtesting checklist summary"
+  ],
+  "color not sole indicator": [
+    "Wtesting checklist summary"
+  ],
+  "what are dark patterns": [
+    "Dwhat are dark patterns"
+  ],
+  "categories of dark patterns": [
+    "Dcategories of dark patterns"
+  ],
+  "forced continuity": [
+    "D1"
+  ],
+  "roach motel": [
+    "D2"
+  ],
+  "privacy zuckering": [
+    "D3"
+  ],
+  "bait and switch": [
+    "D4"
+  ],
+  "confirmshaming": [
+    "D5"
+  ],
+  "hidden costs": [
+    "D6"
+  ],
+  "misdirection": [
+    "D7"
+  ],
+  "trick questions": [
+    "D8"
+  ],
+  "sneak into basket": [
+    "D9"
+  ],
+  "urgency scarcity false": [
+    "D10"
+  ],
+  "regulatory context": [
+    "Dregulatory context"
+  ],
+  "gdpr europe": [
+    "Dregulatory context"
+  ],
+  "ftc united states": [
+    "Dregulatory context"
+  ],
+  "california privacy rights act cpra": [
+    "Dregulatory context"
+  ],
+  "how to audit for dark patterns": [
+    "Dhow to audit for dark patterns"
+  ],
+  "checklist": [
+    "Dhow to audit for dark patterns"
+  ],
+  "can users cancel as easily as they signed up": [
+    "Dhow to audit for dark patterns"
+  ],
+  "are renewal terms clear at signup": [
+    "Dhow to audit for dark patterns"
+  ],
+  "is the free trial genuinely free": [
+    "Dhow to audit for dark patterns"
+  ],
+  "is the total price clear before final step": [
+    "Dhow to audit for dark patterns"
+  ],
+  "are all added items explicitly chosen by user": [
+    "Dhow to audit for dark patterns"
+  ],
+  "are opt outs as prominent as opt ins": [
+    "Dhow to audit for dark patterns"
+  ],
+  "are privacy settings understandable": [
+    "Dhow to audit for dark patterns"
+  ],
+  "are defaults privacy respecting": [
+    "Dhow to audit for dark patterns"
+  ],
+  "can users export delete their data easily": [
+    "Dhow to audit for dark patterns"
+  ],
+  "does every button do what it says": [
+    "Dhow to audit for dark patterns"
+  ],
+  "is important information visually prominent": [
+    "Dhow to audit for dark patterns"
+  ],
+  "are decline options neutral no shaming": [
+    "Dhow to audit for dark patterns"
+  ],
+  "is urgency scarcity real": [
+    "Dhow to audit for dark patterns"
+  ],
+  "the mirror test": [
+    "Dhow to audit for dark patterns"
+  ],
+  "ethical alternatives that work": [
+    "Dethical alternatives that work"
+  ],
+  "instead of forced continuity": [
+    "Dethical alternatives that work"
+  ],
+  "instead of hidden costs": [
+    "Dethical alternatives that work"
+  ],
+  "instead of confirmshaming": [
+    "Dethical alternatives that work"
+  ],
+  "instead of false urgency": [
+    "Dethical alternatives that work"
+  ],
+  "the business case against dark patterns": [
+    "Dthe business case against dark patterns"
+  ],
+  "short term vs long term": [
+    "Dthe business case against dark patterns"
+  ],
+  "metric": [
+    "Dthe business case against dark patterns"
+  ],
+  "initial conversion": [
+    "Dthe business case against dark patterns"
+  ],
+  "customer trust": [
+    "Dthe business case against dark patterns"
+  ],
+  "churn rate": [
+    "Dthe business case against dark patterns"
+  ],
+  "customer lifetime value": [
+    "Dthe business case against dark patterns"
+  ],
+  "word of mouth": [
+    "Dthe business case against dark patterns"
+  ],
+  "regulatory risk": [
+    "Dthe business case against dark patterns"
+  ],
+  "real costs of dark patterns": [
+    "Dthe business case against dark patterns"
+  ],
+  "companies that changed": [
+    "Dthe business case against dark patterns"
+  ],
+  "right to left rtl languages": [
+    "Cright to left rtl languages"
+  ],
+  "languages that use rtl": [
+    "Cright to left rtl languages"
+  ],
+  "what to mirror": [
+    "Cright to left rtl languages"
+  ],
+  "text alignment": [
+    "Cright to left rtl languages"
+  ],
+  "navigation": [
+    "Cright to left rtl languages"
+  ],
+  "progress indicators": [
+    "Cright to left rtl languages"
+  ],
+  "icons with direction": [
+    "Cright to left rtl languages"
+  ],
+  "checkmarks": [
+    "Cright to left rtl languages"
+  ],
+  "back buttons": [
+    "Cright to left rtl languages"
+  ],
+  "carousels sliders": [
+    "Cright to left rtl languages"
+  ],
+  "what not to mirror": [
+    "Cright to left rtl languages"
+  ],
+  "numbers": [
+    "Cright to left rtl languages"
+  ],
+  "phone numbers": [
+    "Cright to left rtl languages",
+    "Cform conventions"
+  ],
+  "clocks": [
+    "Cright to left rtl languages"
+  ],
+  "video player controls": [
+    "Cright to left rtl languages"
+  ],
+  "brand logos": [
+    "Cright to left rtl languages"
+  ],
+  "math equations": [
+    "Cright to left rtl languages"
+  ],
+  "css for rtl": [
+    "Cright to left rtl languages"
+  ],
+  "rtl icons": [
+    "Cright to left rtl languages"
+  ],
+  "icon": [
+    "Cright to left rtl languages",
+    "Cicons and imagery"
+  ],
+  "back arrow": [
+    "Cright to left rtl languages"
+  ],
+  "forward arrow": [
+    "Cright to left rtl languages"
+  ],
+  "reply icon": [
+    "Cright to left rtl languages"
+  ],
+  "search icon": [
+    "Cright to left rtl languages"
+  ],
+  "home icon": [
+    "Cright to left rtl languages"
+  ],
+  "settings gear": [
+    "Cright to left rtl languages"
+  ],
+  "play button": [
+    "Cright to left rtl languages"
+  ],
+  "color meanings across cultures": [
+    "Ccolor meanings across cultures"
+  ],
+  "red": [
+    "Ccolor meanings across cultures"
+  ],
+  "culture": [
+    "Ccolor meanings across cultures",
+    "Cform conventions"
+  ],
+  "western": [
+    "Ccolor meanings across cultures",
+    "Cform conventions"
+  ],
+  "china": [
+    "Ccolor meanings across cultures"
+  ],
+  "india": [
+    "Ccolor meanings across cultures"
+  ],
+  "south africa": [
+    "Ccolor meanings across cultures"
+  ],
+  "japan": [
+    "Ccolor meanings across cultures",
+    "Cform conventions"
+  ],
+  "white": [
+    "Ccolor meanings across cultures"
+  ],
+  "china japan": [
+    "Ccolor meanings across cultures"
+  ],
+  "green": [
+    "Ccolor meanings across cultures"
+  ],
+  "islamic": [
+    "Ccolor meanings across cultures"
+  ],
+  "ireland": [
+    "Ccolor meanings across cultures"
+  ],
+  "yellow": [
+    "Ccolor meanings across cultures"
+  ],
+  "egypt": [
+    "Ccolor meanings across cultures"
+  ],
+  "latin america": [
+    "Ccolor meanings across cultures"
+  ],
+  "blue": [
+    "Ccolor meanings across cultures"
+  ],
+  "most cultures": [
+    "Ccolor meanings across cultures"
+  ],
+  "iran": [
+    "Ccolor meanings across cultures"
+  ],
+  "general guidelines": [
+    "Ccolor meanings across cultures"
+  ],
+  "form conventions": [
+    "Cform conventions"
+  ],
+  "name fields": [
+    "Cform conventions"
+  ],
+  "china japan korea": [
+    "Cform conventions"
+  ],
+  "iceland": [
+    "Cform conventions"
+  ],
+  "spanish": [
+    "Cform conventions",
+    "Ctext considerations"
+  ],
+  "arabic": [
+    "Cform conventions"
+  ],
+  "address fields": [
+    "Cform conventions"
+  ],
+  "region": [
+    "Cform conventions"
+  ],
+  "brazil": [
+    "Cform conventions"
+  ],
+  "countries without postal codes": [
+    "Cform conventions"
+  ],
+  "consideration": [
+    "Cform conventions",
+    "Cicons and imagery"
+  ],
+  "country codes": [
+    "Cform conventions"
+  ],
+  "length": [
+    "Cform conventions"
+  ],
+  "format": [
+    "Cform conventions"
+  ],
+  "mobile vs landline": [
+    "Cform conventions"
+  ],
+  "dates": [
+    "Cform conventions"
+  ],
+  "most of world": [
+    "Cform conventions"
+  ],
+  "japan china korea": [
+    "Cform conventions"
+  ],
+  "iso standard": [
+    "Cform conventions"
+  ],
+  "currency": [
+    "Cform conventions"
+  ],
+  "symbol position": [
+    "Cform conventions"
+  ],
+  "decimal separator": [
+    "Cform conventions"
+  ],
+  "thousands separator": [
+    "Cform conventions"
+  ],
+  "currency names": [
+    "Cform conventions"
+  ],
+  "text considerations": [
+    "Ctext considerations"
+  ],
+  "text expansion": [
+    "Ctext considerations"
+  ],
+  "language": [
+    "Ctext considerations"
+  ],
+  "german": [
+    "Ctext considerations"
+  ],
+  "french": [
+    "Ctext considerations"
+  ],
+  "russian": [
+    "Ctext considerations"
+  ],
+  "chinese": [
+    "Ctext considerations"
+  ],
+  "japanese": [
+    "Ctext considerations"
+  ],
+  "text in images": [
+    "Ctext considerations"
+  ],
+  "numbers and units": [
+    "Ctext considerations"
+  ],
+  "measurement": [
+    "Ctext considerations"
+  ],
+  "paper size": [
+    "Ctext considerations"
+  ],
+  "temperature": [
+    "Ctext considerations"
+  ],
+  "time": [
+    "Ctext considerations"
+  ],
+  "icons and imagery": [
+    "Cicons and imagery"
+  ],
+  "potentially problematic icons": [
+    "Cicons and imagery"
+  ],
+  "mailbox": [
+    "Cicons and imagery"
+  ],
+  "check mark": [
+    "Cicons and imagery"
+  ],
+  "thumbs up": [
+    "Cicons and imagery"
+  ],
+  "hand gestures": [
+    "Cicons and imagery"
+  ],
+  "animals": [
+    "Cicons and imagery"
+  ],
+  "religious symbols": [
+    "Cicons and imagery"
+  ],
+  "photography": [
+    "Cicons and imagery"
+  ],
+  "diversity": [
+    "Cicons and imagery"
+  ],
+  "gestures": [
+    "Cicons and imagery"
+  ],
+  "clothing": [
+    "Cicons and imagery"
+  ],
+  "settings": [
+    "Cicons and imagery"
+  ],
+  "food": [
+    "Cicons and imagery"
+  ],
+  "localization best practices": [
+    "Clocalization best practices"
+  ],
+  "technical": [
+    "Clocalization best practices"
+  ],
+  "content": [
+    "Clocalization best practices"
+  ],
+  "design": [
+    "Clocalization best practices"
+  ],
+  "quick reference checklist": [
+    "Cquick reference checklist"
+  ],
+  "supports rtl if targeting arabic hebrew persian": [
+    "Cquick reference checklist"
+  ],
+  "text can expand 30 without breaking": [
+    "Cquick reference checklist"
+  ],
+  "no text in images": [
+    "Cquick reference checklist"
+  ],
+  "icons are culturally neutral": [
+    "Cquick reference checklist"
+  ],
+  "name fields are flexible": [
+    "Cquick reference checklist"
+  ],
+  "addresses work without postal codes": [
+    "Cquick reference checklist"
+  ],
+  "phone numbers accept various formats": [
+    "Cquick reference checklist"
+  ],
+  "dates use pickers or clear formats": [
+    "Cquick reference checklist"
+  ],
+  "colors don t carry unintended meaning": [
+    "Cquick reference checklist"
+  ],
+  "images represent target audience": [
+    "Cquick reference checklist"
+  ],
+  "no culture specific idioms": [
+    "Cquick reference checklist"
+  ],
+  "units match target region": [
+    "Cquick reference checklist"
+  ],
+  "dates numbers currency use locale formatting": [
+    "Cquick reference checklist"
+  ],
+  "all strings externalized for translation": [
+    "Cquick reference checklist"
+  ],
+  "character encoding supports target languages": [
+    "Cquick reference checklist"
+  ],
+  "font supports required character sets": [
+    "Cquick reference checklist"
+  ],
+  "the nature of conflicts": [
+    "Fthe nature of conflicts"
+  ],
+  "major heuristic conflicts": [
+    "Fmajor heuristic conflicts"
+  ],
+  "simplicity vs flexibility": [
+    "F1"
+  ],
+  "factor": [
+    "F1",
+    "F2",
+    "F3",
+    "F4",
+    "F5"
+  ],
+  "user expertise": [
+    "F1",
+    "F4",
+    "F5"
+  ],
+  "task frequency": [
+    "F1"
+  ],
+  "consequences of error": [
+    "F1"
+  ],
+  "time pressure": [
+    "F1"
+  ],
+  "consistency vs context optimization": [
+    "F2"
+  ],
+  "user base diversity": [
+    "F2"
+  ],
+  "learning curve concern": [
+    "F2"
+  ],
+  "action frequency": [
+    "F2"
+  ],
+  "mental model strength": [
+    "F2"
+  ],
+  "efficiency vs error prevention": [
+    "F3"
+  ],
+  "reversibility": [
+    "F3"
+  ],
+  "cost of error": [
+    "F3"
+  ],
+  "user familiarity": [
+    "F3"
+  ],
+  "frequency": [
+    "F3"
+  ],
+  "discoverability vs clean interface": [
+    "F4"
+  ],
+  "feature frequency": [
+    "F4"
+  ],
+  "task complexity": [
+    "F4"
+  ],
+  "screen real estate": [
+    "F4"
+  ],
+  "guidance vs user control": [
+    "F5"
+  ],
+  "system tolerance": [
+    "F5"
+  ],
+  "user frustration with restrictions": [
+    "F5"
+  ],
+  "resolution framework": [
+    "Fresolution framework"
+  ],
+  "step 1 identify the conflict": [
+    "Fresolution framework"
+  ],
+  "step 2 assess the context": [
+    "Fresolution framework"
+  ],
+  "step 3 prioritize for this context": [
+    "Fresolution framework"
+  ],
+  "context": [
+    "Fresolution framework",
+    "Fdesign decision feature"
+  ],
+  "critical data irreversible": [
+    "Fresolution framework"
+  ],
+  "frequent actions low stakes": [
+    "Fresolution framework"
+  ],
+  "new users unfamiliar domain": [
+    "Fresolution framework"
+  ],
+  "expert users familiar domain": [
+    "Fresolution framework"
+  ],
+  "limited screen focused task": [
+    "Fresolution framework"
+  ],
+  "learning interface": [
+    "Fresolution framework"
+  ],
+  "step 4 design for both when possible": [
+    "Fresolution framework"
+  ],
+  "conflict": [
+    "Fresolution framework",
+    "Fdesign decision feature"
+  ],
+  "simple vs powerful": [
+    "Fresolution framework"
+  ],
+  "efficient vs safe": [
+    "Fresolution framework"
+  ],
+  "clean vs discoverable": [
+    "Fresolution framework"
+  ],
+  "consistent vs optimal": [
+    "Fresolution framework"
+  ],
+  "guided vs controlled": [
+    "Fresolution framework"
+  ],
+  "step 5 test the trade off": [
+    "Fresolution framework"
+  ],
+  "common conflict scenarios": [
+    "Fcommon conflict scenarios"
+  ],
+  "scenario onboarding flow": [
+    "Fcommon conflict scenarios"
+  ],
+  "scenario mobile navigation": [
+    "Fcommon conflict scenarios"
+  ],
+  "scenario form validation": [
+    "Fcommon conflict scenarios"
+  ],
+  "scenario confirmation dialogs": [
+    "Fcommon conflict scenarios"
+  ],
+  "scenario default settings": [
+    "Fcommon conflict scenarios"
+  ],
+  "decision documentation": [
+    "Fdecision documentation"
+  ],
+  "design decision feature": [
+    "Fdesign decision feature"
+  ],
+  "decision": [
+    "Fdesign decision feature"
+  ],
+  "mitigation": [
+    "Fdesign decision feature"
+  ],
+  "validation": [
+    "Fdesign decision feature"
+  ],
+  "key principles": [
+    "Fkey principles"
+  ],
+  "context is king": [
+    "F1"
+  ],
+  "know your users": [
+    "F2"
+  ],
+  "design for both when possible": [
+    "F3"
+  ],
+  "make conscious trade offs": [
+    "F4"
+  ],
+  "document decisions": [
+    "F5"
+  ],
+  "revisit trade offs": [
+    "F6"
+  ],
+  "the reality of how users use the web": [
+    "Kthe reality of how users use the web"
+  ],
+  "fact 1 we don t read we scan": [
+    "Kthe reality of how users use the web"
+  ],
+  "fact 2 we don t make optimal choices we satisfice": [
+    "Kthe reality of how users use the web"
+  ],
+  "fact 3 we don t figure out how things work we muddle through": [
+    "Kthe reality of how users use the web"
+  ],
+  "things you should never do": [
+    "Kthings you should never do"
+  ],
+  "don t make users think": [
+    "Kthings you should never do"
+  ],
+  "symptom": [
+    "Kthings you should never do"
+  ],
+  "puzzling labels": [
+    "Kthings you should never do"
+  ],
+  "links that could go anywhere": [
+    "Kthings you should never do"
+  ],
+  "unexplained options": [
+    "Kthings you should never do"
+  ],
+  "unfamiliar terminology": [
+    "Kthings you should never do"
+  ],
+  "gratuitous cleverness": [
+    "Kthings you should never do"
+  ],
+  "don t waste users goodwill": [
+    "Kthings you should never do"
+  ],
+  "don t make words seem important if they re not": [
+    "Kthings you should never do"
+  ],
+  "navigation must haves": [
+    "Knavigation must haves"
+  ],
+  "the permanent navigation": [
+    "Knavigation must haves"
+  ],
+  "question": [
+    "Knavigation must haves"
+  ],
+  "what site is this": [
+    "Knavigation must haves"
+  ],
+  "what page am i on": [
+    "Knavigation must haves"
+  ],
+  "what major sections exist": [
+    "Knavigation must haves"
+  ],
+  "what are my options here": [
+    "Knavigation must haves"
+  ],
+  "where am i in the structure": [
+    "Knavigation must haves"
+  ],
+  "how can i search": [
+    "Knavigation must haves"
+  ],
+  "breadcrumbs": [
+    "Knavigation must haves"
+  ],
+  "homepage guidelines": [
+    "Khomepage guidelines"
+  ],
+  "homepage priorities": [
+    "Khomepage guidelines"
+  ],
+  "the big bang theory of web design": [
+    "Khomepage guidelines"
+  ],
+  "tagline guidelines": [
+    "Khomepage guidelines"
+  ],
+  "good tagline": [
+    "Khomepage guidelines"
+  ],
+  "conveys unique value": [
+    "Khomepage guidelines"
+  ],
+  "specific and informative": [
+    "Khomepage guidelines"
+  ],
+  "6 8 words": [
+    "Khomepage guidelines"
+  ],
+  "instantly understandable": [
+    "Khomepage guidelines"
+  ],
+  "mobile usability": [
+    "Kmobile usability"
+  ],
+  "mobile considerations": [
+    "Kmobile usability"
+  ],
+  "mobile specifics": [
+    "Kmobile usability"
+  ],
+  "tiny tap targets": [
+    "Kmobile usability"
+  ],
+  "crowded nav": [
+    "Kmobile usability"
+  ],
+  "long forms": [
+    "Kmobile usability"
+  ],
+  "hover dependent ui": [
+    "Kmobile usability"
+  ],
+  "text too small": [
+    "Kmobile usability"
+  ],
+  "mobile trade offs": [
+    "Kmobile usability"
+  ],
+  "usability testing on 0": [
+    "Kusability testing on 0"
+  ],
+  "how many users": [
+    "Kusability testing on 0"
+  ],
+  "what to test": [
+    "Kusability testing on 0"
+  ],
+  "test protocol": [
+    "Kusability testing on 0"
+  ],
+  "common findings": [
+    "Kusability testing on 0"
+  ],
+  "what users do": [
+    "Kusability testing on 0"
+  ],
+  "click wrong thing": [
+    "Kusability testing on 0"
+  ],
+  "hesitate": [
+    "Kusability testing on 0"
+  ],
+  "look around lost": [
+    "Kusability testing on 0"
+  ],
+  "read everything": [
+    "Kusability testing on 0"
+  ],
+  "use search immediately": [
+    "Kusability testing on 0"
+  ],
+  "express confusion": [
+    "Kusability testing on 0"
+  ],
+  "accessibility basics": [
+    "Kaccessibility basics"
+  ],
+  "why it matters": [
+    "Kaccessibility basics"
+  ],
+  "quick wins": [
+    "Kaccessibility basics"
+  ],
+  "add alt text to images": [
+    "Kaccessibility basics"
+  ],
+  "use sufficient contrast": [
+    "Kaccessibility basics"
+  ],
+  "allow keyboard navigation": [
+    "Kaccessibility basics"
+  ],
+  "use semantic html": [
+    "Kaccessibility basics"
+  ],
+  "add focus indicators": [
+    "Kaccessibility basics"
+  ],
+  "make touch targets large": [
+    "Kaccessibility basics"
+  ],
+  "system status": [
+    "N1"
+  ],
+  "status visibility": [
+    "N1"
+  ],
+  "feedback": [
+    "N1"
+  ],
+  "loading states": [
+    "N1"
+  ],
+  "no loading indicators": [
+    "N1"
+  ],
+  "immediate acknowledgment": [
+    "N1"
+  ],
+  "submission feedback": [
+    "N1"
+  ],
+  "user control": [
+    "N3"
+  ],
+  "back button": [
+    "N3"
+  ],
+  "duplicate submission prevention": [
+    "N5"
+  ],
+  "preserve context": [
+    "N6"
+  ],
+  "recovery": [
+    "N9"
+  ],
+  "helpful errors": [
+    "N9"
+  ],
+  "preserve input": [
+    "N9"
+  ],
+  "input preservation": [
+    "N9"
+  ],
+  "errors and recovery": [
+    "N9"
+  ],
+  "status": [
+    "Q5"
+  ],
+  "system feedback": [
+    "Q5"
+  ],
+  "loading and progress": [
+    "Q5"
+  ],
+  "error help": [
+    "Q6"
+  ],
+  "helpful error messages": [
+    "Q6"
+  ],
+  "cognitive load": [
+    "Q10"
+  ],
+  "uncertainty": [
+    "Q10"
+  ],
+  "status messages": [
+    "W4.1.3"
+  ],
+  "wcag 4 1 3 status messages": [
+    "W4.1.3"
+  ],
+  "error identification": [
+    "W3.3.1"
+  ],
+  "wcag 3 3 1 error identification": [
+    "W3.3.1"
+  ],
+  "error suggestion": [
+    "W3.3.3"
+  ],
+  "wcag 3 3 3 error suggestion": [
+    "W3.3.3"
+  ],
+  "1": [
+    "N1"
+  ],
+  "n1": [
+    "N1"
+  ],
+  "h1": [
+    "N1"
+  ],
+  "nielsen 1": [
+    "N1"
+  ],
+  "nielsen heuristic 1": [
+    "N1"
+  ],
+  "heuristic 1": [
+    "N1"
+  ],
+  "2": [
+    "N2"
+  ],
+  "n2": [
+    "N2"
+  ],
+  "h2": [
+    "N2"
+  ],
+  "nielsen 2": [
+    "N2"
+  ],
+  "nielsen heuristic 2": [
+    "N2"
+  ],
+  "heuristic 2": [
+    "N2"
+  ],
+  "3": [
+    "N3"
+  ],
+  "n3": [
+    "N3"
+  ],
+  "h3": [
+    "N3"
+  ],
+  "nielsen 3": [
+    "N3"
+  ],
+  "nielsen heuristic 3": [
+    "N3"
+  ],
+  "heuristic 3": [
+    "N3"
+  ],
+  "4": [
+    "N4"
+  ],
+  "n4": [
+    "N4"
+  ],
+  "h4": [
+    "N4"
+  ],
+  "nielsen 4": [
+    "N4"
+  ],
+  "nielsen heuristic 4": [
+    "N4"
+  ],
+  "heuristic 4": [
+    "N4"
+  ],
+  "5": [
+    "N5"
+  ],
+  "n5": [
+    "N5"
+  ],
+  "h5": [
+    "N5"
+  ],
+  "nielsen 5": [
+    "N5"
+  ],
+  "nielsen heuristic 5": [
+    "N5"
+  ],
+  "heuristic 5": [
+    "N5"
+  ],
+  "6": [
+    "N6"
+  ],
+  "n6": [
+    "N6"
+  ],
+  "h6": [
+    "N6"
+  ],
+  "nielsen 6": [
+    "N6"
+  ],
+  "nielsen heuristic 6": [
+    "N6"
+  ],
+  "heuristic 6": [
+    "N6"
+  ],
+  "7": [
+    "N7"
+  ],
+  "n7": [
+    "N7"
+  ],
+  "h7": [
+    "N7"
+  ],
+  "nielsen 7": [
+    "N7"
+  ],
+  "nielsen heuristic 7": [
+    "N7"
+  ],
+  "heuristic 7": [
+    "N7"
+  ],
+  "8": [
+    "N8"
+  ],
+  "n8": [
+    "N8"
+  ],
+  "h8": [
+    "N8"
+  ],
+  "nielsen 8": [
+    "N8"
+  ],
+  "nielsen heuristic 8": [
+    "N8"
+  ],
+  "heuristic 8": [
+    "N8"
+  ],
+  "9": [
+    "N9"
+  ],
+  "n9": [
+    "N9"
+  ],
+  "h9": [
+    "N9"
+  ],
+  "nielsen 9": [
+    "N9"
+  ],
+  "nielsen heuristic 9": [
+    "N9"
+  ],
+  "heuristic 9": [
+    "N9"
+  ],
+  "10": [
+    "N10"
+  ],
+  "n10": [
+    "N10"
+  ],
+  "h10": [
+    "N10"
+  ],
+  "nielsen 10": [
+    "N10"
+  ],
+  "nielsen heuristic 10": [
+    "N10"
+  ],
+  "heuristic 10": [
+    "N10"
+  ]
+}

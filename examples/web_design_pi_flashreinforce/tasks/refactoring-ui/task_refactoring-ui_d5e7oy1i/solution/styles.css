@@ -1,0 +1,37 @@
+* { box-sizing: border-box; }
+body { margin: 0; background: #f1f5f9; color: #1e293b; font: 16px/1.5 system-ui, sans-serif; }
+main { max-width: 1200px; margin: 32px auto; padding: 0 24px; }
+h1 { font-size: 24px; line-height: 1.25; margin: 0; font-weight: 600; }
+h2 { margin: 0; font-size: 20px; line-height: 1.25; font-weight: 600; }
+h3 { margin: 0; font-size: 18px; font-weight: 600; }
+p { color: #475569; margin: 8px 0 0; }
+.page-header { display: flex; justify-content: space-between; align-items: center; gap: 24px; margin-bottom: 24px; }
+.eyebrow { font-size: 14px; margin: 0 0 4px; }
+.page-header label { font-size: 14px; color: #475569; }
+select { display: block; margin-top: 4px; padding: 8px; border: 1px solid #cbd5e1; border-radius: 4px; background: white; color: #1e293b; font: inherit; }
+select:focus-visible { outline: 2px solid #2563eb; outline-offset: 4px; }
+.returns-panel { background: white; padding: 24px; border-radius: 8px; box-shadow: 0 1px 3px #0001; }
+.panel-heading p { font-size: 14px; }
+figure { margin: 32px 0; }
+figcaption { font-weight: 500; margin-bottom: 8px; }
+.chart-host { width: 100%; overflow-x: auto; }
+.chart-host svg { min-width: 1040px; display: block; }
+svg text { font: 14px system-ui, sans-serif; fill: #334155; }
+svg .axis-note { fill: #475569; font-size: 12px; }
+.chart-note { font-size: 14px; max-width: 65ch; }
+.detail-heading { margin: 0 0 16px; }
+.detail-heading p { margin-top: 4px; font-size: 14px; }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; min-width: 640px; border-collapse: collapse; font-size: 14px; }
+th, td { padding: 12px 16px; border: 0; text-align: left; font-weight: 400; }
+.numeric { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+tr { border-bottom: 1px solid #e2e8f0; }
+thead th { color: #475569; font-weight: 500; background: #f8fafc; }
+tfoot th, tfoot td { font-weight: 600; }
+tbody tr:hover { background: #f8fafc; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+@media (max-width: 640px) {
+  main { margin: 24px auto; padding: 0 16px; }
+  .page-header { align-items: flex-start; flex-direction: column; gap: 16px; }
+  .returns-panel { padding: 16px; }
+}

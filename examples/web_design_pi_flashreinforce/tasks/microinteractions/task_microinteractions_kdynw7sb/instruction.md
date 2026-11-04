@@ -1,0 +1,3 @@
+Please fix the Quiet hours switch in the Tideline planner before I ship this mobile-web update. It sometimes flips back after quick taps, keyboard users can't tell what happened, and reopening preferences loses the setting. I need it to feel like a reliable setting across touch, mouse, and keyboard, including when the preferences service has a bad moment.
+
+The app is in `/app/planner`; `npm start` runs it. Keep the local service and its data fixtures unchanged—they mirror our account API. Keep the existing schedule fields and brand assets in use. Give me a brief diagnostic score and explain any remaining failures when you're done.

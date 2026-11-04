@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Editorial asset console</title><link rel="stylesheet" href="styles.css"></head>
+<body>
+<a href="#main" class="skip">Skip to assets</a>
+<header><strong>Editorial desk</strong><nav aria-label="Candidate versions"><a href="dock">Dock</a><a href="lens">Lens</a><a href="relay">Relay</a></nav></header>
+<main id="main">
+<h1 id="title">Asset console candidates</h1>
+<p id="landing">Choose a version above to start a fresh sandbox session.</p>
+<div id="console" hidden>
+<details id="preferences"><summary>Keyboard preferences</summary>
+<label><input type="checkbox" id="characters"> Enable single-character shortcuts</label>
+<p>/: Search · A: Archive selected · Ctrl/Cmd+Z: Undo (where offered). Buttons are always available.</p></details>
+<aside id="guide" hidden><h2>Work with your assets</h2><p>1. Search or filter the list. 2. Select one or more assets. 3. Choose an action. 4. Review the selection, then confirm.</p><p>Archive keeps the recovery copy; Restore returns it to the active list. Purge removes the asset and its recovery copy.</p></aside>
+<section aria-label="Find assets">
+<label>Search <input type="search" id="search" placeholder="Asset name or tag"></label>
+<label>List <select id="status"><option value="active">Active</option><option value="archived">Archived</option><option value="all">All</option></select></label>
+<label>Sort <select id="sort"><option value="newest">Newest first</option><option value="name">Name</option></select></label>
+<button id="reveal" aria-controls="advanced" aria-expanded="false">Advanced filters</button>
+<div id="advanced"><label>Owner <select id="owner"><option value="">Any owner</option><option>Mira Chen</option><option>Ellis Ford</option><option>Desk pool</option></select></label>
+<label>License <select id="license"><option value="">Any license</option><option>Editorial</option><option>Staff</option><option>Licensed</option></select></label>
+<label>Usage <select id="used"><option value="">Any usage</option><option value="yes">Used</option><option value="no">Unused</option></select></label>
+<label>Created since <input type="date" id="since"></label></div>
+<button id="apply">Apply filters</button></section>
+<section aria-label="Selected asset actions"><p id="count">0 selected</p>
+<label>Tag <input id="tag" placeholder="e.g. election"></label>
+<button data-op="retag">Add tag</button><button data-op="archive">Archive</button><button data-op="restore">Restore</button><button data-op="purge" class="danger">Purge permanently</button>
+<button id="undo" hidden disabled>Undo last change</button><details id="maintenance" hidden><summary>Archive maintenance</summary></details></section>
+<p id="message" role="status" aria-live="polite"></p>
+<table><thead><tr><th><input type="checkbox" id="all" aria-label="Select all displayed assets"></th><th>Asset</th><th>Owner</th><th>License</th><th>Used</th><th>Created</th><th>Tags</th><th>Status</th></tr></thead><tbody id="rows"></tbody></table>
+</div>
+</main>
+<dialog id="review" aria-labelledby="review-title"><h2 id="review-title">Review action</h2><p id="review-copy"></p><ul id="review-items"></ul><button id="review-next">Continue</button><button id="review-cancel">Cancel</button></dialog>
+<script type="module" src="app.js"></script>
+</body></html>

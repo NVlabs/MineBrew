@@ -1,0 +1,12 @@
+* { box-sizing: border-box; }
+body { margin: 0; font: 18px/1.55 system-ui, sans-serif; color: #172e40; background: #fff; }
+a { color: #164fad; } a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid #942d00; outline-offset: 3px; }
+header { display: flex; align-items: center; gap: 32px; padding: 18px 28px; background: #eef3f7; border-bottom: 1px solid #aac0d0; }
+#site-id { font-weight: 750; font-size: 23px; text-decoration: none; white-space: nowrap; }
+#major-sections { display: flex; gap: 24px; flex: 1; } [aria-current] { font-weight: 750; text-decoration-thickness: 3px; }
+.layout { display: grid; grid-template-columns: 240px minmax(0, 790px); gap: 40px; padding: 28px; }
+#menu-links { display: flex; flex-direction: column; gap: 12px; }
+main { min-height: 68vh; } h1 { margin-top: 0; font-size: 34px; } h2 { font-size: 24px; } li { margin-bottom: 10px; }
+button { min-width: 44px; min-height: 44px; font: inherit; cursor: pointer; } footer { padding: 20px 28px; border-top: 1px solid #aac0d0; }
+#breadcrumbs { font-size: 15px; margin-bottom: 16px; } dialog { width: min(650px, 90vw); } input { display: block; width: 100%; font: inherit; padding: 8px; }
+@media (max-width: 760px) { header { flex-wrap: wrap; } #major-sections { flex-wrap: wrap; } .layout { grid-template-columns: 1fr; } }

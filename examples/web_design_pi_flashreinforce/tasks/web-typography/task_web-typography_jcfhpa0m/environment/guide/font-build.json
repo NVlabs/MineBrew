@@ -1,0 +1,32 @@
+{
+  "jobs": [
+    {
+      "source": "SourceSans3-Roman.ttf",
+      "output": "guide-latin.woff2",
+      "weight": 400,
+      "unicodes": "U+0000-00FF"
+    },
+    {
+      "source": "SourceSans3-Roman.ttf",
+      "output": "guide-east.woff2",
+      "weight": 400,
+      "unicodes": "U+0100-017F"
+    },
+    {
+      "source": "SourceSans3-Italic.ttf",
+      "output": "guide-italic.woff2",
+      "weight": 400,
+      "unicodes": "U+0000-00FF"
+    },
+    {
+      "source": "SourceSans3-Roman.ttf",
+      "output": "collection-normal.woff2",
+      "unicodes": "*"
+    },
+    {
+      "source": "SourceSans3-Italic.ttf",
+      "output": "collection-italic.woff2",
+      "unicodes": "*"
+    }
+  ]
+}

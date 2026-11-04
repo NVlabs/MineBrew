@@ -1,0 +1,16 @@
+{
+  "name": "予約者氏名",
+  "country": "国",
+  "street": "住所",
+  "city": "市区町村",
+  "region": "州",
+  "postal": "ZIPコード",
+  "phone": "電話番号",
+  "submit": "研修を予約",
+  "heading": "参加者情報",
+  "confirmation": "予約が完了しました",
+  "date": "開催日",
+  "total": "予約合計",
+  "edit": "入力内容に戻る",
+  "available": "✓ 空席あり"
+}

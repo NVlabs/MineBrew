@@ -1,0 +1,29 @@
+[
+  {
+    "id": "kiln-basics",
+    "title": "First firing: hand-built ceramics",
+    "date": "Saturday 21 November, 10:00–12:30",
+    "venue": "Common Ground · Studio B",
+    "capacity": 12,
+    "remaining": 4,
+    "description": "Make a small bowl with local potter Mara. Clay, tools and firing are included. Collect your finished piece the following week."
+  },
+  {
+    "id": "visible-mending",
+    "title": "Visible mending circle",
+    "date": "Sunday 22 November, 14:00–16:00",
+    "venue": "Common Ground · Long table",
+    "capacity": 8,
+    "remaining": 1,
+    "description": "Bring a garment and learn a few repair stitches. Threads and spare fabric provided."
+  },
+  {
+    "id": "lino-printing",
+    "title": "Linocut postcards",
+    "date": "Sunday 22 November, 10:00–12:00",
+    "venue": "Common Ground · Print room",
+    "capacity": 10,
+    "remaining": 0,
+    "description": "Carve a small block and print a set of postcards."
+  }
+]

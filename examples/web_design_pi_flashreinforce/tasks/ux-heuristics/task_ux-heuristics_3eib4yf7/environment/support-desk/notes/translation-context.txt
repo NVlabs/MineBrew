@@ -1,0 +1,3 @@
+Arabic copy signed off by the pilot translator, 29 October.
+The queue is for customer support staff. “Reference” is the ticket's tracking reference, “Service clock” is the time the queue received the message, and “Invoice calculation” is the customer's line-item calculation. These are ordinary billing conversations, not programming examples. Customer display names come from the account record.
+The preview language exports are from our translation team's UI review bundle. They are available through the language selector alongside the production languages.

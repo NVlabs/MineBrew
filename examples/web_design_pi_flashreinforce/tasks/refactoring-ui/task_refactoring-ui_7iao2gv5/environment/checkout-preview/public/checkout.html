@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Checkout | Fieldnote</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/preview.js" defer></script>
+</head>
+<body>
+  <header id="site-header" class="site-header">
+    <a class="brand" href="/checkout">Fieldnote</a>
+    <details id="account-menu">
+      <summary>Morgan Ellis <span aria-hidden="true">⌄</span></summary>
+      <nav id="account-menu-panel" aria-label="Account">
+        <a href="/account/billing">Billing settings</a>
+        <a href="/terms">Subscription terms</a>
+      </nav>
+    </details>
+  </header>
+  <main>
+    <section id="checkout-hero" class="hero">
+      <p class="eyebrow">FIELDNOTE STUDIO</p>
+      <h1>Make room for your best work.</h1>
+      <p>Your studio, ready when you are.</p>
+    </section>
+    <div class="checkout-layout">
+      <article id="checkout-card" class="checkout-card" aria-labelledby="order-title">
+        <section id="charge-summary">
+          <h2 id="order-title">Due today</h2>
+          <p class="charge">$144<span class="currency"> USD</span></p>
+          <p class="supporting">Studio annual · one member</p>
+        </section>
+        <section id="account-metadata" aria-label="Account details">
+          <dl>
+            <div><dt>Account</dt><dd>Morgan Ellis</dd></div>
+            <div><dt>Workspace</dt><dd>North Window Studio</dd></div>
+            <div><dt>Billing email</dt><dd>morgan@example.test</dd></div>
+          </dl>
+        </section>
+        <form id="purchase-form" action="/fixtures/receipt">
+          <fieldset id="purchase-options">
+            <legend>Billing cycle</legend>
+            <div class="plan-list">
+              <label class="plan-option selected"><input type="radio" name="plan" value="annual" checked><span><strong>Annual</strong><span>$144 / year · $12 per month</span></span></label>
+              <label class="plan-option"><input type="radio" name="plan" value="monthly"><span><strong>Monthly</strong><span>$15 / month</span></span></label>
+            </div>
+          </fieldset>
+          <div id="payment-method" class="payment-method"><span>Payment method</span><strong>Visa ending 4242</strong><span>Expires 08/29</span></div>
+          <div id="decision-details">
+            <p id="renewal-note">Renews at $144 on November 3, 2027. We'll email you before renewal.</p>
+            <p id="subscription-terms">By subscribing, you agree to the <a href="/terms">subscription terms</a>. Cancel anytime in <a href="/account/billing">Billing settings</a>; access continues through your paid period.</p>
+          </div>
+          <button id="subscribe-button" class="primary" type="submit">Subscribe · $144 today</button>
+        </form>
+      </article>
+      <aside id="plan-context">
+        <section id="included-features">
+          <h2>A quiet place to create</h2>
+          <p>Bring drafts, references, and finished work together in a single studio.</p>
+          <ul><li>Unlimited projects and collections</li><li>Private sharing links</li><li>Version history and export</li></ul>
+        </section>
+        <section id="cancellation-info">
+          <h2>You're in control</h2>
+          <p>No setup fee. Your work remains exportable, and you can turn off renewal from Billing settings at any time.</p>
+          <a id="cancel-subscription" class="danger-trigger" href="/fixtures/cancel">Cancel existing subscription</a>
+        </section>
+      </aside>
+    </div>
+    <footer id="checkout-footer"><p>Questions before you subscribe? Email studio@example.test.</p></footer>
+  </main>
+</body>
+</html>

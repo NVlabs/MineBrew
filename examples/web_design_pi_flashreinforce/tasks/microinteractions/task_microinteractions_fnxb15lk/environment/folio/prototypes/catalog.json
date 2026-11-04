@@ -1,0 +1,46 @@
+{
+  "daily-filter": {
+    "motion": "slide",
+    "duration_ms": 220,
+    "next_policy": "allow",
+    "yield_on_next": true,
+    "sound": "off",
+    "reduced_motion": "instant",
+    "decoration": "none",
+    "title": "Filter underline",
+    "action": "Show overdue"
+  },
+  "business-anniversary": {
+    "motion": "expand",
+    "duration_ms": 1400,
+    "next_policy": "allow",
+    "yield_on_next": true,
+    "sound": "off",
+    "reduced_motion": "instant",
+    "decoration": "party",
+    "title": "Business anniversary",
+    "action": "Open anniversary card"
+  },
+  "batch-delivery": {
+    "motion": "receipt-fold",
+    "duration_ms": 1800,
+    "next_policy": "after-motion",
+    "yield_on_next": false,
+    "sound": "off",
+    "reduced_motion": "same",
+    "decoration": "rule",
+    "title": "Batch receipt fold",
+    "action": "Send selected invoices"
+  },
+  "settings-tone": {
+    "motion": "none",
+    "duration_ms": 0,
+    "next_policy": "allow",
+    "yield_on_next": true,
+    "sound": "opt-in",
+    "reduced_motion": "instant",
+    "decoration": "none",
+    "title": "Settings tone",
+    "action": "Save notification preferences"
+  }
+}

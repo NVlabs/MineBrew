@@ -1,0 +1,15 @@
+{
+  "workspace": "Northstar Studio",
+  "plan": "Team",
+  "seats": 12,
+  "subtotal": 240,
+  "tax": 19.2,
+  "taxRate": 8,
+  "total": 259.2,
+  "currency": "USD",
+  "renewalDate": "2026-12-03",
+  "cardBrand": "Visa",
+  "cardLast4": "4242",
+  "cardExpiry": "08/2028",
+  "invoiceId": "INV-2026-1103"
+}
