@@ -1,0 +1,42 @@
+# REINFORCE-K on Qwen3.5-9B. One workstation with four rollout and four training GPUs.
+
+[actor]
+model_name_or_path = "Qwen/Qwen3.5-9B"
+rollout_kl_gate = inf           # disable the rollout KL gate
+token_kl_penalty = 1e-3         # pulls each action token back to the probability vLLM sampled it with
+
+[actor.adam]
+lr = 2e-6
+
+[vllm]
+tool_call_parser = "qwen3_xml"  # how vLLM reads this model's tool calls and thinking
+reasoning_parser = "qwen3"
+
+[vllm.args]
+max_num_batched_tokens = 16384
+gdn_prefill_backend = "triton"
+mamba_ssm_cache_dtype = "float32"
+
+[data]
+train_max_len = 65536           # a trace is cut to its first 64k tokens for training only; the agent still
+                                # rolls out with its full window
+
+[rollout]
+n_samples_per_task = 16         # rollouts per task: the group
+batch_size = 32                 # task groups per training step
+max_new_tokens = 32768
+
+[algo]
+dynamic_filtering_enable = true
+
+[fsdp]
+attn_implementation = "sdpa"
+cp_size = 4                     # context parallel over the four FSDP GPUs: one long trace at a time. Halve it
+                                # to train two traces at once (data parallel), which is much faster where a
+                                # trace of train_max_len still fits on two GPUs
+offload = "optimizer"           # the AdamW step runs on CPU
+
+[ckpt]
+save_steps = 10
+max_num = 10
+dcp_max_num = 2                 # resumable checkpoints carry optimizer state and are large

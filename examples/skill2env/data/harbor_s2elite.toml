@@ -1,0 +1,12 @@
+# Skill2Env-lite: 1,508 Skill2Env tasks sized for small models (pass@8 between 0.2 and 0.8 for Qwen3.5-9B).
+# Get it with: harbor download skill2env/skill2env-lite -o data
+
+[dataset]
+format = "harbor"
+path = "data/skill2env-lite"
+
+[evaluator]
+strategy = "harbor"      # the raw reward of the task's tests/test.sh
+
+[rollout]
+session_timeout = 3600

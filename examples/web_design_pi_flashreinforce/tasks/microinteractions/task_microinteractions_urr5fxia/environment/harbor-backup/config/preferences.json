@@ -1,6 +1,0 @@
-{
-  "global_mute": false,
-  "category_mute": {"storage": false, "maintenance": false},
-  "quiet_hours": {"enabled": false, "start": "13:00", "end": "14:00"},
-  "audio_enabled": false
-}

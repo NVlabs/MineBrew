@@ -1,7 +1,0 @@
-:root { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: #20382f; }
-body { font-size: 14px; line-height: 1.2; }
-h1, h2, h3 { font-size: 4vw; font-weight: 600; color: inherit; margin: 0 0 12px; line-height: 1.15; }
-p { margin: 0 0 16px; }
-@media (max-width: 700px) {
- h2, h3 { font-size: 18px; }
-}

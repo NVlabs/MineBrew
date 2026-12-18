@@ -1,0 +1,2 @@
+# The tests read examples/ and docs/, which an sdist does not hold.
+prune tests

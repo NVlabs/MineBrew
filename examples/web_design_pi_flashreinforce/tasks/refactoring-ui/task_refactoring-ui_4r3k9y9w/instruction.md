@@ -1,3 +1,0 @@
-Please polish the attachment uploader in `/workspace/attachment-panel`. This is the last interaction pass on the case intake panel: quick checks flash an indicator, actual transfers give no sense of how far along they are, and the feedback feels sluggish and jumpy. It needs to feel dependable for people attaching documents all day, including people using keyboard navigation or reduced motion.
-
-Keep file selection, validation, uploading, cancellation, and the uploaded-document list working. The scenario selector drives our offline development service; `fixtures/intake-note.txt` is available to try. Keep the shared service in `lib/` and the fixture data in `fixtures/` intact. Please make the changes in the app itself.

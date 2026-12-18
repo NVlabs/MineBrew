@@ -1,0 +1,13 @@
+# Template for Skill2Env v3. Point path at your local Harbor task directory.
+
+[dataset]
+format = "harbor"
+path = "data/skill2env-v3"
+skills = "environment/skills"   # install each task's skills when the agent starts
+
+[evaluator]
+# Train on the squared test score. Log skill_used separately.
+strategy = "examples/skill2env/rewards.py:Square"
+
+[rollout]
+session_timeout = 3600

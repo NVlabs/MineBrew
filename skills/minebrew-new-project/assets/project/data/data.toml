@@ -1,0 +1,14 @@
+# The tasks, how a session is scored, and how long it may take.
+
+[dataset]
+format = "jsonl"                # one task per line. "harbor" reads a folder of Harbor tasks.
+path = "tasks/train.jsonl"      # from the project folder
+
+[evaluator]
+strategy = "command"            # reward 1 when the task's command exits 0, else 0. Each line of the JSONL file
+                                # carries its command: "evaluator": {"config": {"command": "..."}}.
+                                # For a Harbor dataset: "harbor". Your own: "plugins/reward.py:MyReward".
+
+[rollout]
+session_timeout = 1800          # seconds a session has to start its sandbox and do the task. One that runs out
+                                # is stopped and graded as it stands.

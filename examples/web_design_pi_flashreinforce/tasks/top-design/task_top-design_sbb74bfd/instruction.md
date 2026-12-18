@@ -1,3 +1,0 @@
-We need to pick a direction for the maritime exhibition site this week. Please compare Ledger, Vessel and Current against brief.md and the supplier estimates, then put your recommendation in handoff-record.json. I want an honest score for the selected direction and specific improvements before we commission the build, with the reasoning covering all three options.
-
-Use the existing meeting-record fields: selectedConcept, categoryScores, weightedTotal, rationale and evidence. In evidence, give each observation a resolvable location (file and lines, or HTML path and element id), a design criterion, and a strength/concern result with your explanation. Keep the prototypes and all supporting source files unchanged; this is a commissioning decision, not another prototype.

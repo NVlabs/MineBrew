@@ -1,67 +1,43 @@
 [build-system]
-requires = [
-    "packaging",
-    "setuptools >= 49.4.0",
-    "wheel",
-]
+requires = ["setuptools >= 77"]
 build-backend = "setuptools.build_meta"
 
-[tool.isort]
-profile = "black"  # black-compatible
-line_length = 119  # should match black parameters
-ignore_whitespace = true  # ignore whitespace for compatibility with the initial style
-py_version = 311  # python 3.11 as a target version
-sections = ["FUTURE", "STDLIB", "THIRDPARTY", "FIRSTPARTY", "LOCALFOLDER"]
-default_section = "THIRDPARTY"
-extend_skip = ["setup.py", "docs/source/conf.py"]
+[project]
+name = "minebrew"
+version = "0.2.1"
+description = "Reinforcement learning for terminal agents: train a model on your own agent, tasks and reward."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+dynamic = ["dependencies"]
 
+[[project.authors]]
+name = "NVIDIA CORPORATION & AFFILIATES"
 
-[tool.black]
-line_length = 119
+[project.optional-dependencies]
+test = ["coverage", "pytest", "pytest-asyncio"]
+
+[project.scripts]
+mbrew = "minebrew.cli:main"
+
+[tool.setuptools.dynamic.dependencies]
+file = ["requirements.txt"]  # the Dockerfile installs from the same file
+
+[tool.setuptools.packages.find]
+include = ["minebrew*"]
+
+[tool.setuptools.package-data]
+minebrew = ["board/static/*.html", "board/static/*.js", "board/static/*.css", "board/static/*.svg"]
 
 [tool.ruff]
 line-length = 119
 target-version = "py311"
 
 [tool.pytest.ini_options]
-# durations=0 will display all tests execution time, sorted in ascending order starting from from the slowest one.
-# -vv will also display tests with durration = 0.00s
-addopts = "--verbose --pyargs --durations=0 --strict-markers"  # always add these arguments to pytest
-testpaths = ["./tests"]  # must be an explicit path to avoid importing another "tests" module
-# directories to ignore when discovering tests
-norecursedirs = [
-    "external",
-    "examples",
-    "docs",
-    "scripts",
-    "tools",
-    "tutorials",
-    "*.egg",
-    ".*",
-    "_darcs",
-    "build",
-    "CVS",
-    "dist",
-    "venv",
-    "{arch}",
-]
-# markers to select tests, use `pytest --markers` to see all available markers, `pytest -m "<marker>"` to select tests
-markers = [
-    "unit: marks unit test, i.e. testing a single, well isolated functionality (deselect with '-m \"not unit\"')",
-    "integration: marks test checking the elements when integrated into subsystems (deselect with '-m \"not integration\"')",
-    "system: marks test working at the highest integration level (deselect with '-m \"not system\"')",
-    "acceptance: marks test checking whether the developed product/model passes the user defined acceptance criteria (deselect with '-m \"not acceptance\"')",
-    "docs: mark tests related to documentation (deselect with '-m \"not docs\"')",
-    "skipduringci: marks tests that are skipped ci as they are addressed by Jenkins jobs but should be run to test user setups",
-    "pleasefixme: marks tests that are broken and need fixing",
-]
+testpaths = ["tests"]
+addopts = "--strict-markers"
+asyncio_default_fixture_loop_scope = "function"
+markers = ["integration: talks to a live service, and is skipped unless its environment variables are set"]
 
 [tool.coverage.run]
-source = ["molt", "polar"]
-
-[tool.coverage.paths]
-source = [
-    ".",
-    "/opt/labs-molt/",
-    "/home/runner/work/labs-molt/labs-molt",
-]
+source = ["minebrew"]

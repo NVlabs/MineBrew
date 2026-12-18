@@ -1,0 +1,43 @@
+# Harness fusion: the four agents as one pool. All of them are baked into each task image, and each task draws one
+# at random for all of its rollouts. Every task runs from its own Apptainer image.
+
+[[agent]]
+harness = "pi"
+model_name = "openai/policy"
+
+[agent.settings]
+context_window = 131072  # pi reserves 16,384 tokens for compaction
+thinking = "xhigh"       # reasoning effort; reaches vLLM as reasoning_effort
+
+[[agent]]
+harness = "hermes"
+model_name = "policy"
+
+[agent.settings]
+context_window = 131072      # Hermes compresses the conversation at 85% of it.
+reasoning_effort = "xhigh"   # reaches vLLM as reasoning_effort
+
+[[agent]]
+harness = "opencode_v2"     # OpenCode 2.x; "opencode" is the 1.x line
+model_name = "openai/policy"
+
+[agent.settings]
+context_window = 131072      # OpenCode compacts before a turn would overflow it.
+reasoning_effort = "xhigh"   # reaches vLLM as reasoning_effort
+
+[[agent]]
+harness = "codex"
+model_name = "gpt-5.5"       # Codex enables apply_patch for this model name
+
+[agent.settings]
+context_window = 131072      # Codex compacts before the window is full.
+reasoning_effort = "xhigh"   # reaches vLLM as reasoning_effort
+
+[builder]
+strategy = "prefix_merging_exclude_compaction"  # skip the agent's own summary requests
+
+[runtime]
+backend = "apptainer"
+network = "ptp"  # separate network per session
+image_dir = "data/sif"
+memory_mb = 16384  # fallback when the task sets no limit

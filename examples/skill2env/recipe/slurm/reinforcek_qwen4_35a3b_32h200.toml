@@ -1,0 +1,58 @@
+# REINFORCE-K on Qwen4-35B-A3B. Use sbatch --nodes=4 mbrew.sbatch with eight GPUs per node and Apptainer.
+# The training GPU count must divide the frozen n-gram table's 160,003,584 rows.
+
+[actor]
+model_name_or_path = "Qwen/Qwen4-35B-A3B"
+language_model_only = true      # context parallelism requires text-only training here
+routing_replay = true           # reuse the experts selected by vLLM
+rollout_kl_gate = inf           # disable the rollout KL gate
+token_kl_penalty = 1e-3         # pulls each action token back to the probability vLLM sampled it with
+lr_scheduler = "cosine_with_min_lr"   # warms up to lr over the first 3% of the steps, then falls to a quarter of it
+min_lr_ratio = 0.25             # filtering can end an epoch before the schedule finishes
+
+[actor.freeze]
+# The n-gram table. Frozen by its exact name it is held in BF16 (38 GB), and it is never sent to the engines.
+freeze_parameters = ["model.language_model.layers.1.ple.ple_embedding.ngram_embedding.weight"]
+
+[actor.adam]
+lr = 2e-6
+
+[vllm]
+tool_call_parser = "qwen4"      # how vLLM reads this model's tool calls and thinking
+reasoning_parser = "qwen4"
+
+[vllm.args]
+max_num_batched_tokens = 16384
+enable_flashinfer_autotune = false   # reduce engine startup time
+
+[data]
+train_max_len = 131008          # a trace is cut to this for training only: a full window less 64 tokens,
+                                # which fa4 cannot take whole (see cp_size)
+
+[rollout]
+n_samples_per_task = 8          # rollouts per task: the group
+batch_size = 64                 # task groups per training step
+vllm_generate_batch_size = 32   # task groups running at once
+max_new_tokens = 32768
+session_dir = "/tmp/minebrew/sessions"   # sandbox overlays need node-local storage
+
+[algo]
+dynamic_filtering_enable = true
+
+[fsdp]
+attn_implementation = "fa4"     # the kernel of the model's sparse attention. "flex" is the other one
+cp_size = 8                     # context parallel over the eight FSDP GPUs of a node: two data-parallel
+                                # groups, one a node. With fa4, a GPU's share of the trace times the trace's
+                                # length must stay under 2^31: 131040 tokens is the longest trace it takes
+ep_size = 8                     # the experts are split over eight FSDP GPUs
+
+[ckpt]
+save_steps = 1                  # resumable checkpoints: a job that loses its nodes goes on from the last one
+load_enable = true              # a job that starts again, preempted or sent again, resumes from it
+save_hf_steps = 40              # an HF export of this model is about 100 GB
+max_num = 10                    # HF exports kept: all of a run of 400 steps
+dcp_max_num = 2                 # resumable checkpoints carry optimizer state: over 400 GB each
+open_tasks = "rerun"            # saved sessions omit the expert routes needed for replay
+
+[runtime]
+network = "host"                # the only network a job can create is an empty one; tasks share their node's ports

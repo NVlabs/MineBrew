@@ -1,3 +1,0 @@
-Please review this lesson before we publish it and leave a scored accessibility and usability review in review.json, using our review-export.schema.json import format. Put the fixes we need first in the summary, and give each finding a precise location in the project so I can hand it to the developer.
-
-It's a short self-paced workshop lesson, not a review of the whole learning platform. A colleague couldn't finish without a mouse; another said the film and practice were hard to follow, especially on a small screen. We're trying to ship this afternoon. The lesson and its edit script are here; README.md has the run command. Please leave the existing project files unchanged—I'm asking for the release review.

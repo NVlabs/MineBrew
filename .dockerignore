@@ -1,0 +1,16 @@
+*
+!minebrew
+!docs
+!examples
+!dockerfile
+!pyproject.toml
+!README.md
+!requirements.txt
+**/__pycache__
+**/.env
+**/.env.*
+**/slurm.env
+**/*.pem
+**/*.key
+**/*.log
+**/outputs

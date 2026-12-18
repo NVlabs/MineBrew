@@ -1,3 +1,0 @@
-We have room to invest in one of these polish ideas for the next release. Look at the prototypes and customer notes, pick the one that will make Folio feel more like us, and record the choice and any adjustments in `planning/release.json` using our existing planning format. I need enough reasoning in the decision note to take it to release planning, including why we’re passing on the other ideas for now.
-
-The app, estimates and research are all in this folder; the README has the preview commands. Keep the prototype app and research files unchanged—this is a planning decision, and the preview can replay the settings from the planning file.

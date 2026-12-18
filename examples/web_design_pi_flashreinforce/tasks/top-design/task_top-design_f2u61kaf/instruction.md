@@ -1,3 +1,0 @@
-I’d like people to notice that there’s more to my Tide Lines preview and be able to browse the whole book preview on their phone or with a keyboard. Several customers thought the first spread was all I had posted. Please improve the gallery in this portfolio, keeping the sideways presentation on the project page.
-
-Please keep my existing spreads and their captions, the book information, and the inquiry link. The spread image files are finished artwork; please leave those files as they are. I use the same preview beside my journal entry, so I’d like it to work there too. The type and colors already feel right to me. The site is in `/home/mara/portfolio`.

@@ -1,3 +1,0 @@
-I need a usability review of our volunteer application before I open the next intake. Applicants say they get stuck correcting it and sometimes have to start over. I'm wary of making the form look easier while losing information our coordinators need; the handoff and fictional examples are in `data/`.
-
-Please review the experience, give it a current score, and prioritize concrete fixes in `review.json` using our review-board import format in `audit-export.schema.json`. The preview is in this folder and the README explains how to run it. Leave the application source, intake data, and import schema unchanged; I need the review to share with the team before we change the site.

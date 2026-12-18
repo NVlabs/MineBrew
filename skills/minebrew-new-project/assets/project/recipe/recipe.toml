@@ -1,0 +1,49 @@
+# The model and the algorithm. The model is Qwen3.5-9B: its keys are model_name_or_path, the [vllm] and
+# [vllm.args] tables, and attn_implementation. The algorithm is REINFORCE-K, group REINFORCE with a KL penalty
+# on every token. The values are those of examples/skill2env/recipe/workstation/reinforcek_qwen35_9b.toml.
+#
+# What is not written here follows from the machine and from the keys below: half of the GPUs serve the model
+# and half train it, the engine's context is the agent's window plus max_new_tokens, and 32 sessions run on an
+# engine at once. `mbrew train ... --dry-run` prints every value; `mbrew help <table>` lists a table's keys.
+
+[actor]
+model_name_or_path = "Qwen/Qwen3.5-9B"   # a Hugging Face id, or a local folder
+rollout_kl_gate = inf           # no session is rejected
+token_kl_penalty = 1e-3         # pulls each token back to the probability it was sampled with
+
+[actor.adam]
+lr = 2e-6
+
+[vllm]
+tool_call_parser = "qwen3_xml"  # required: vLLM's parser for the tool calls of this model family
+reasoning_parser = "qwen3"      # for a model that thinks before it answers; drop the line otherwise
+
+[vllm.args]                     # handed to vLLM as written, under vLLM's own names
+max_num_batched_tokens = 16384  # tokens an engine reads in one step; a longer prompt is read in chunks
+gdn_prefill_backend = "triton"  # Qwen3.5 and Qwen3.8: the kernel their recurrent layers read a prompt with
+mamba_ssm_cache_dtype = "float32"   # Qwen3.5 and Qwen3.8: the state of those layers in fp32, as in training.
+                                    # Drop both lines for another model family.
+
+[data]
+train_max_len = 65536           # training reads the first this many tokens of a trace; sessions are not cut.
+                                # Sized for four training GPUs: halve it for two, and again for one
+
+[rollout]
+n_samples_per_task = 16         # sessions per task: the group whose mean reward is the baseline
+batch_size = 32                 # task groups per training step. Training does not start with fewer tasks.
+max_new_tokens = 32768          # longest single response
+
+[algo]
+dynamic_filtering_enable = true # a group whose sessions all score the same has no advantage to learn from:
+                                # it is dropped and a new task runs in its place
+
+[fsdp]
+attn_implementation = "sdpa"    # the trainer's attention kernel, as in every shipped recipe
+offload = "optimizer"           # the AdamW step runs on CPU
+# cp_size is not written, so one long trace is split over all the training GPUs. Half of that trains two
+# traces at once, which is much faster where a trace of train_max_len fits on half of them
+
+[ckpt]
+save_steps = 10                 # a resumable checkpoint every 10 steps, with a Hugging Face snapshot of the policy
+max_num = 10                    # snapshots kept
+dcp_max_num = 2                 # resumable checkpoints kept; they hold optimizer state and are large

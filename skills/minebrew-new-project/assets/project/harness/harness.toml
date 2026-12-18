@@ -1,0 +1,27 @@
+# The agent, and the sandbox each session runs in.
+# As shipped it is the pi coding agent, with its tasks under Docker.
+
+[agent]
+harness = "pi"                  # a built-in agent, or your own: "plugins/harness.py:MyAgent"
+model_name = "openai/policy"    # the name the agent asks for; pi wants provider/model. The gateway serves the
+                                # policy whatever the name.
+
+[agent.settings]
+context_window = 131072         # the agent compacts its history near this. The engine's context is this plus
+                                # rollout.max_new_tokens, and the model must have that much.
+thinking = "xhigh"              # pi's reasoning effort, for a model that thinks before it answers.
+                                # Drop the line otherwise.
+
+[builder]
+strategy = "prefix_merging_exclude_compaction"   # one training trace per stretch of conversation; the agent's
+                                                 # requests for a summary of its own history are left out
+
+[runtime]
+backend = "docker"              # task images stay in the local Docker store
+network = "bridge"              # each sandbox has its own network, so tasks can use fixed localhost ports
+memory_mb = 16384               # the memory cap of one sandbox, for tasks that set none of their own
+
+# To run the tasks under Apptainer, replace the first two lines of [runtime] with these three:
+#   backend = "apptainer"       # each task runs from a SIF file
+#   network = "ptp"             # one address per sandbox
+#   image_dir = "data/sif"      # the folder where the SIF files are built and kept

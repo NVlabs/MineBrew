@@ -1,3 +1,0 @@
-Please make our river story comfortable and reliable to scroll. In testing, one reader tried to move from the headwaters to the next chapter, then back up to reread a paragraph: “It’s hard to control, and the text won’t stay still while I read.” That is the experience we need to resolve, while keeping the feeling of travelling through the three restoration chapters.
-
-The project is in `/work/river-story`. Keep the approved story copy and illustrations, chapter menu, fixed visit action and ending donation-information link to the local support page. Make the repair in the site itself, and give me your assessment of the result and what would still improve it.

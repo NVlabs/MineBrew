@@ -1,0 +1,12 @@
+# Skill2Env: 7,496 terminal tasks made from open-source Agent Skills, each graded by its own verifier.
+# Get it with: harbor download skill2env/skill2env -o data
+
+[dataset]
+format = "harbor"
+path = "data/skill2env"
+
+[evaluator]
+strategy = "harbor"      # the raw reward of the task's tests/test.sh
+
+[rollout]
+session_timeout = 3600

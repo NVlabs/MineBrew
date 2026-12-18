@@ -1,0 +1,48 @@
+# REINFORCE-K on Qwen4-35B-A3B. One workstation with four rollout and four training GPUs.
+# The training GPU count must divide the frozen n-gram table's 160,003,584 rows.
+
+[actor]
+model_name_or_path = "Qwen/Qwen4-35B-A3B"
+language_model_only = true      # context parallelism requires text-only training here
+routing_replay = true           # reuse the experts selected by vLLM
+rollout_kl_gate = inf           # disable the rollout KL gate
+token_kl_penalty = 1e-3         # pulls each action token back to the probability vLLM sampled it with
+
+[actor.freeze]
+# The n-gram table. Frozen by its exact name it is held in BF16 (38 GB), and it is never sent to the engines.
+freeze_parameters = ["model.language_model.layers.1.ple.ple_embedding.ngram_embedding.weight"]
+
+[actor.adam]
+lr = 2e-6
+
+[vllm]
+tool_call_parser = "qwen4"      # how vLLM reads this model's tool calls and thinking
+reasoning_parser = "qwen4"
+
+[vllm.args]
+max_num_batched_tokens = 16384
+enable_flashinfer_autotune = false   # reduce engine startup time
+
+[data]
+train_max_len = 65536           # a trace is cut to its first 64k tokens for training only; the agent still
+                                # rolls out with its full window
+
+[rollout]
+n_samples_per_task = 16         # rollouts per task: the group
+batch_size = 32                 # task groups per training step
+max_new_tokens = 32768
+
+[algo]
+dynamic_filtering_enable = true
+
+[fsdp]
+attn_implementation = "fa4"     # the kernel of the model's sparse attention. "flex" is the other one
+cp_size = 4                     # context parallel over the four FSDP GPUs: one long trace at a time. With fa4, a
+                                # GPU's share of the trace times train_max_len must stay under 2^31 tokens
+ep_size = 4                     # the experts are split over the four FSDP GPUs
+offload = "optimizer"           # the AdamW step runs on CPU
+
+[ckpt]
+save_steps = 10
+max_num = 2                     # one export of this model is 70 GB or more
+dcp_max_num = 1                 # resumable checkpoints carry optimizer state and are larger still

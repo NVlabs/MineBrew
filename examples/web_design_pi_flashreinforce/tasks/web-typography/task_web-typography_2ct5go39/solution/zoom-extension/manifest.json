@@ -1,1 +1,0 @@
-{"manifest_version":3,"version":"1.0","name":"Archive preview controls","permissions":["tabs"],"background":{"service_worker":"preview-worker.js"}}

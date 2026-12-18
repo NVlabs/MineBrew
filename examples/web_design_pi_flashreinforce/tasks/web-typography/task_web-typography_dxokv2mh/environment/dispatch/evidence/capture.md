@@ -1,1 +1,0 @@
-Chromium local preview capture. Fonts were held at the network boundary for the before sample, then released and awaited with document.fonts.ready. PNGs retain the viewport pixel scale. desktop-200 doubles CSS zoom at the desktop viewport to capture reflow. Network JSON is the corresponding raw CDP event stream.

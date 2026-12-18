@@ -1,1 +1,0 @@
-Country names and codes from the IANA tz iso3166.tab table. This file is in the public domain, as clarified 2009-05-17 by Arthur David Olson. Dialing and mailing metadata maintained by Cedar Training.

@@ -1,7 +1,0 @@
-{
-  "interaction": "page",
-  "entryEvent": "pointerenter",
-  "noticeLifetimeMs": 1800,
-  "exitPresentation": "shortcut",
-  "selectionAckMs": 450
-}

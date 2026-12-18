@@ -1,0 +1,467 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+# http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+#
+# Adapted from OpenRLHF (https://github.com/OpenRLHF/OpenRLHF),
+# Copyright (c) OpenRLHF contributors, licensed under the Apache License, Version 2.0.
+
+import asyncio
+import dataclasses
+import difflib
+import os
+import sys
+from pathlib import Path
+from typing import Any, List, Optional
+
+import ray
+import vllm
+from packaging import version
+from ray.util.placement_group import placement_group
+from ray.util.scheduling_strategies import PlacementGroupSchedulingStrategy
+
+from minebrew.placement import get_bundle_indices, ray_noset_visible_devices
+
+_MIN_VLLM_VERSION = version.parse("0.21.0")
+
+
+def _assert_supported_vllm():
+    if version.parse(vllm.__version__) < _MIN_VLLM_VERSION:
+        raise RuntimeError(f"vLLM >= 0.21.0 is required, got {vllm.__version__}.")
+
+
+def _format_ray_gpu_ids(gpu_ids) -> str:
+    formatted = []
+    for gpu_id in gpu_ids:
+        try:
+            value = float(gpu_id)
+        except (TypeError, ValueError):
+            formatted.append(str(gpu_id))
+            continue
+        formatted.append(str(int(value)) if value.is_integer() else str(gpu_id))
+    return ",".join(formatted)
+
+
+def _async_engine_arg_names():
+    return {field.name for field in dataclasses.fields(vllm.AsyncEngineArgs) if field.init}
+
+
+def _filter_vllm_engine_kwargs(kwargs: dict) -> dict:
+    supported_args = _async_engine_arg_names()
+    filtered = {key: value for key, value in kwargs.items() if key in supported_args}
+    dropped = sorted(set(kwargs) - set(filtered))
+    if dropped:
+        print(
+            "[vLLM] Skipping unsupported AsyncEngineArgs option(s): " + ", ".join(dropped),
+            flush=True,
+        )
+    return filtered
+
+
+# vLLM arguments MineBrew decides from its own keys, which [vllm.args] may not set.
+_OWN_ENGINE_ARGS = {
+    "model": "actor.model_name_or_path",
+    "tensor_parallel_size": "vllm.tensor_parallel_size",
+    "pipeline_parallel_size": "vllm.pipeline_parallel_size",
+    "data_parallel_size": "vllm.data_parallel_size",
+    "data_parallel_backend": "vllm.data_parallel_size",
+    "distributed_executor_backend": "vllm.distributed_executor_backend",
+    "gpu_memory_utilization": "vllm.gpu_memory_utilization",
+    "dtype": "vllm.dtype",
+    "enable_prefix_caching": "vllm.enable_prefix_caching",
+    "speculative_config": "vllm.mtp_num_speculative_tokens",
+    "max_model_len": "data.max_len",
+    "seed": "train.seed",
+    "limit_mm_per_prompt": "data.max_images_per_prompt",
+    "logprobs_mode": "the loss",
+    "worker_extension_cls": "the weight sync",
+    "trust_remote_code": "MineBrew",
+}
+
+
+def _add_engine_args(kwargs: dict, engine_args: dict) -> None:
+    """Lay ``[vllm.args]`` over an engine's arguments. A name vLLM does not have, or one MineBrew sets, is refused."""
+    known = _async_engine_arg_names()
+    for name in engine_args:
+        if name in _OWN_ENGINE_ARGS:
+            raise SystemExit(f"vllm.args.{name}: MineBrew sets this from {_OWN_ENGINE_ARGS[name]}. Remove it.")
+        if name not in known:
+            close = difflib.get_close_matches(name, sorted(known), 1)
+            hint = f" Did you mean {close[0]}?" if close else ""
+            raise SystemExit(f"vllm.args.{name}: vLLM {vllm.__version__} has no such engine argument.{hint}")
+    kwargs.update(engine_args)
+
+
+@ray.remote
+class RolloutRayActor:
+    """Async vLLM-backed actor."""
+
+    def __init__(self, bundle_indices: list = None, engine_index: int = 0, **kwargs):
+        backend = kwargs.get("distributed_executor_backend")
+        if backend == "ray":
+            # vLLM's Ray executor starts every engine's search for its workers' rendezvous port at the same
+            # number, so engines that start together on one node take the same port and the second one fails.
+            # Each engine searches its own window of 32 ports instead.
+            os.environ["VLLM_DP_MASTER_PORT"] = str(29500 + 32 * engine_index)
+        # For its own process group vLLM asks the system for a free port and binds it only later. On a busy node
+        # another process takes it in between, and one engine of 64 that fails (EADDRINUSE) ends the run. From
+        # VLLM_PORT on, vLLM takes the first port that is free: each engine has its own window of 32, below the
+        # ports the system hands out and above Ray's.
+        os.environ["VLLM_PORT"] = str(20000 + 32 * engine_index)
+        self._configure_device_env(backend=backend, bundle_indices=bundle_indices)
+        self._configure_vllm_env()
+        # vLLM starts the engine as a new Python process, which imports WorkerWrap by name along this process's
+        # sys.path. Ray has put the driver's working directory first on it, so in a checkout the engine would load
+        # the checkout's copy. The folder this package was loaded from goes ahead of it.
+        sys.path.insert(0, str(Path(__file__).parents[2]))
+
+        self.kwargs = kwargs
+
+        engine_args = vllm.AsyncEngineArgs(**_filter_vllm_engine_kwargs(self.kwargs))
+        self.llm = vllm.AsyncLLMEngine.from_engine_args(engine_args)
+        print("vLLM AsyncLLMEngine constructed", flush=True)
+
+    async def ready(self) -> bool:
+        """Confirm Ray actor construction has completed."""
+        return True
+
+    async def serve_openai(self, tool_call_parser: str, reasoning_parser: Optional[str] = None) -> str:
+        """Mount vLLM's OpenAI API server on THIS engine and return its URL.
+
+        The gateways send each session's turns straight to one of these servers; we keep
+        ``self.llm`` in the actor so weight sync (``collective_rpc`` over the NCCL group)
+        is untouched. Uvicorn runs on the actor's OWN event loop
+        (shared with the AsyncLLM engine, no extra process). The gateway sets the token-out
+        flags per request (``return_token_ids``, ``logprobs``); the server just serves ``self.llm``.
+        """
+        import uvicorn
+        from vllm.entrypoints.common.cli_args import make_arg_parser
+        from vllm.entrypoints.launchers.api_server.app_state import init_app_state
+        from vllm.entrypoints.launchers.app import build_app
+        from vllm.utils.argparse_utils import FlexibleArgumentParser
+
+        args = make_arg_parser(FlexibleArgumentParser()).parse_args([])
+        args.model = self.kwargs.get("model")
+        args.served_model_name = ["policy"]  # clients request model="policy"
+        args.host, args.port = "0.0.0.0", 0
+        args.enable_auto_tool_choice = True
+        args.tool_call_parser = tool_call_parser
+        if reasoning_parser:
+            # init_app_state reads the reasoning parser from the structured-outputs
+            # config (populated at CLI-parse time, not from the flat attr). Set both,
+            # else reasoning silently lands in message.content.
+            args.reasoning_parser = reasoning_parser
+            args.structured_outputs_config.reasoning_parser = reasoning_parser
+
+        supported_tasks = await self.llm.get_supported_tasks()
+        model_config = self.llm.model_config
+        app = build_app(args, supported_tasks, model_config)
+        await init_app_state(self.llm, app.state, args, supported_tasks)
+
+        config = uvicorn.Config(app, host=args.host, port=args.port, log_level="warning")
+        server = uvicorn.Server(config)
+        # vLLM's error handlers (e.g. the disagg /inference/v1/generate path) reach for
+        # ``app.state.server`` to terminate on a fatal engine error; the standard run_server
+        # launcher sets it, but we mount uvicorn ourselves, so set it here too (else a real
+        # GenerationError gets masked by "'State' object has no attribute 'server'").
+        app.state.server = server
+        self._server_task = asyncio.create_task(server.serve())
+        while not server.started:  # wait for the OS-assigned port to bind
+            await asyncio.sleep(0.1)
+        actual_port = server.servers[0].sockets[0].getsockname()[1]
+        self._server_url = f"http://{ray.util.get_node_ip_address()}:{actual_port}"
+        print(f"vLLM OpenAI server up at {self._server_url}", flush=True)
+        return self._server_url
+
+    def _configure_device_env(self, backend, bundle_indices):
+        if backend == "ray":
+            # vLLM's Ray executor launches child workers from the placement
+            # group bundles, so the parent rollout actor must not inherit a
+            # narrowed device list from Ray.
+            os.environ.pop("CUDA_VISIBLE_DEVICES", None)
+        elif ray_noset_visible_devices():
+            # We need to set CUDA_VISIBLE_DEVICES to the ray assigned GPU
+            # when the distributed_executor_backend is not ray and Ray's
+            # CUDA visible-device management is disabled.
+            visible_devices = _format_ray_gpu_ids(ray.get_gpu_ids())
+            if visible_devices:
+                os.environ["CUDA_VISIBLE_DEVICES"] = visible_devices
+
+        if bundle_indices is not None:
+            # Set only under vLLM's ray executor: this actor is CPU-only, while each child worker
+            # still needs one GPU from its placement-group bundle.
+            os.environ["VLLM_RAY_PER_WORKER_GPUS"] = "1"
+            os.environ["VLLM_RAY_BUNDLE_INDICES"] = ",".join(map(str, bundle_indices))
+            print(f"creating LLM with bundle_indices={bundle_indices}")
+
+    def _configure_vllm_env(self):
+        _assert_supported_vllm()
+        os.environ["VLLM_ALLOW_INSECURE_SERIALIZATION"] = "1"
+
+        if not os.environ.get("RAY_ADDRESS"):
+            from ray._private.worker import global_worker
+
+            os.environ["RAY_ADDRESS"] = global_worker.gcs_client.address
+
+    async def init_process_group(self, master_address, master_port, rank_offset, world_size):
+        return await self.llm.collective_rpc(
+            "init_process_group",
+            args=(master_address, master_port, rank_offset, world_size),
+        )
+
+    async def update_weights_packed(self, metas):
+        """Receive a single packed broadcast carrying many weights.
+
+        ``metas`` is a list of ``(name, dtype, shape)``. Producer (rank 0 in the
+        trainer) cats matching tensors into one buffer in the same order.
+        """
+        return await self.llm.collective_rpc(
+            "update_weights_packed",
+            args=(metas,),
+        )
+
+    async def start_weight_sync(self):
+        await self.llm.collective_rpc("start_weight_sync")
+
+    async def finish_weight_sync(self):
+        await self.llm.collective_rpc("finish_weight_sync")
+
+    async def reset_weight_update_check(self):
+        await self.llm.collective_rpc("reset_weight_update_check")
+
+    async def gpu_uuids(self):
+        return await self.llm.collective_rpc("gpu_uuid")
+
+    async def weight_update_missing(self):
+        # A param only has to be assigned on the worker that holds its shard, so intersect.
+        # None from any worker means the names are not comparable there. Say so for all.
+        results = await self.llm.collective_rpc("weight_update_missing")
+        if any(names is None for names in results):
+            return None
+        return sorted(set.intersection(*(set(names) for names in results)))
+
+    async def pause_generation(self):
+        await self.llm.pause_generation(mode="keep")
+
+    async def resume_generation(self):
+        await self.llm.resume_generation()
+
+    async def reset_prefix_cache(self):
+        """Invalidate the prefix KV cache.
+
+        Called after a weight broadcast: stale prefix-cache entries would otherwise
+        replay logits generated by the previous policy and silently corrupt rollout
+        logprobs. The trainer skips this when prefix caching is off (caller-gated).
+
+        The defaults are not enough here. We pause with mode="keep", so requests that
+        straddle the update keep their blocks, and a plain reset leaves exactly those
+        alone: they re-enter the prefix cache when the request finishes, carrying KV
+        computed under the previous policy. Ask for the running requests and any
+        external KV connector too, and say so when the engine still refuses (it
+        returns False rather than raising).
+        """
+        if await self.llm.reset_prefix_cache(reset_running_requests=True, reset_connector=True) is False:
+            print("[refit] WARNING: vLLM refused to reset the prefix cache; rollout may reuse stale KV", flush=True)
+
+
+def create_vllm_engines(
+    num_engines: int,
+    tensor_parallel_size: int,
+    pretrain: str,
+    seed: int,
+    max_model_len: int,
+    gpu_memory_utilization,
+    # vLLM V1 (default engine) computes logprobs from the RAW logits, BEFORE
+    # temperature/penalty scaling (LogprobsMode default "raw_logprobs"; see
+    # v1/sample/sampler.py). Our actor recomputes log-probs at the rollout
+    # temperature, so raw rollout log-probs would mismatch by the temperature
+    # factor and bias the TIS / vLLM-IS correction whenever rollout temperature
+    # != 1.0. "processed_logprobs" makes vLLM return post-temperature log-probs
+    # that align with the actor.
+    # Pass None to fall back to vLLM's raw behavior.
+    logprobs_mode,
+    max_images_per_prompt: int,
+    distributed_executor_backend: Optional[str],
+    # The KV cache of a shared prefix. A weight update makes it stale, so broadcast_to_vllm resets it.
+    enable_prefix_caching: bool,
+    dtype: str,
+    mtp_num_speculative_tokens: int,
+    pipeline_parallel_size: int,
+    data_parallel_size: int,
+    engine_args: dict,
+):
+    """Spin up a set of vLLM Ray actors on a dedicated placement group.
+
+    Async-split topology: vLLM engines run on different GPUs from the FSDP2
+    actor (no GPU sharing), so we always allocate a fresh placement group.
+
+    A single engine can span nodes via TP+EP or pipeline parallelism: with the
+    ``ray`` executor, a ``tensor_parallel_size`` (or TP*``pipeline_parallel_size``)
+    larger than one node's GPU count lays out one worker per single-GPU bundle
+    across nodes. Best practice for a giant MoE that overflows a node is
+    TP=node-size (NVLink) + PP across nodes; cross-node TP works too but pays an
+    all-reduce every layer. vLLM reads
+    ``VLLM_RAY_BUNDLE_INDICES`` and sorts the bundles by node itself (see
+    vllm/v1/executor/ray_executor_v2.py); ``get_bundle_indices`` hands it a
+    node-grouped slice. E.g. Kimi-class MoE on 2x8 GPUs:
+    ``tensor_parallel_size=16 --vllm.enable_expert_parallel`` -> EP16
+    (EP = TP * DP, DP=1) across both nodes. ``mp``/``uni`` are single-node only
+    (a Ray bundle cannot span nodes), so cross-node engines need the ray backend.
+
+    vLLM has no standalone expert-parallel size: ``EP = TP * DP``. To decouple EP
+    from TP (DeepSeek-V3-style TP8 attention + EP32 experts) raise
+    ``data_parallel_size``; the engine's one actor then owns ``TP * DP`` GPUs and
+    vLLM spawns the DP replicas as local subprocesses (mp, single node).
+    """
+    _assert_supported_vllm()
+    _add_engine_args({}, engine_args)  # a mistyped name stops the launch here, before an engine loads
+
+    vllm_engines = []
+    # Backend default: a lone-GPU engine uses uni. Data parallelism uses mp so
+    # vLLM spawns the DP replicas as local subprocesses (single node). The ray
+    # DP backend instead allocates its own placement groups and collides with the
+    # one we pre-create below. Everything else (cross-node TP+EP, pipeline) uses ray.
+    distributed_executor_backend = distributed_executor_backend or (
+        "uni"
+        if tensor_parallel_size * pipeline_parallel_size * data_parallel_size == 1
+        else "mp"
+        if data_parallel_size > 1
+        else "ray"
+    )
+    if distributed_executor_backend not in {"uni", "ray", "mp"}:
+        raise ValueError(
+            "vllm.distributed_executor_backend must be one of {'uni', 'ray', 'mp'}, "
+            f"got {distributed_executor_backend!r}."
+        )
+    if distributed_executor_backend == "uni" and tensor_parallel_size != 1:
+        raise ValueError("vLLM backend 'uni' only supports tensor_parallel_size=1; use 'ray' or 'mp' for TP > 1.")
+    # Pipeline parallelism (best practice for multi-node giant-MoE serving: TP within
+    # a node over NVLink, PP across nodes with cheap point-to-point stage handoff,
+    # instead of cross-node TP all-reduce every layer). Each engine spans TP*PP GPUs.
+    # PP places layer stages on different bundles, so it needs per-worker single-GPU
+    # bundles: the ray executor, same as cross-node TP.
+    if pipeline_parallel_size > 1 and distributed_executor_backend != "ray":
+        raise ValueError("vLLM pipeline_parallel_size > 1 requires the 'ray' executor backend.")
+    # Data parallelism is how a rollout engine gets EP > TP (vLLM defines
+    # EP = TP * DP). One actor owns the engine's TP*DP GPUs and vLLM spawns the DP
+    # replicas as local subprocesses (mp), so DP is single-node: the ray DP backend
+    # builds its own placement groups and collides with the one we pre-create.
+    if data_parallel_size > 1 and distributed_executor_backend != "mp":
+        raise ValueError(
+            "vLLM data_parallel_size > 1 requires the 'mp' executor (single-node); the ray "
+            "DP backend allocates its own placement groups and collides with the trainer's."
+        )
+    if data_parallel_size > 1 and pipeline_parallel_size > 1:
+        raise ValueError(
+            "vLLM data_parallel_size > 1 (single-node mp) cannot combine with pipeline_parallel_size > 1."
+        )
+    engine_world = tensor_parallel_size * pipeline_parallel_size * data_parallel_size
+    num_gpus = (
+        tensor_parallel_size * data_parallel_size if distributed_executor_backend == "mp" else int(engine_world == 1)
+    )
+
+    # mp executor: one Ray actor owns `tensor_parallel_size * data_parallel_size`
+    # GPUs (vLLM spawns the worker/DP-replica processes itself, single node only).
+    # ray executor: one single-GPU bundle per worker, so an engine's TP*PP group
+    # can span nodes (cross-node TP+EP, e.g. Kimi-class 2x8, or TP-per-node + PP).
+    # GPU is the only exclusive resource to reserve; CPU is shared, so pinning CPU in the engine
+    # bundles (and on the actor below) only over-constrains PACK: with many small TP-per-node
+    # bundles it can leave the placement group infeasible even when GPUs are free. Reserve GPU only.
+    if distributed_executor_backend == "mp":
+        bundles = [{"GPU": num_gpus} for _ in range(num_engines)]
+    else:
+        bundles = [{"GPU": 1} for _ in range(num_engines * engine_world)]
+    shared_pg = placement_group(bundles, strategy="PACK")
+    ray.get(shared_pg.ready())
+
+    for i in range(num_engines):
+        bundle_indices = None
+        if engine_world > 1 and distributed_executor_backend == "ray":
+            # Node-grouped slice for engine i (TP*PP GPUs). PACK fills node-by-node,
+            # so vLLM keeps each PP stage's TP group on one node (intra-node NVLink
+            # all-reduce) and pipelines stages across nodes.
+            bundle_indices = get_bundle_indices(shared_pg, i, engine_world)
+
+        scheduling_strategy = PlacementGroupSchedulingStrategy(
+            placement_group=shared_pg,
+            placement_group_capture_child_tasks=True,
+            placement_group_bundle_index=bundle_indices[0] if bundle_indices else i,
+        )
+
+        actor_kwargs = {
+            "model": pretrain,
+            "worker_extension_cls": "minebrew.engine.vllm_worker_wrap.WorkerWrap",
+            "tensor_parallel_size": tensor_parallel_size,
+            "pipeline_parallel_size": pipeline_parallel_size,
+            "seed": seed + i,
+            "distributed_executor_backend": distributed_executor_backend,
+            "max_model_len": max_model_len,
+            "enable_prefix_caching": enable_prefix_caching,
+            "dtype": dtype,
+            "trust_remote_code": True,
+            "gpu_memory_utilization": gpu_memory_utilization,
+            "bundle_indices": bundle_indices,
+            "engine_index": i,
+        }
+
+        if max_images_per_prompt > 0:
+            actor_kwargs["limit_mm_per_prompt"] = {"image": max_images_per_prompt}
+            # Disable vLLM's mm preprocessor cache for VLM rollouts. The cache
+            # keys image features by content hash; after each weight broadcast
+            # cached entries become stale and the engine asserts on cache-miss
+            # (`mm_receiver_cache.get_and_update_item -> Expected a cached item`).
+            # Cost is recomputing image features per request, fine since the
+            # vision encoder is frozen and cheap relative to LM forward.
+            actor_kwargs["mm_processor_cache_gb"] = 0
+
+        if data_parallel_size > 1:
+            # vLLM EP = TP * DP: raising DP is the only way a rollout engine gets
+            # more expert-parallel groups than its TP degree (DeepSeek-V3-style
+            # TP8+DP4 -> EP32). The mp DP backend spawns the replicas as local
+            # subprocesses across this actor's TP*DP GPUs (single node).
+            actor_kwargs["data_parallel_size"] = data_parallel_size
+            actor_kwargs["data_parallel_backend"] = "mp"
+
+        if logprobs_mode:
+            # Leave max_logprobs at vLLM's default for clients requesting multiple candidates.
+            actor_kwargs["logprobs_mode"] = logprobs_mode
+
+        # Select the checkpoint's MTP head explicitly. The target verifies each draft
+        # and supplies the training log-probs. Weight sync updates the shared embeddings
+        # and output head, but the draft block stays frozen.
+        if mtp_num_speculative_tokens and mtp_num_speculative_tokens > 0:
+            actor_kwargs["speculative_config"] = {
+                "method": "mtp",
+                "num_speculative_tokens": mtp_num_speculative_tokens,
+            }
+
+        _add_engine_args(actor_kwargs, engine_args)
+        vllm_engines.append(
+            RolloutRayActor.options(
+                num_cpus=0,  # GPU-only actor: CPU is shared, so reserving it only over-constrains the PG
+                num_gpus=num_gpus,
+                scheduling_strategy=scheduling_strategy,
+            ).remote(**actor_kwargs)
+        )
+
+    # Ray returns actor handles before async actor initialization completes.
+    # Block here so FSDP rank 0 does not open the trainer<->vLLM weight-sync
+    # TCPStore while vLLM worker collectives are still queued behind startup.
+    ray.get([engine.ready.remote() for engine in vllm_engines])
+
+    return vllm_engines
+
+
+def batch_vllm_engine_call(engines: List[Any], method_name: str):
+    """Call the same method on vLLM engines and gather results."""
+    return ray.get([getattr(engine, method_name).remote() for engine in engines])

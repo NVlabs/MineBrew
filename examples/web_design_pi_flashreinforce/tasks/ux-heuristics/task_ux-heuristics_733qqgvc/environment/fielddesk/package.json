@@ -1,8 +1,0 @@
-{
-  "name": "alder-fielddesk",
-  "version": "0.8.0",
-  "private": true,
-  "scripts": {
-    "start": "node server.cjs"
-  }
-}

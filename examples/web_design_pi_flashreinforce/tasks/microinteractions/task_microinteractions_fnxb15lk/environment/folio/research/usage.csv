@@ -1,5 +1,0 @@
-candidate,eligible_firms,median_encounters_per_eligible_firm,window,reach_within_window,observation
-daily-filter,3840,6.2,working_day,94%,Filters used while chasing outstanding balances
-business-anniversary,3840,1,year,86%,Banner offered on company founding date
-batch-delivery,3840,1.8,week,78%,Often Friday after final invoice checks
-settings-tone,3840,0.4,quarter,11%,Heard after saving notification preferences

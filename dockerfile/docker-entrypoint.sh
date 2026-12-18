@@ -14,49 +14,37 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-USER=${LOCAL_USER:-"root"}
+export PATH=/root/.local/bin:$PATH
 
-if [[ "${USER}" != "root" ]]; then
-    USER_ID=${LOCAL_USER_ID:-9001}
-    echo ${USER}
-    echo ${USER_ID}
-
-    chown ${USER_ID} /home/${USER}
-    useradd --shell /bin/bash -u ${USER_ID} -o -c "" -m ${USER}
-    usermod -a -G root ${USER}
-    adduser ${USER} sudo
-
-    # user:password
-    echo "${USER}:123" | chpasswd
-
-    export HOME=/home/${USER}
-    export PATH=/home/${USER}/.local/bin/:$PATH
-else
-    export PATH=/root/.local/bin/:$PATH
-fi
-
-# --- CUDA forward compatibility -------------------------------------------------
-# The stack is CUDA 13; a host NVIDIA kernel driver older than 580 (the CUDA 13.0 GA
-# driver) can't run it natively. On Data Center GPUs, cuda-compat ships a newer userspace
-# libcuda that bridges to the older kernel driver. Prepend it to the loader path ONLY when
-# the host driver is too old, so hosts with a native CUDA-13 driver keep using theirs.
-# Override: MOLT_CUDA_COMPAT=1 forces on, =0 forces off (default: auto-detect).
+# Use the CUDA 13 compatibility driver on pre-580 hosts. Override with MINEBREW_CUDA_COMPAT=1 or 0.
 COMPAT_DIR=/usr/local/cuda/compat
+# Read by ldconfig before the folder that holds the host driver's libcuda.
+COMPAT_CONF=/etc/ld.so.conf.d/00-cuda-compat.conf
 if [[ -d "${COMPAT_DIR}" ]]; then
-    # Host kernel-driver major. nvidia-smi reads host NVML (unaffected by compat/libcuda);
-    # /proc/driver/nvidia/version is a fallback (not always mounted in the container).
+    # Fall back to /proc when nvidia-smi is unavailable.
     DRV=$(nvidia-smi --query-gpu=driver_version --format=csv,noheader 2>/dev/null | head -1 | cut -d. -f1)
     [[ -z "${DRV}" ]] && DRV=$(grep -oE 'Kernel Module +[0-9]+' /proc/driver/nvidia/version 2>/dev/null | grep -oE '[0-9]+$')
-    case "${MOLT_CUDA_COMPAT:-auto}" in
+    case "${MINEBREW_CUDA_COMPAT:-auto}" in
         1|on|force) USE_COMPAT=1 ;;
         0|off)      USE_COMPAT= ;;
         *)          if [[ -n "${DRV}" && "${DRV}" -lt 580 ]]; then USE_COMPAT=1; else USE_COMPAT=; fi ;;
     esac
     if [[ -n "${USE_COMPAT}" ]]; then
+        # docker exec skips this shell, so update the container's loader cache where writable.
         export LD_LIBRARY_PATH="${COMPAT_DIR}:${LD_LIBRARY_PATH}"
-        echo "[molt] CUDA forward-compat ON (host driver=${DRV:-unknown} < 580) -> ${COMPAT_DIR}"
+        { echo "${COMPAT_DIR}" > "${COMPAT_CONF}" && ldconfig; } 2>/dev/null ||
+            echo "[minebrew] cannot write ${COMPAT_CONF}: pass -e LD_LIBRARY_PATH=${LD_LIBRARY_PATH} to docker exec"
+        echo "[minebrew] CUDA forward-compat ON (host driver=${DRV:-unknown} < 580) -> ${COMPAT_DIR}"
+    elif [[ -e "${COMPAT_CONF}" ]]; then  # switched on by an earlier start of this container
+        rm -f "${COMPAT_CONF}" && ldconfig
     fi
 fi
 
-cd $HOME
-exec gosu ${USER} "$@"
+# cgroup v2 can delegate Apptainer resource limits only from an empty parent.
+if [[ -w /sys/fs/cgroup/cgroup.subtree_control ]]; then
+    mkdir -p /sys/fs/cgroup/init
+    for pid in $(cat /sys/fs/cgroup/cgroup.procs); do echo "$pid" > /sys/fs/cgroup/init/cgroup.procs 2>/dev/null || true; done
+    echo "+cpuset +cpu +io +memory +pids" > /sys/fs/cgroup/cgroup.subtree_control 2>/dev/null || true
+fi
+
+exec "$@"

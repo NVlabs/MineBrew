@@ -1,0 +1,51 @@
+# REINFORCE-K on Qwen3.8-27B. Use sbatch --nodes=32 mbrew.sbatch with eight GPUs per node and Apptainer.
+
+[actor]
+model_name_or_path = "Qwen/Qwen3.8-27B"
+rollout_kl_gate = inf           # disable the rollout KL gate
+token_kl_penalty = 1e-3         # pulls each action token back to the probability vLLM sampled it with
+lr_scheduler = "cosine_with_min_lr"   # warms up to lr over the first 3% of the steps, then falls to a quarter of it
+min_lr_ratio = 0.25             # filtering can end an epoch before the schedule finishes
+
+[actor.adam]
+lr = 4e-6
+
+[vllm]
+tool_call_parser = "qwen3_xml"  # how vLLM reads this model's tool calls and thinking
+reasoning_parser = "qwen3"
+
+[vllm.args]
+max_num_batched_tokens = 16384
+gdn_prefill_backend = "triton"
+mamba_ssm_cache_dtype = "float32"
+
+[data]
+train_max_len = 131072          # a trace is cut to this for training only; a full window fits
+
+[rollout]
+n_samples_per_task = 16         # rollouts per task: the group
+batch_size = 64                 # task groups per training step: 64 rollouts a data-parallel group
+vllm_generate_batch_size = 128  # task groups running at once: 2,048 sessions, 16 an engine. At 32 an engine, the
+                                # default, the KV cache fills, prefixes are evicted and half the sessions run
+                                # into their timeout. On another node count, keep one group an engine
+max_new_tokens = 32768
+session_dir = "/tmp/minebrew/sessions"   # sandbox overlays need node-local storage
+
+[algo]
+dynamic_filtering_enable = true
+
+[fsdp]
+attn_implementation = "sdpa"
+cp_size = 8                     # context parallel over the eight FSDP GPUs of a node: sixteen data-parallel
+                                # groups, one a node
+
+[ckpt]
+save_steps = 1                  # resumable checkpoints: a job that loses its nodes goes on from the last one
+load_enable = true              # a job that starts again, preempted or sent again, resumes from it
+save_hf_steps = 40              # the HF export takes minutes on this many ranks, the resumable checkpoint under one
+max_num = 10                    # HF exports kept: all of a run of 400 steps
+dcp_max_num = 2                 # resumable checkpoints carry optimizer state and are large
+open_tasks = "reuse"            # resume unfinished groups from their saved sessions
+
+[runtime]
+network = "host"                # the only network a job can create is an empty one; tasks share their node's ports

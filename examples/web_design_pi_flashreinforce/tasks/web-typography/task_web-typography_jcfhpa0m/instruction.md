@@ -1,3 +1,0 @@
-Can you repair the font build for the museum’s English, Polish and Greek audio companion? We’re preparing the three editions in `/home/museum/guide` for the gallery tablets and visitors’ phones. Several letters and punctuation marks look out of place, and some emphasized passages don’t match the rest of the text.
-
-The translations are approved; please keep their copy and emphasis intact, along with the font’s licensing notices. Source Sans 3 is our house family. I’d like the pages to render consistently across all three editions and stay quick to open on a visitor’s connection. The original sources are in the repo, and this needs to remain rebuildable locally.

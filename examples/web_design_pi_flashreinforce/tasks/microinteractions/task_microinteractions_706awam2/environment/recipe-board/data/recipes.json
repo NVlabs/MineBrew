@@ -1,6 +1,0 @@
-[
-  {"id":"lentils", "name":"Lemon lentil soup", "time":"35 min", "tags":["vegetarian", "freezer"], "note":"Add the lemon just before serving."},
-  {"id":"salmon", "name":"Sheet-pan salmon", "time":"25 min", "tags":["fish", "weeknight"], "note":"Roast broccoli on the other half of the tray."},
-  {"id":"noodles", "name":"Sesame noodles", "time":"20 min", "tags":["vegetarian", "lunch"], "note":"Save some noodle water for the sauce."},
-  {"id":"tacos", "name":"Black bean tacos", "time":"15 min", "tags":["vegetarian", "weeknight"], "note":"Put the toppings on the table."}
-]
