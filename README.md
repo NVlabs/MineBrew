@@ -17,9 +17,9 @@
 
 <br />
 
-- <img height="14" src="https://octicons-col.vercel.app/hubot/76B900"> **Your harness, your agent.** An agent is beyond a loop. Bring any custom harness and customize trajectories and reward.
-- <img height="14" src="https://octicons-col.vercel.app/server/76B900"> **Zero service coupling.** Deploy full-stack training, rollout, sandbox, and observability layers on your own hardware.
-- <img height="14" src="https://octicons-col.vercel.app/rocket/76B900"> **Frontier made default.** Fully async RL, any-harness gateway, token-in-token-tut (TITO), rollout routing replay (R3), sandbox pooling... 200+ configurable knobs with clever defaults. Reusable RL recipes from battle-tested examples.
+- <img height="14" src="https://octicons-col.vercel.app/hubot/76B900"> **Your harness, your agent.** Bring any custom harness and customize trajectories or reward.
+- <img height="14" src="https://octicons-col.vercel.app/server/76B900"> **Zero service coupling.** Deploy full-stack training, rollout, inference, sandbox, and observability layers on your own hardware. 
+- <img height="14" src="https://octicons-col.vercel.app/rocket/76B900"> **Frontier recipes made default.** Fully async, any-harness gateway, token-in-token-tut (TITO), rollout routing replay (R3), sandbox pooling... 200+ configurable knobs with clever defaults. Reusable RL recipes from battle-tested hero runs.
 
 <br />
 
@@ -123,7 +123,7 @@ Train Qwen3.5-9B on the 1,508 tasks of [Skill2Env-lite](https://github.com/NVlab
 
 MineBrew coevolves with the following projects:
 - [NeMo Molt](https://github.com/NVIDIA-NeMo/labs-molt) for RL training recipes.
-- [NeMo Polar](https://github.com/NVIDIA-NeMo/ProRL-Agent-Server) for the any-harness rollout service.
+- [NeMo Polar](https://github.com/NVIDIA-NeMo/ProRL-Agent-Server) for the any-harness rollout.
 - [NeMo Automodel](https://github.com/NVIDIA-NeMo/Automodel) for the PyTorch FSDP training backend.
 - [vLLM](https://github.com/vllm-project/vllm) for efficient inference serving.
 - [Ray](https://github.com/ray-project/ray) for scalable resource management.
