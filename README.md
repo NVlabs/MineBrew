@@ -17,9 +17,9 @@
 
 <br />
 
-- <img height="14" src="https://octicons-col.vercel.app/hubot/76B900"> **Your harness, your agent.** An agent isn't a loop. Design custom harnesses and how to reward constructed traces. MineBrew works with any agent.
-- <img height="14" src="https://octicons-col.vercel.app/server/76B900"> **The infra is yours.** Deploy training, inference, rollout, sandboxing, and observability layers on your own hardware. No external service or API coupling.
-- <img height="14" src="https://octicons-col.vercel.app/rocket/76B900"> **SOTA features made default.** Embedded fully async training, any-harness gateway, Token-in-Token-Out (TITO), Rollout Routing Replay (R3), sandbox pooling and more. 200+ configurable knobs with clever defaults. Reusable recipes and algorithms from battle-tested examples.
+- <img height="14" src="https://octicons-col.vercel.app/hubot/76B900"> **Your harness, your agent.** An agent is beyond a loop. Bring any custom harness and customize trajectories and reward.
+- <img height="14" src="https://octicons-col.vercel.app/server/76B900"> **Zero service coupling.** Deploy full-stack training, rollout, sandbox, and observability layers on your own hardware.
+- <img height="14" src="https://octicons-col.vercel.app/rocket/76B900"> **Frontier made default.** Fully async RL, any-harness gateway, token-in-token-tut (TITO), rollout routing replay (R3), sandbox pooling... 200+ configurable knobs with clever defaults. Reusable RL recipes from battle-tested examples.
 
 <br />
 
