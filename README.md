@@ -18,7 +18,7 @@
 <br />
 
 - <img height="14" src="https://octicons-col.vercel.app/hubot/76B900"> **Your harness, your agent.** Bring any custom harness and customize trajectories or reward.
-- <img height="14" src="https://octicons-col.vercel.app/server/76B900"> **Zero service coupling.** Deploy full-stack training, rollout, inference, sandbox, and observability layers on your own hardware. 
+- <img height="14" src="https://octicons-col.vercel.app/server/76B900"> **Zero service coupling.** Minimal implementation of training, rollout, inference, sandbox, and observability layers. Fully deployable on your own hardware, in your command.
 - <img height="14" src="https://octicons-col.vercel.app/rocket/76B900"> **Frontier recipes made default.** Fully async, any-harness gateway, token-in-token-tut (TITO), rollout routing replay (R3), sandbox pooling... 200+ configurable knobs with clever defaults. Reusable RL recipes from battle-tested hero runs.
 
 <br />
