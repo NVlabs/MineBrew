@@ -112,10 +112,11 @@ class Actor(Optimizer):
     """Do not train the MoE router, the layer that picks each token's experts. The critic's router is then
     frozen too."""
     language_model_only: bool = False
-    """Build the model without its vision tower, in training and in the engines. Agents are told that the model
-    reads no images, unless their harness file sets ``vision``, and the gateways put a note in place of an image
-    an agent sends all the same. For a model that cannot train on images under context parallel, such as
-    Qwen4-35B-A3B."""
+    """Build the model without its vision tower, in training and in the engines. A model whose config cannot
+    leave the tower out (Muse Glimmer) keeps it in training, frozen. Agents are told that the model reads no
+    images, unless their harness file sets ``vision``, and the gateways put a note in place of an image an agent
+    sends all the same. For a model that cannot train on images under context parallel, such as Qwen4-35B-A3B,
+    or whose images the engines cannot read."""
     routing_replay: bool = False
     """For a mixture-of-experts model: train each token through the experts the engine chose for it in the
     rollout, and do not choose them again. The engines return the choice with every turn. A router that chooses

@@ -33,7 +33,8 @@ Work in your project folder. Jobs are sent from it, and it must be on a filesyst
    The recipe names the model too, Qwen3.8-27B as shipped. For another one, change the model keys in
    `recipe/slurm/reinforcek_qwen38_27b.toml`: `model_name_or_path` under `[actor]`, the `[vllm]` and `[vllm.args]` tables,
    and `attn_implementation` under `[fsdp]`. `recipe/slurm/reinforcek_qwen4_35a3b_128h200.toml` is the job for
-   Qwen4-35B-A3B on 16 nodes, whose keys differ throughout.
+   Qwen4-35B-A3B on 16 nodes, whose keys differ throughout, and `recipe/slurm/reinforcek_muse_glimmer_32h200.toml`
+   the one for Muse Glimmer 1.5 on 4 nodes.
 
 3. Set the values in `slurm.env`. It is a shell file, and what it exports reaches every node.
 

@@ -2,7 +2,7 @@
 
 [Skill2Env](https://hub.harborframework.com/datasets/skill2env/skill2env) is a set of terminal tasks made from
 open-source Agent Skills. Each task brings its own tests, and the test score is the reward. This example trains
-Qwen models on it with [REINFORCE-K](../../docs/algorithms/reinforce_k_recipe.md).
+Qwen and Muse Glimmer models on it with [REINFORCE-K](../../docs/algorithms/reinforce_k_recipe.md).
 
 In our run, Qwen3.5-9B on Skill2Env-lite went from a mean reward of 0.47 to 0.62 in 45 steps.
 
@@ -46,6 +46,7 @@ Pick one file per flag.
 | | `data/harbor_s2ev3.toml` | Template for your own tasks with Agent Skills, on a [squared reward](rewards.py) |
 | `--recipe` | `recipe/workstation/reinforcek_qwen35_9b.toml` | Qwen3.5-9B on one 8-GPU machine |
 | | `recipe/workstation/reinforcek_qwen4_35a3b.toml` | Qwen4-35B-A3B on one 8-GPU machine |
+| | `recipe/slurm/reinforcek_muse_glimmer_32h200.toml` | Muse Glimmer 1.5 (30B) on 4 Slurm nodes |
 | | `recipe/slurm/reinforcek_qwen38_27b.toml` | Qwen3.8-27B on 32 Slurm nodes |
 | | `recipe/slurm/reinforcek_qwen4_35a3b_128h200.toml` | Qwen4-35B-A3B on 16 Slurm nodes |
 | | `recipe/slurm/reinforcek_qwen4_35a3b_32h200.toml` | Qwen4-35B-A3B on 4 Slurm nodes |

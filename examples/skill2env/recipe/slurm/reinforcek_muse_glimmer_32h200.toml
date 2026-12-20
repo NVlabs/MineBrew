@@ -1,0 +1,51 @@
+# REINFORCE-K on Muse Glimmer 1.5 (30B). Use sbatch --nodes=4 mbrew.sbatch with eight GPUs per node and Apptainer.
+
+[actor]
+model_name_or_path = "meta-models/Muse-Glimmer-1.5-30B"
+language_model_only = true      # the pinned vLLM reads images as Glimmer 1.0 does: 1.5 trains on text. The
+                                # trainer keeps the vision tower frozen, and the export holds it unchanged
+rollout_kl_gate = inf           # disable the rollout KL gate
+token_kl_penalty = 1e-3         # pulls each action token back to the probability vLLM sampled it with
+lr_scheduler = "cosine_with_min_lr"   # warms up to lr over the first 3% of the steps, then falls to a quarter of it
+min_lr_ratio = 0.25             # filtering can end an epoch before the schedule finishes
+
+[actor.adam]
+lr = 2e-6
+
+[vllm]
+# How vLLM reads this model's tool calls and thinking. Its "muse_glimmer" pair is for Glimmer 1.0: it drops
+# the note 1.5 writes beside a tool call, and the next prompt then differs from the sequence trained on.
+tool_call_parser = "muse"
+reasoning_parser = "muse"
+
+[vllm.args]
+max_num_batched_tokens = 16384
+
+[data]
+train_max_len = 131072          # a trace is cut to this for training only: a full window
+
+[rollout]
+n_samples_per_task = 8          # rollouts per task: the group
+batch_size = 64                 # task groups per training step
+vllm_generate_batch_size = 32   # task groups running at once
+max_new_tokens = 32768
+session_dir = "/tmp/minebrew/sessions"   # sandbox overlays need node-local storage
+
+[algo]
+dynamic_filtering_enable = true
+
+[fsdp]
+attn_implementation = "te"      # Transformer Engine runs the model's sliding-window layers under context parallel
+cp_size = 8                     # context parallel over the eight FSDP GPUs of a node: two data-parallel
+                                # groups, one a node
+
+[ckpt]
+save_steps = 1                  # resumable checkpoints: a job that loses its nodes goes on from the last one
+load_enable = true              # a job that starts again, preempted or sent again, resumes from it
+save_hf_steps = 40              # an HF export of this model is about 60 GB
+max_num = 10                    # HF exports kept: all of a run of 400 steps
+dcp_max_num = 2                 # resumable checkpoints carry optimizer state and are large
+open_tasks = "reuse"            # resume unfinished groups from their saved sessions
+
+[runtime]
+network = "host"                # the only network a job can create is an empty one; tasks share their node's ports

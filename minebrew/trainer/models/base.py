@@ -373,8 +373,10 @@ class BaseModel(nn.Module):
             use_liger_kernel=False,
             has_packed_sequence=packing_samples,
             force_hf=False,
-            # AutoModel freezes a vision tower on its own only while no other selector is given, so say it.
-            freeze_config=({"freeze_vision_tower": True} if freeze_visual_encoder and not language_model_only else {})
+            # AutoModel freezes a vision tower on its own only while no other selector is given, so say it. A
+            # model whose config has no text-only switch (Muse Glimmer) builds its tower under
+            # language_model_only too: no engine holds it there, so it is frozen and never sent.
+            freeze_config=({"freeze_vision_tower": True} if freeze_visual_encoder or language_model_only else {})
             | (freeze or {})
             or None,
             **({"language_model_only": True} if language_model_only else {}),

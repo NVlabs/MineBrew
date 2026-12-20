@@ -86,6 +86,20 @@ attn_implementation = "sdpa"              # the trainer's attention kernel; ever
     and a model without one stops the launch.
   - `tool_call_parser` and `reasoning_parser` are both `qwen4`. The reasoning effort is `xhigh`, `high`,
     `low` or `none`.
+- For Muse Glimmer 1.5 (30B), start from `examples/skill2env/recipe/slurm/reinforcek_muse_glimmer_32h200.toml`,
+  written for 4 nodes. It is a dense model that also reads images:
+  - `tool_call_parser` and `reasoning_parser` are both `muse`. vLLM's `muse_glimmer` pair is for Glimmer 1.0. On
+    1.5 it drops the note the model writes beside a tool call, and turns JSON text in a string argument into an
+    object. Sessions still complete under it, but the next prompt then lacks a note the model sampled, and the
+    log-probs the trainer recomputes are far from the rollout's (`rollout_gate_kl` 0.010 against 0.002).
+  - `actor.language_model_only = true`: the pinned vLLM reads images as Glimmer 1.0 does. The model's config
+    has no switch that leaves the vision tower out, so the trainer builds it, frozen, and the export holds it
+    unchanged.
+  - `fsdp.attn_implementation = "te"`: Transformer Engine runs the model's sliding-window layers under context
+    parallel.
+  - The reasoning effort is `xhigh`, `high`, `medium` or `low`.
+  - Its chat template writes the day into the system prompt. A session that runs over midnight gets another
+    prompt from then on, and is trained on up to that point.
 - `[vllm.args]` holds arguments of the vLLM engine under vLLM's own names, handed over as written, such as
   `kv_cache_dtype = "fp8"` for a KV cache half the size. `mbrew help vllm.args` lists the ones runs have
   needed. After the files it is typed as `--vllm.args.kv_cache_dtype fp8`. A name this vLLM does not have

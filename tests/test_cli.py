@@ -282,9 +282,10 @@ def test_every_combination_of_the_example_files_starts(tmp_path, monkeypatch, ma
     assert seen["cfg"].evaluator.strategy
 
 
-def test_the_example_has_four_harnesses_their_fusion_and_five_recipes():
+def test_the_example_has_four_harnesses_their_fusion_and_six_recipes():
     assert [file.stem for file in OPTIONS["harness"]] == ["codex", "hermes", "open_fusion", "opencode", "pi"]
     assert [str(file.relative_to(EXAMPLE / "recipe")) for file in OPTIONS["recipe"]] == [
+        "slurm/reinforcek_muse_glimmer_32h200.toml",
         "slurm/reinforcek_qwen38_27b.toml",
         "slurm/reinforcek_qwen4_35a3b_128h200.toml",
         "slurm/reinforcek_qwen4_35a3b_32h200.toml",

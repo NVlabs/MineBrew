@@ -121,11 +121,11 @@ RUN apt-get update && apt-get install -y --allow-change-held-packages rdma-core 
     apt-get purge -y libnvidia-ml-dev && apt-get autoremove -y && \
     rm -rf /var/lib/apt/lists/* /opt/deepep.patch && cd / && rm -rf /opt/DeepEP
 
-# The per-commit vLLM wheel supports Qwen4 and direct weight reload. Let it choose
+# The per-commit vLLM wheel supports Qwen4, Muse Glimmer and direct weight reload. Let it choose
 # torchvision and torchaudio, then refresh their pins. The audio extra lets vLLM
 # load Nemotron-Omni's sound encoder even for vision-only runs.
-ARG VLLM_COMMIT=7f302bd2a97bb2d2ad904207a5729c855963070f
-ARG VLLM_VERSION=0.35.0rc1.dev340+g7f302bd2a
+ARG VLLM_COMMIT=6ca1689775ec27c2bbc0341aabc3e939feb2e56c
+ARG VLLM_VERSION=0.36.0rc1.dev433+g6ca168977
 RUN { grep '^torch==' /opt/torch-pin.txt; echo 'transformers==5.22.2'; } > /tmp/vllm-pin.txt && \
     python -m pip install -c /tmp/vllm-pin.txt --extra-index-url https://wheels.vllm.ai/${VLLM_COMMIT} \
         "vllm[audio]==${VLLM_VERSION}" && \
