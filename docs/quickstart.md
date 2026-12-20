@@ -52,7 +52,7 @@ docker exec -i -w "$PWD" minebrew mbrew doctor                    # ends with: R
 | Tag | Is |
 |---|---|
 | `cu13` | The latest release, for CUDA 13 |
-| `<version>-cu13`, such as `0.2.1-cu13` | One release. Pin this one for a run you want to repeat |
+| `<version>-cu13`, such as `0.2.2-cu13` | One release. Pin this one for a run you want to repeat |
 
 ### Build the image yourself
 
