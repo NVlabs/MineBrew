@@ -1,0 +1,18 @@
+#!/usr/local/bin/python3
+"""browse <url>: the text of a document."""
+
+import os
+import signal
+import sqlite3
+import sys
+from urllib.parse import unquote
+
+signal.signal(signal.SIGPIPE, signal.SIG_DFL)  # `browse <url> | head` ends quietly
+if len(sys.argv) != 2:
+    sys.exit("usage: browse <url>")
+database = sqlite3.connect(f"file:{os.environ['CORPUS']}?immutable=1", uri=True)
+key = unquote(sys.argv[1]).replace(" ", "_").rstrip("/")
+found = database.execute("SELECT text FROM docs WHERE key = ?", [key]).fetchone()
+if not found:
+    sys.exit(f"Not in the collection: {sys.argv[1]}. Take the URL from a search result.")
+print(found[0])

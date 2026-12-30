@@ -65,6 +65,8 @@ mbrew train --harness h.toml --data d.toml --recipe r.toml
 - Preview the config with `--dry-run`. See [the config reference](config.md) or use `mbrew help` for defaults.
 
 [`examples/skill2env/`](../examples/skill2env/README.md) is a full set of working files.
+[`examples/clm_deepresearch/`](../examples/clm_deepresearch/README.md) adds plugins of its own: an agent, a dataset and
+a reward.
 
 ## What a launch does, in order
 

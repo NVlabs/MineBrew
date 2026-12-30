@@ -41,16 +41,17 @@ class PrefixMergingBuilder(BaseTrajectoryBuilder):
     """Split consecutive turns at ``end_of_turn_token_id`` (e.g. ChatML's ``<|im_end|>``).
 
     By default, infer it from the final token of the first naturally stopped completion.
+
+    A chat template may render earlier turns anew: Qwen3.5's drops their thinking once a user turn follows. The
+    calls from there on extend the messages of the trace and not its tokens. They are left out of training, or
+    with ``split_rerendered`` go on as a trace of their own.
     """
 
     name = "prefix_merging"
 
-    def __init__(
-        self,
-        *,
-        end_of_turn_token_id: int | None = None,
-    ) -> None:
+    def __init__(self, *, end_of_turn_token_id: int | None = None, split_rerendered: bool = False) -> None:
         self._configured_eot_id = end_of_turn_token_id
+        self._split_rerendered = split_rerendered
 
     async def build(self, session: CompletionSession) -> Trajectory:
         if not session.completions:
@@ -86,7 +87,15 @@ class PrefixMergingBuilder(BaseTrajectoryBuilder):
             "completions_total": len(session.completions),
             "completions_merged": 0,
         }
-        final_traces = [self._finalize_chain(chain, stats, session.completions) for chain in chains]
+        final_traces = []
+        for chain in chains:
+            while chain:
+                trace, kept = self._finalize_chain(chain, stats, session.completions)
+                final_traces.append(trace)
+                chain = chain[kept:]
+                if not self._split_rerendered:
+                    break
+            stats["chains_reconstructed_truncated" if chain else "chains_reconstructed_full"] += 1
 
         return Trajectory(
             status="COMPLETED",
@@ -99,7 +108,7 @@ class PrefixMergingBuilder(BaseTrajectoryBuilder):
                 "model_used": session.model_used,
                 "record_count": len(session.completions),
                 "task_metadata": dict(session.metadata),
-                "trace_count": len(chains),
+                "trace_count": len(final_traces),
                 "reconstruction_stats": stats,
             },
             traces=final_traces,
@@ -110,7 +119,8 @@ class PrefixMergingBuilder(BaseTrajectoryBuilder):
         chain: list[CompletionRecord],
         stats: dict[str, int],
         completions: list[CompletionRecord],
-    ) -> Trace:
+    ) -> tuple[Trace, int]:
+        """One trace of the calls at the start of ``chain`` whose tokens extend each other, and how many those are."""
         # The first prompt is fixed context, even if it includes prior assistant or tool turns.
         first_trace = build_trace_from_completion(chain[0])
         eot_id = self._resolve_eot_id(chain)
@@ -200,17 +210,13 @@ class PrefixMergingBuilder(BaseTrajectoryBuilder):
             kept += 1
 
         stats["completions_merged"] += kept
-        if kept == len(chain):
-            stats["chains_reconstructed_full"] += 1
-        else:
-            stats["chains_reconstructed_truncated"] += 1
 
         routed.last()
         response_ids = stream_ids[len(prompt_ids) :]
         response_logprobs = self._finalize_logprobs(response_slots)
         last_kept_trace = build_trace_from_completion(chain[kept - 1])
 
-        return Trace(
+        trace = Trace(
             prompt_ids=prompt_ids,
             response_ids=response_ids,
             loss_mask=loss_mask,
@@ -222,6 +228,7 @@ class PrefixMergingBuilder(BaseTrajectoryBuilder):
             media_paths=list(last_kept_trace.media_paths),
             routed_experts=routed.rows,
         )
+        return trace, kept
 
     def _resolve_eot_id(self, chain: list[CompletionRecord]) -> int | None:
         """Use the configured boundary or the first naturally sampled end-of-turn token."""

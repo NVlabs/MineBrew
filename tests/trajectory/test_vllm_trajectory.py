@@ -239,6 +239,37 @@ def test_prefix_merging_tolerates_retokenized_final_prompt_token() -> None:
     assert trajectory.traces[0].response_ids == [10, _EOT, 50, 20, _EOT]
 
 
+@pytest.mark.parametrize(
+    ("config", "responses"),
+    [({}, [[10, _EOT]]), ({"split_rerendered": True}, [[10, _EOT], [20, _EOT, 4, 30, _EOT]])],
+)
+def test_prefix_merging_goes_on_after_a_rerendered_turn_only_when_told_to(config, responses) -> None:
+    first = [{"role": "user", "content": "q"}]
+    second = [*first, {"role": "assistant", "content": "a"}, {"role": "user", "content": "notice"}]
+    third = [*second, {"role": "assistant", "content": "b"}, {"role": "tool", "content": "c"}]
+    records = [
+        _record("c1", [1, 2], [10, _EOT], [-0.1, -0.2], content="a", prompt_messages=first),
+        # The template renders the history of the second call anew, and the third extends that.
+        _record("c2", [1, 7, 3], [20, _EOT], [-0.3, -0.4], content="b", prompt_messages=second),
+        _record("c3", [1, 7, 3, 20, _EOT, 4], [30, _EOT], [-0.5, -0.6], content="d", prompt_messages=third),
+    ]
+
+    session = CompletionSession(session_id="s", completions=records)
+    trajectory = asyncio.run(PrefixMergingBuilder(**config).build(session))
+
+    assert [trace.response_ids for trace in trajectory.traces] == responses
+    assert trajectory.metadata["trace_count"] == len(responses)
+    stats = trajectory.metadata["reconstruction_stats"]
+    # A chain is truncated when calls of it are left out, not when it is split.
+    full, truncated = stats["chains_reconstructed_full"], stats["chains_reconstructed_truncated"]
+    assert (full, truncated) == ((1, 0) if config else (0, 1))
+    assert stats["completions_merged"] == (3 if config else 1)
+    if config:
+        assert trajectory.traces[1].prompt_ids == [1, 7, 3]
+        assert trajectory.traces[1].loss_mask == [1, 1, 0, 1, 1]
+        assert trajectory.traces[1].response_logprobs == [-0.3, -0.4, 0.0, -0.5, -0.6]
+
+
 def test_prefix_merging_keeps_media_with_merged_tokens() -> None:
     records = [
         _record(

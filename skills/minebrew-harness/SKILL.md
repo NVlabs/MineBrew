@@ -248,6 +248,11 @@ summary in a last user turn. Both take a list of strings. The doctor and the lau
 builder does not take. `per_request` takes none:
 `Task <name>: per_request takes no options: remove <key> from [builder] config`.
 
+An agent may add a user turn in the middle of its work, such as a reminder. The template of Qwen3.5 then drops the
+thinking of the turns before it, so the prompt no longer extends the trace, and the calls from there on are left
+out of training. `config = { split_rerendered = true }` keeps them as a trace of their own. Both `prefix_merging`
+strategies take it.
+
 ## Check it
 
 Run these in order, cheapest first. The file names are the project template's. Use the project's own.

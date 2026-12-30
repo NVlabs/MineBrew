@@ -1,0 +1,28 @@
+#!/usr/local/bin/python3
+"""search <query>: the ten documents that match best, by BM25."""
+
+import os
+import re
+import sqlite3
+import sys
+
+STOPWORDS = set(  # Lucene's, which the searches of DR Tulu 2 leave out
+    "a an and are as at be but by for if in into is it no not of on or such that the their then there these they this"
+    " to was will with".split()
+)
+
+query = " ".join(sys.argv[1:])
+words = [word for word in dict.fromkeys(re.findall(r"\w+", query.lower())) if word not in STOPWORDS]
+if not words:
+    sys.exit('usage: search "<query>"')
+database = sqlite3.connect(f"file:{os.environ['CORPUS']}?immutable=1", uri=True)
+found = database.execute(
+    "SELECT title, url, opening FROM docs JOIN"
+    " (SELECT rowid AS hit, rank AS score FROM bm25 WHERE bm25 MATCH ? ORDER BY rank LIMIT 10)"
+    " ON docs.id = hit ORDER BY score",
+    [" OR ".join(f'"{word}"' for word in words)],
+).fetchall()
+for number, (title, url, opening) in enumerate(found, 1):
+    print(f"{number}. {title}\n   {url}\n   {opening}")
+if not found:
+    print("No document matches.")

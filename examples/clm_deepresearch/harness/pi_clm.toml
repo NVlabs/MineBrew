@@ -1,0 +1,31 @@
+# pi with pi-clm: the model edits its own context with the tools it works with. Baked into the task image.
+
+[agent]
+harness = "examples/clm_deepresearch/pi_clm.py:PiClmHarness"
+model_name = "openai/policy"
+
+[agent.settings]
+context_window = 65536   # small on purpose: with 131072 the model never edits
+max_tokens = 16384       # what pi asks for; the gateway sets the recipe's rollout.max_new_tokens in its place
+thinking = "xhigh"       # reasoning effort; reaches vLLM as reasoning_effort
+
+[agent.settings.clm]     # pi-clm's own settings
+reminders = "off"        # its notes at 50, 75 and 90% add traces to train, and the request below comes anyway
+steering = "house"       # its bundled advice on what to keep and what to drop
+cap = "10k:0.5"          # characters kept of a tool result, half from its start and half from its end
+
+[agent.settings.settings]  # pi's own settings
+# Run before each command of the agent. A process ends after a minute of CPU time: `grep -r word /` never would. And
+# as the sandbox shares the node's network, to reach the model, a proxy that does not exist keeps curl, git and Python
+# off the web.
+shellCommandPrefix = "ulimit -t 60; export http_proxy=http://127.0.0.1:9 https_proxy=http://127.0.0.1:9"
+# With this much of the window left, pi-clm asks the model to compact its context. pi's own summary is the fallback.
+compaction = { reserveTokens = 24576, keepRecentTokens = 20000 }
+
+[builder]
+strategy = "prefix_merging_exclude_compaction"  # skip pi's own summary requests, pi-clm's fallback
+config = { split_rerendered = true }            # train the turns that answer pi-clm's request
+
+[runtime]
+backend = "apptainer"
+image_dir = "data/sif"

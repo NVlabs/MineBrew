@@ -14,8 +14,11 @@ STAND_INS = {
     "python": '[ "$1" != -c ] || echo "$SLURM_JOB_NUM_NODES"',
     "hostname": "echo node7.cluster.example",
     "getent": "echo 10.0.0.7 node7",
-    "ray": "",
+    "ray": 'echo "ray on GPUs ${CUDA_VISIBLE_DEVICES:-all}, judge at ${JUDGE_URL:-none}" >> "$SLURM_SUBMIT_DIR/calls"',
     "mbrew": "",
+    "scontrol": "printf 'node7\\nnode8\\n' | head -n \"$SLURM_JOB_NUM_NODES\"",
+    "nvidia-smi": "printf 'GPU 0\\nGPU 1\\nGPU 2\\nGPU 3\\n'",
+    "vllm": 'echo "judge on GPU $CUDA_VISIBLE_DEVICES" >> "$SLURM_SUBMIT_DIR/calls"',
     "buildah": "",
 }
 
@@ -72,3 +75,23 @@ def test_srun_is_given_the_head_by_the_name_slurm_knows_it_by(launch, slurm, nam
 
     for nodes in (f"--nodes=1 --nodelist={name} bash", f"--nodes=1 --exclude={name} bash"):
         assert any(call.startswith("srun") and nodes in call for call in calls)
+
+
+@pytest.mark.parametrize(
+    ("judge", "nodes", "ray", "served"),
+    [
+        ("", "1", "ray on GPUs all, judge at none", False),
+        ("org/judge", "1", "ray on GPUs 0,1,2, judge at http://10.0.0.7:8100/v1/", True),
+        # The judge is on the last node: the head of two keeps its GPUs, and learns the address.
+        ("org/judge", "2", "ray on GPUs all, judge at http://10.0.0.7:8100/v1/", False),
+    ],
+)
+def test_a_judge_takes_the_last_gpu_of_the_last_node(launch, tmp_path, judge, nodes, ray, served) -> None:
+    with open(tmp_path / "slurm.env", "a") as env:
+        env.write(f"JUDGE_MODEL={judge}\nJUDGE_ARGS='--max-model-len 65536'\n")
+
+    calls = launch("rollout", SLURM_JOB_NUM_NODES=nodes, SLURMD_NODENAME="node7", SLURM_JOB_NODELIST="node[7-8]")
+
+    assert ray in calls
+    command = "vllm serve org/judge --served-model-name judge --port 8100 --max-model-len 65536"
+    assert (command in calls, "judge on GPU 3" in calls) == (served, served)
