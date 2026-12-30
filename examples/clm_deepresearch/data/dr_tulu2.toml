@@ -1,0 +1,14 @@
+# DR Tulu 2: 1,331 research questions, each over a document collection that is searched offline. 1,131 on the web,
+# 100 on finance, 100 on science. The README says how to get them and build their indexes.
+
+[dataset]
+format = "examples/clm_deepresearch/tasks.py:read"
+path = "data/dr-tulu2"
+partitions = ["web", "finance", "science"]
+
+[evaluator]
+strategy = "examples/clm_deepresearch/rewards.py:Judge"  # an LLM judge at $JUDGE_URL
+
+[rollout]
+session_timeout = 3600      # a session cut off here seldom has an answer, and then scores 0
+forward_env = ["JUDGE_URL"]

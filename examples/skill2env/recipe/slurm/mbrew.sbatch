@@ -28,6 +28,11 @@ for word in "$@"; do
     [[ $word != --out=?* ]] || MEMLOG=$(realpath -m "${word#--out=}")/memwatch
     previous=$word
 done
+if [ -n "${JUDGE_MODEL:-}" ]; then   # the last node keeps its last GPU for a judge, which the rewards ask at JUDGE_URL
+    JUDGE_NODE=$(scontrol show hostnames "$SLURM_JOB_NODELIST" | tail -n 1)
+    JUDGE_URL=http://$(getent hosts "$JUDGE_NODE" | awk '{print $1}'):8100/v1/
+    export JUDGE_MODEL JUDGE_ARGS JUDGE_NODE JUDGE_URL
+fi
 export REPO HEAD_IP MEMLOG SLURM_EXPORT_ENV=ALL
 
 node() {  # worker | head <mbrew command line>
@@ -40,6 +45,15 @@ node() {  # worker | head <mbrew command line>
     cd "$REPO"
     # Tasks have no memory limit here. One that takes the node is ended before the kernel ends Ray.
     python -m minebrew.runtime.memwatch "$MEMLOG/$(hostname).log" &
+    if [ -n "${JUDGE_MODEL:-}" ] && [ "${SLURMD_NODENAME:-$(hostname)}" = "$JUDGE_NODE" ]; then
+        last=$(($(nvidia-smi --list-gpus | wc -l) - 1))
+        mkdir -p "$REPO/outputs/judge"
+        # shellcheck disable=SC2086  # JUDGE_ARGS is a list of flags
+        CUDA_VISIBLE_DEVICES=$last vllm serve "$JUDGE_MODEL" --served-model-name judge --port 8100 ${JUDGE_ARGS:-} \
+            > "$REPO/outputs/judge/$SLURM_JOB_ID.log" 2>&1 &
+        CUDA_VISIBLE_DEVICES=$(seq -s , 0 $((last - 1)))   # what Ray finds on this node
+        export CUDA_VISIBLE_DEVICES
+    fi
     if [ "$1" = worker ]; then
         until (exec 3<> "/dev/tcp/$HEAD_IP/6379") 2> /dev/null; do sleep 2; done
         exec ray start --address="$HEAD_IP:6379" --block

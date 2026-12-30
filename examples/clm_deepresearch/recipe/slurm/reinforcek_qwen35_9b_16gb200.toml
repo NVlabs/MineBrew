@@ -1,0 +1,52 @@
+# REINFORCE-K on Qwen3.5-9B with pi-clm. Four nodes of four GB200 GPUs: twelve GPUs train, three serve the policy and
+# one serves the judge. Send it with examples/skill2env/recipe/slurm/mbrew.sbatch, --nodes=4 and --gres=gpu:4. The
+# README says what to change for other nodes.
+
+[actor]
+model_name_or_path = "Qwen/Qwen3.5-9B"
+num_nodes = 3                   # twelve GPUs: a session gives about nine traces, so a step is mostly training
+num_gpus_per_node = 4
+rollout_kl_gate = inf           # disable the rollout KL gate
+token_kl_penalty = 1e-3         # pulls each action token back to the probability vLLM sampled it with
+
+[actor.adam]
+lr = 2e-6
+
+[vllm]
+num_engines = 3                 # the sixteenth GPU runs the judge (JUDGE_MODEL in slurm.env)
+tool_call_parser = "qwen3_xml"  # how vLLM reads this model's tool calls and thinking
+reasoning_parser = "qwen3"
+
+[vllm.args]
+max_num_batched_tokens = 16384
+gdn_prefill_backend = "triton"
+mamba_ssm_cache_dtype = "float32"
+
+[data]
+train_max_len = 65536           # one trace in a thousand is longer, and is cut for training only
+
+[rollout]
+n_samples_per_task = 16         # rollouts per task: the group
+batch_size = 30                 # task groups per training step: 480 sessions divide over six pairs of GPUs
+vllm_generate_batch_size = 20   # task groups running at once. The KV cache of an engine holds about 130 sessions of
+                                # 33k tokens. With 28 groups, 149 each, a call took 20 s and a third of them timed out
+max_new_tokens = 32768
+session_dir = "/tmp/minebrew/sessions"   # sandbox overlays need node-local storage
+
+[algo]
+dynamic_filtering_enable = true
+
+[fsdp]
+attn_implementation = "sdpa"
+cp_size = 2                     # context parallel over two GPUs. On one a long trace runs out of memory
+
+[ckpt]
+save_steps = 1                  # a job ends after hours here: the next one goes on from the last step
+load_enable = true
+save_hf_steps = 10
+max_num = 10
+dcp_max_num = 2                 # resumable checkpoints carry optimizer state and are large
+open_tasks = "reuse"            # resume unfinished groups from their saved sessions
+
+[runtime]
+network = "host"                # the only network a job can create is an empty one; tasks share their node's ports

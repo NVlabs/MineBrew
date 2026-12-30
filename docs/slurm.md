@@ -45,6 +45,8 @@ Work in your project folder. Jobs are sent from it, and it must be on a filesyst
    | `HF_HOME` | Where models are downloaded to and loaded from, on a filesystem every node sees |
    | `HF_HUB_OFFLINE=1` | Optional, once the model is in `HF_HOME`: no process asks the hub, which turns some away when all ask at once |
    | `HF_TOKEN` | Optional, to download a gated model |
+   | `JUDGE_MODEL`, `JUDGE_ARGS` | Optional, for a [reward that asks a judge](#a-reward-that-asks-a-judge) |
+   | `TRITON_CACHE_DIR` and the lines beside it | Where compiled and tuned kernels are kept, so that the next job does not make them again |
 
    For a model named by its Hugging Face id, download it into `HF_HOME` before the first job, then set
    `HF_HUB_OFFLINE=1`. A first job that downloads it has all its engines ask the hub at once, and then all its
@@ -156,7 +158,27 @@ network it can create for a task is an empty one. `recipe/slurm/reinforcek_qwen3
   process above 128 GB, the largest one when the node is close to running out, and a sandbox that keeps forking.
   That session fails and the run goes on.
 
+## A reward that asks a judge
+
+With `JUDGE_MODEL` in `slurm.env`, the last GPU of the last node serves that model with vLLM, under the name `judge`.
+`JUDGE_ARGS` holds further flags of `vllm serve`. Every worker finds its address in `JUDGE_URL`, which the data file
+passes on to the rewards:
+
+```toml
+[rollout]
+forward_env = ["JUDGE_URL"]
+```
+
+Every job sent from this folder then gives a GPU to a judge. Comment `JUDGE_MODEL` out before you send one whose
+rewards ask none.
+
+Set `vllm.num_engines` to one less than the GPUs of the serving nodes. The judge's log is
+`outputs/judge/<job id>.log`. It loads while the policy does, so a reward has to ask again when nobody answers yet.
+[`examples/clm_deepresearch/rewards.py`](../examples/clm_deepresearch/rewards.py) is one that does.
+
 ## Another node count
+
+The launcher asks for nodes of eight GPUs. For nodes of four, add `--gres=gpu:4` to `sbatch`.
 
 The split follows from the job: half of its nodes train the policy, the other half serve it with one engine a
 GPU, and an odd node serves. One key does not follow. The recipe writes `rollout.vllm_generate_batch_size = 128`,

@@ -84,6 +84,7 @@ class PiHarness(BaseHarness):
             # pi's own defaults, pinned because the harness file's context_window is tuned against them.
             "compaction": {"reserveTokens": 16384, "keepRecentTokens": 20000},
             "cacheWarming": "off",
+            **(self.settings.get("settings") or {}),  # laid over the above, key by key
         }
         configs = [
             write_config(f"{self.home}/models.json", json.dumps(models)),

@@ -98,6 +98,11 @@ def test_pi_keeps_its_agent_dir_in_the_session_and_pins_compaction() -> None:
     assert (step.env["PI_OFFLINE"], step.env["PI_SKIP_VERSION_CHECK"], step.env["PI_TELEMETRY"]) == ("1", "1", "0")
     assert "--thinking xhigh --print go </dev/null" in step.command
 
+    overlaid = _harness("pi", settings={"cacheWarming": "on", "shellCommandPrefix": "umask 022"}).run_steps("go")[0]
+    settings = json.loads(_configs(overlaid.command)["/minebrew/session/pi/settings.json"])
+    assert (settings["cacheWarming"], settings["shellCommandPrefix"]) == ("on", "umask 022")
+    assert settings["httpIdleTimeoutMs"] == 0  # the rest stays
+
 
 def test_pi_writes_its_mcp_servers_for_the_builtin_client() -> None:
     harness = create_harness(AgentSpec(harness="pi", model_name="openai/policy", mcp_servers=_MCP))
