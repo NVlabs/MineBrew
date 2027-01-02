@@ -17,7 +17,9 @@ training traces and how to reward them.
 2. Every run is a session. It gets a fresh sandbox: a container started from the task's image, with the agent
    already installed in it.
 3. The agent works on the task. Its model calls go to a gateway, which forwards them to the engines that serve
-   the policy (the model being trained) and records every call with its token ids and log-probabilities.
+   the policy (the model being trained) and records every call with its token ids and log-probabilities. From
+   the second call on, the engine gets the recorded tokens of the session plus the agent's new messages, so the
+   policy always answers the very tokens it is later trained on.
 4. When the agent stops, a trajectory builder turns the recorded calls into training traces, and an evaluator
    scores the session.
 5. The trainer turns the rewards into advantages (how much better a session did than a baseline, such as the
@@ -103,6 +105,8 @@ The gateway uses separate worker pools for setup, execution and scoring. Each se
   With `rollout.drop_timeouts` it is not scored.
 - A session that ends without rewards (a sandbox that did not start, an evaluator that raised, a dropped
   timeout) takes its whole task group out of the training step.
+- The gateway turns a scored session into training samples and keeps their tensors on its own node. The trainer
+  fetches them when it needs them.
 
 ## The run folder
 
@@ -116,6 +120,7 @@ environment values, so pass credentials to workers by name with `rollout.forward
 | `run.json` | Start time and config for the Board. All `env` values and common credential fields appear as `***` |
 | `tasks.jsonl` | The tasks as they ran, one per line, each with its image |
 | `rollouts/task_<group id>/ses_<session id>.json` | One file per session: status, error, timing, and the trajectory with its rewards |
+| `rollouts/task_<group id>/ses_<session id>.routes.npz` | The experts the engine chose for the session's tokens. Only with `actor.routing_replay` and `ckpt.open_tasks = "reuse"`, and only until a checkpoint no longer needs them |
 | `rollouts/sessions/` | The working folder of each running session: the agent's logs and what the evaluator wrote. It is removed when the session ends, unless the run has `--debug.keep_sessions`: a kept folder is named `session-<session id>-<random>`, with the id of its session file. `rollout.session_dir` names another place |
 | `metrics.jsonl`, `samples/` | The curves of a training run and the sessions of each step, for the Board |
 | `hardware.jsonl` | GPU load and memory over time, for the Board |

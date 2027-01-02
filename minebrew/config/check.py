@@ -201,11 +201,6 @@ def resolve(cfg, machine: Machine | None = None) -> None:
             f"ckpt.save_hf_steps ({ckpt.save_hf_steps}) must be a multiple of ckpt.save_steps ({ckpt.save_steps}): "
             "the snapshot is exported with a resumable checkpoint"
         )
-    if ckpt.open_tasks == "reuse" and actor.routing_replay:
-        raise ValueError(
-            'ckpt.open_tasks = "reuse" cannot be combined with actor.routing_replay: a saved session holds no '
-            'routed experts. Set ckpt.open_tasks = "rerun"'
-        )
 
     if rollout.only:
         return  # the rules below are about training steps, and this run makes none

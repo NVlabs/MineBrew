@@ -270,6 +270,37 @@ def test_prefix_merging_goes_on_after_a_rerendered_turn_only_when_told_to(config
         assert trajectory.traces[1].response_logprobs == [-0.3, -0.4, 0.0, -0.5, -0.6]
 
 
+def test_prefix_merging_counts_the_calls_answered_over_other_tokens_than_the_trace_holds() -> None:
+    messages = [{"role": "user", "content": "q"}]
+    answer, result = {"role": "assistant", "content": "a"}, {"role": "tool", "content": "r"}
+    prompts = [
+        [1, 2],
+        [1, 2, 10, 11, _EOT, 50],  # the answer as it was sampled
+        [1, 2, 10, 11, _EOT, 50, 21, _EOT, 51],  # the second answer, 20, split another way
+        [1, 2, 10, 11, _EOT, 50, 21, _EOT, 51, 30, _EOT, 52],  # goes on from the prompt before, not from the trace
+        [7, 7],  # the start of the prompt changed: left out, with the call that follows it
+        [7, 7, 50, _EOT, 53],
+    ]
+    responses = [[10, 11, _EOT], [20, _EOT], [30, _EOT], [40, _EOT], [50, _EOT], [60, _EOT]]
+    records = [
+        _record(
+            f"c{i}",
+            prompt,
+            response,
+            [-0.1] * len(response),
+            content="a",
+            prompt_messages=messages + [answer, result] * i,
+        )
+        for i, (prompt, response) in enumerate(zip(prompts, responses))
+    ]
+
+    trajectory = asyncio.run(PrefixMergingBuilder().build(CompletionSession(session_id="s", completions=records)))
+
+    stats = trajectory.metadata["reconstruction_stats"]
+    assert (stats["completions_total"], stats["completions_merged"], stats["completions_drifted"]) == (6, 4, 2)
+    assert trajectory.traces[0].response_ids == [10, 11, _EOT, 50, 20, _EOT, 51, 30, _EOT, 52, 40, _EOT]
+
+
 def test_prefix_merging_keeps_media_with_merged_tokens() -> None:
     records = [
         _record(

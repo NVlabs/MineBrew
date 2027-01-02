@@ -23,7 +23,7 @@ import os
 import signal
 import uuid
 from collections import Counter
-from itertools import cycle, islice
+from itertools import chain, cycle, islice
 from pathlib import Path
 from statistics import fmean
 
@@ -108,9 +108,10 @@ def roll_out(tasks, gateways, *, num_samples: int, in_flight: int, session_timeo
     from tqdm import tqdm
 
     from minebrew.task import TaskRequest
+    from minebrew.trainer.rollout.samples_generator import call_metrics
 
     requests = zip(cycle(gateways), (TaskRequest.of(task, num_samples, session_timeout) for task in tasks))
-    running, ends, rewards = [], Counter(), []
+    running, ends, calls, rewards = [], Counter(), Counter(), []
     try:
         with tqdm(total=len(tasks), desc="Tasks") as progress:
             while True:
@@ -120,11 +121,11 @@ def roll_out(tasks, gateways, *, num_samples: int, in_flight: int, session_timeo
                     break
                 finished, running = ray.wait(running, num_returns=1)
                 # A gateway that failed ends the run here, as it would end training.
-                for session in (session for result in ray.get(finished) for session in result.results):
+                for session in chain.from_iterable(ray.get(finished)):
                     ends[str(session.status)] += 1
-                    reward = session.trajectory.metadata.get("evaluation", {}).get("outcome_reward")
-                    if reward is not None:
-                        rewards.append(reward)
+                    calls.update(session.calls)
+                    if session.reward is not None:
+                        rewards.append(session.reward)
                 progress.update(len(finished))
     finally:
         if ends:
@@ -133,6 +134,10 @@ def roll_out(tasks, gateways, *, num_samples: int, in_flight: int, session_timeo
                 f"Mean reward {fmean(rewards):.3f} over the {len(rewards)} graded" if rewards else "None was graded"
             )
             print(f"[rollout] {sum(ends.values())} sessions: {counts}. {graded}.", flush=True)
+        if metrics := call_metrics(calls):
+            dropped, drifted = metrics["rollout/calls_dropped_rate"], metrics["rollout/calls_drifted_rate"]
+            print(f"[rollout] {calls['completions_total']} model calls: {dropped:.2%} left out of the traces, "
+                  f"{drifted:.2%} of the rest answered over other tokens than their trace holds.", flush=True)
 
 
 def run(cfg: Config) -> None:
@@ -144,6 +149,7 @@ def run(cfg: Config) -> None:
     from minebrew.gateway.actor import GatewayActor
     from minebrew.trainer.algorithm.experience import get_model_parallel_size
     from minebrew.trainer.gpu_monitor import monitor_gpus
+    from minebrew.trainer.rollout.samples import SampleMaker
     from minebrew.trainer.utils import get_strategy
     from minebrew.trainer.workers.actor_group import RayActorGroup, ReferenceModelActor
     from minebrew.trainer.workers.policy_actor import PolicyModelActor
@@ -217,6 +223,14 @@ def run(cfg: Config) -> None:
     # Containers carry this id (Docker label minebrew.run, Apptainer instance name), so a killed run's
     # leftovers can be listed and removed by hand; two runs may share a host.
     run_id = uuid.uuid4().hex[:8]
+    make_samples = None if cfg.rollout.only else SampleMaker(
+        cfg.actor.model_name_or_path,
+        max_len=max_len,
+        train_max_len=cfg.data.train_max_len,
+        routing_replay=cfg.actor.routing_replay,
+        language_model_only=cfg.actor.language_model_only,
+        use_fast_tokenizer=not cfg.data.disable_fast_tokenizer,
+    )
     gateways = []
 
     def close_gateways():
@@ -251,6 +265,8 @@ def run(cfg: Config) -> None:
                     save_dir=str(rollouts),
                     session_dir=cfg.rollout.session_dir or str(rollouts / "sessions"),
                     keep_sessions=cfg.debug.keep_sessions,
+                    make_samples=make_samples,
+                    keep_routes=cfg.actor.routing_replay and cfg.ckpt.open_tasks == "reuse",
                     run_id=run_id,
                     advertise_host=cfg.rollout.gateway_advertise_host,
                     port=cfg.rollout.gateway_port + index if cfg.rollout.gateway_port else 0,
@@ -341,7 +357,6 @@ def run(cfg: Config) -> None:
 
     # init RL trainer (single controller)
     policy_trainer = RLTrainer.remote(
-        cfg.actor.model_name_or_path,
         strategy,
         actor_model,
         ref_model,

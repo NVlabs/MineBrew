@@ -21,16 +21,6 @@ import httpx
 from minebrew.gateway.transform.images import parse_data_url
 from minebrew.trajectory.models import CompletionRecord, CompletionSession
 
-# A prompt ends with the template's opening of the answer, a few tokens that are not there when the next request
-# goes on with a user turn in place of the answer, as an agent's request for a summary does.
-_PROMPT_TAIL_TOKENS = 16
-
-
-def routed_from(parent: CompletionRecord) -> int:
-    """Where a turn that continues ``parent`` asks its routed experts from: the end of the parent's prompt less
-    its tail, up to where the two prompts are sure to hold the same tokens."""
-    return max(0, len(parent.response["prompt_token_ids"]) - _PROMPT_TAIL_TOKENS)
-
 
 @dataclass(slots=True)
 class _SessionState:
@@ -41,6 +31,7 @@ class _SessionState:
     model_used: str | None = None
     api_type: str | None = None
     completions: list[CompletionRecord] = field(default_factory=list)
+    started_on: str = field(default_factory=lambda: f"{datetime.now():%Y-%m-%d}")
 
 
 class SessionStore:
@@ -77,13 +68,11 @@ class SessionStore:
         model_requested: str | None,
         model_used: str | None,
         api_type: str,
-        routed_experts: Any = None,
-        routed_parent: str | None = None,
+        routed: dict[str, Any] | None = None,
     ) -> None:
         """Append one completion record; a session that ended while the call was in flight keeps nothing.
 
-        ``routed_experts`` are the rows the engine returned for the turn, asked for from the position
-        ``routed_parent`` gave. The parent is dropped when the two prompts turn out not to share those tokens.
+        ``routed`` are the record's fields on the experts the engine chose, with routing replay.
         """
         with self._lock:
             state = self._sessions.get(session_id)
@@ -151,7 +140,7 @@ class SessionStore:
                 "request": request,
                 "response": response,
                 "media_paths": media_paths,
-                "routed_experts": routed_experts,
+                **(routed or {}),
             }
         )
 
@@ -159,32 +148,22 @@ class SessionStore:
             state = self._sessions.get(session_id)
             if state is None:
                 return
-            parent = next((c for c in state.completions if c.completion_id == routed_parent), None)
-            if parent is not None:
-                record.routed_from = routed_from(parent)
-                held = parent.response["prompt_token_ids"][: record.routed_from]
-                if response["prompt_token_ids"][: record.routed_from] == held:
-                    record.routed_parent = routed_parent
             state.model_requested = self._merge_field(state.model_requested, model_requested)
             state.model_used = self._merge_field(state.model_used, model_used)
             state.api_type = self._merge_field(state.api_type, api_type)
             state.completions.append(record)
 
-    def routed_parent(self, session_id: str, messages: list[Any]) -> tuple[str | None, int]:
-        """The stored turn a new request continues, and the position its routed experts are asked from.
-
-        The turn is the one whose messages the request extends, the longest if several do, as the trajectory
-        builder chains them. The engine then returns rows only for what follows that turn's prompt.
-        """
+    def started_on(self, session_id: str) -> str | None:
+        """The day the session was created, or None when it has ended."""
         with self._lock:
             state = self._sessions.get(session_id)
-            completions = list(state.completions) if state else []
-        best, best_len = None, 0
-        for completion in completions:
-            tip = completion.request.get("messages") or []
-            if best_len < len(tip) <= len(messages) and messages[: len(tip)] == tip:
-                best, best_len = completion, len(tip)
-        return (best.completion_id, routed_from(best)) if best else (None, 0)
+            return state.started_on if state else None
+
+    def turns(self, session_id: str) -> list[CompletionRecord]:
+        """The session's completions so far. A record is not changed once it is stored."""
+        with self._lock:
+            state = self._sessions.get(session_id)
+            return list(state.completions) if state else []
 
     def load_completion_session(self, session_id: str) -> CompletionSession:
         """Load the typed completion session from in-memory state."""

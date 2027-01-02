@@ -2,12 +2,15 @@ from __future__ import annotations
 
 import asyncio
 import json
+import time
 from typing import ClassVar
 
 import httpx
+import numpy as np
 import pytest
 
 from minebrew.gateway.actor import GatewayActor
+from minebrew.gateway.routes import delete_routes
 from minebrew.runtime.base import BaseRuntime
 from minebrew.runtime.models import ExecResult
 from minebrew.task import TaskRequest
@@ -77,7 +80,10 @@ def _engine(request: httpx.Request) -> httpx.Response:
     )
 
 
-def _gateway(tmp_path, *, init_workers: int = 2, keep_sessions: bool = False) -> GatewayActor:
+def _gateway(
+    tmp_path, *, init_workers: int = 2, keep_sessions: bool = False, keep_routes: bool = False
+) -> GatewayActor:
+    """A gateway whose ``run_task`` returns the sessions themselves in place of their samples."""
     gateway = GatewayActor(
         engine_urls=["http://engine:8000"],
         model_served="policy",
@@ -95,6 +101,8 @@ def _gateway(tmp_path, *, init_workers: int = 2, keep_sessions: bool = False) ->
         save_dir=str(tmp_path),
         session_dir=str(tmp_path / "sessions"),
         keep_sessions=keep_sessions,
+        make_samples=lambda session, instruction: session,
+        keep_routes=keep_routes,
         run_id="run-test",
         advertise_host="127.0.0.1",
         port=0,
@@ -126,20 +134,20 @@ async def test_run_task_returns_every_session_and_keeps_nothing_but_the_result_f
             late = await client.post(
                 f"{url}/v1/chat/completions",
                 json={"messages": [{"role": "user", "content": "again"}]},
-                headers={"authorization": f"Bearer {result.results[0].session_id}"},
+                headers={"authorization": f"Bearer {result[0].session_id}"},
             )
     finally:
         await gateway.close()
 
-    assert [session.status for session in result.results] == ["COMPLETED"] * 3
-    for session in result.results:
+    assert [session.status for session in result] == ["COMPLETED"] * 3
+    for session in result:
         [trace] = session.trajectory.traces
         assert (trace.prompt_ids, trace.response_ids, trace.reward) == ([1, 2], [3, 4], 1.0)
         assert session.node_id == url
         saved = json.loads((tmp_path / "task_task-1" / f"ses_{session.session_id}.json").read_text())
         assert saved["status"] == "COMPLETED" and "status" not in saved["trajectory"]
         assert session.session_id not in gateway.storage
-    assert len({session.session_id for session in result.results}) == 3
+    assert len({session.session_id for session in result}) == 3
     assert gateway.finished_sessions() == 3
     assert late.status_code == 401  # the session is over, so its key no longer opens the proxy
     assert not any((tmp_path / "sessions").iterdir())
@@ -161,7 +169,7 @@ async def test_kept_sessions_leave_their_working_folders(tmp_path):
     # A folder carries the id its session file is named after, then mkdtemp's random end.
     files = sorted(file.stem for file in (tmp_path / "task_task-1").glob("ses_*.json"))
     assert [name.rsplit("-", 1)[0] for name in folders] == [file.replace("ses_", "session-") for file in files]
-    assert len(set(files)) == 2 == len(result.results)
+    assert len(set(files)) == 2 == len(result)
     assert all((tmp_path / "sessions" / name / "logs" / "agent").is_dir() for name in folders)
 
 
@@ -181,7 +189,7 @@ async def test_close_waits_for_inflight_init_and_leaves_no_runtime_behind(tmp_pa
     await asyncio.wait_for(closing, timeout=5.0)
     result = await asyncio.wait_for(task, timeout=5.0)
 
-    assert [session.error for session in result.results] == ["session cancelled"] * 3
+    assert [session.error for session in result] == ["session cancelled"] * 3
     assert len(FakeRuntime.instances) == 2
     assert all(runtime.started and runtime.stopped for runtime in FakeRuntime.instances)
     with pytest.raises(RuntimeError, match="closing"):
@@ -240,8 +248,8 @@ async def test_close_drops_an_eval_running_in_a_fresh_runtime(tmp_path):
     await asyncio.wait_for(gateway.close(), timeout=5.0)
     result = await asyncio.wait_for(task, timeout=5.0)
 
-    assert [session.error for session in result.results] == ["session cancelled"]
-    session_id = result.results[0].session_id
+    assert [session.error for session in result] == ["session cancelled"]
+    session_id = result[0].session_id
     assert [runtime.session_id for runtime in FakeRuntime.instances] == [session_id, f"{session_id}-eval"]
     assert all(runtime.stopped for runtime in FakeRuntime.instances)
 
@@ -252,7 +260,7 @@ async def test_a_group_taken_up_again_runs_only_the_sessions_it_has_not_saved(tm
     await gateway.start()
     try:
         first = await gateway.run_task(_request(num_samples=3))
-        kept, failed, cut = (tmp_path / "task_task-1" / f"ses_{session.session_id}.json" for session in first.results)
+        kept, failed, cut = (tmp_path / "task_task-1" / f"ses_{session.session_id}.json" for session in first)
         failed.write_text(failed.read_text().replace('"status":"COMPLETED"', '"status":"ERROR"'))
         cut.write_text(cut.read_text()[:40])  # a job that ended while the file was being written
         FakeRuntime.instances.clear()
@@ -262,12 +270,12 @@ async def test_a_group_taken_up_again_runs_only_the_sessions_it_has_not_saved(tm
     finally:
         await gateway.close()
 
-    assert [session.status for session in again.results] == ["COMPLETED"] * 3
-    assert again.results[0] == first.results[0]  # read back whole, status and traces included
-    assert len({session.session_id for session in again.results} - {first.results[0].session_id}) == 2
+    assert [session.status for session in again] == ["COMPLETED"] * 3
+    assert again[0] == first[0]  # read back whole, status and traces included
+    assert len({session.session_id for session in again} - {first[0].session_id}) == 2
     assert len(FakeRuntime.instances) == 2 + 3  # two sessions made up the group; without the flag all three run
     assert gateway.finished_sessions() == 3 + 3 + 3  # the reused session counts as finished: the trainer sent three
-    assert len({session.session_id for session in fresh.results} & {s.session_id for s in again.results}) == 0
+    assert len({session.session_id for session in fresh} & {s.session_id for s in again}) == 0
     assert kept.exists() and not list((tmp_path / "task_task-1").glob(".*.tmp"))
 
 
@@ -277,11 +285,43 @@ async def test_sessions_another_agent_ran_or_that_lost_an_image_are_run_again(tm
     await gateway.start()
     try:
         first = await gateway.run_task(_request(num_samples=2))
-        other, lost = (tmp_path / "task_task-1" / f"ses_{session.session_id}.json" for session in first.results)
+        other, lost = (tmp_path / "task_task-1" / f"ses_{session.session_id}.json" for session in first)
         other.write_text(other.read_text().replace('"harness":"shell"', '"harness":"codex"'))
         lost.write_text(lost.read_text().replace('"media_paths":[]', f'"media_paths":["{tmp_path}/gone.png"]'))
         again = await gateway.run_task(_request(num_samples=2), reuse_saved=True)
     finally:
         await gateway.close()
 
-    assert not {session.session_id for session in again.results} & {session.session_id for session in first.results}
+    assert not {session.session_id for session in again} & {session.session_id for session in first}
+
+
+@pytest.mark.asyncio
+async def test_a_saved_session_is_reused_with_the_routed_experts_its_checkpoint_kept(tmp_path):
+    rows = np.arange(2 * 2 * 3, dtype=np.uint8).reshape(2, 2, 3)
+    gateway = _gateway(tmp_path, keep_routes=True)
+    save = gateway._persist
+
+    def persist(session):  # as a builder leaves the traces of a session with routing replay
+        session.trajectory.traces[0].routed_experts = rows
+        save(session)
+
+    gateway._persist = persist
+    await gateway.start()
+    try:
+        first = await gateway.run_task(_request(num_samples=2))
+        folder = tmp_path / "task_task-1"
+        assert len(list(folder.glob("*.routes.npz"))) == 2
+        (folder / f"ses_{first[1].session_id}.routes.npz").unlink()
+        again = await gateway.run_task(_request(num_samples=2), reuse_saved=True)
+        delete_routes(tmp_path, ["task-1"], before=time.time() + 60)
+        assert len(list(folder.glob("*.routes.npz"))) == 2
+        delete_routes(tmp_path, [], before=time.time() - 60)  # written after the checkpoint: of a group it lacks
+        assert len(list(folder.glob("*.routes.npz"))) == 2
+        delete_routes(tmp_path, [], before=time.time() + 60)
+    finally:
+        await gateway.close()
+
+    assert again[0].session_id == first[0].session_id
+    assert again[0].trajectory.traces[0].routed_experts.tolist() == rows.tolist()
+    assert again[1].session_id != first[1].session_id  # its routes were gone, so it ran again
+    assert not list(folder.glob("*.routes.npz")) and len(list(folder.glob("ses_*.json"))) == 3

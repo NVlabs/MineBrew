@@ -104,10 +104,10 @@ class Experience:
     rollout_ids: list[str] = field(default_factory=list)
 
     # Distributed rollout: when set, the heavy tensors below (HEAVY_FIELDS) live in the object
-    # store (produced and kept on the generator actor), and this holds the ref
-    # to them. The lightweight fields (masks, rewards, ids, info) stay in place, so the controller
-    # groups, scores and length-balances the sample without fetching model inputs. `reload()`
-    # restores the heavy tensors on whichever rank consumes the sample. None once the sample is local.
+    # store of the node whose gateway ran the session, and this holds the ref to them. The
+    # lightweight fields (masks, rewards, ids, info) stay in place, so the controller groups, scores
+    # and length-balances the sample without fetching model inputs. `reload()` restores the heavy
+    # tensors on whichever rank consumes the sample. None once the sample is local.
     heavy_ref: Any = None
 
     # The fields offloaded to `heavy_ref` are needed by the training forward but not by
@@ -115,8 +115,8 @@ class Experience:
     HEAVY_FIELDS = ("sequences", "attention_mask", "rollout_log_probs", "routed_experts", "mm_train_inputs")
 
     def offload(self) -> "Experience":
-        """Move this sample's heavy fields into the generator actor's object store and keep
-        only a ref, so the controller ships a handle, not model inputs. Returns self. Undo with `reload()`.
+        """Move this sample's heavy fields into this node's object store and keep only a ref,
+        so the controller ships a handle, not model inputs. Returns self. Undo with `reload()`.
         Idempotent (like `reload()`): a no-op if already offloaded, so a second call never re-puts the
         now-nulled fields and overwrites the ref."""
         if self.heavy_ref is not None:

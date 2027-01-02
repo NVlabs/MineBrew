@@ -324,7 +324,7 @@ What a run saves and how it resumes.
 | `max_mem` | float | `inf` | Disk budget for kept checkpoints, in GB. |
 | `load_enable` | bool | `false` | Resume from the latest checkpoint in `path`. |
 | `load_model_only` | bool | `false` | Resume the weights but start the optimizer fresh, for a change of optimizer. |
-| `open_tasks` | "skip" \| "rerun" \| "reuse" | `"rerun"` | What a resumed run does with the tasks its checkpoint left open: sent out, but not trained on.<br>- `skip`: they are not run again.<br>- `rerun`: they run again from the start.<br>- `reuse`: they run again, and each keeps the sessions its group had saved, so only the missing ones run. Not with `actor.routing_replay`: a saved session holds no routed experts. |
+| `open_tasks` | "skip" \| "rerun" \| "reuse" | `"rerun"` | What a resumed run does with the tasks its checkpoint left open: sent out, but not trained on.<br>- `skip`: they are not run again.<br>- `rerun`: they run again from the start.<br>- `reuse`: they run again, and each keeps the sessions its group had saved, so only the missing ones run. With `actor.routing_replay` the routed experts of each session are saved beside it, a byte for each token, layer and expert, and deleted at the first checkpoint that no longer needs them. |
 
 ### `[board]`
 

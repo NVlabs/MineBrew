@@ -21,7 +21,7 @@ def _task(name: str | None) -> TaskSpec:
 def _save(root, task: TaskSpec, task_id: str, session_id: str, status: str = "COMPLETED") -> None:
     """Save a session the way the gateway that ran it does."""
     gateway = object.__new__(GatewayActor)
-    gateway._save_dir = root
+    gateway._save_dir, gateway._keep_routes = root, False
     gateway._persist(
         SessionResult(
             session_id=session_id,

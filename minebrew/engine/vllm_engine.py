@@ -32,12 +32,15 @@ from ray.util.scheduling_strategies import PlacementGroupSchedulingStrategy
 
 from minebrew.placement import get_bundle_indices, ray_noset_visible_devices
 
-_MIN_VLLM_VERSION = version.parse("0.21.0")
+# Older releases write a weight update over the order a MoE kernel has put its experts in, with no error
+# (see WorkerWrap.start_weight_sync).
+_MIN_VLLM_RELEASE = (0, 36)
 
 
 def _assert_supported_vllm():
-    if version.parse(vllm.__version__) < _MIN_VLLM_VERSION:
-        raise RuntimeError(f"vLLM >= 0.21.0 is required, got {vllm.__version__}.")
+    # Only the release counts: 0.36.0rc1.dev433, the build in the image, sorts below 0.36.0.
+    if version.parse(vllm.__version__).release < _MIN_VLLM_RELEASE:
+        raise RuntimeError(f"vLLM >= {'.'.join(map(str, _MIN_VLLM_RELEASE))} is required, got {vllm.__version__}.")
 
 
 def _format_ray_gpu_ids(gpu_ids) -> str:
@@ -155,6 +158,7 @@ class RolloutRayActor:
         args.served_model_name = ["policy"]  # clients request model="policy"
         args.host, args.port = "0.0.0.0", 0
         args.enable_auto_tool_choice = True
+        args.enable_scale_out = True  # the token-in routes the gateways send a session's later turns to
         args.tool_call_parser = tool_call_parser
         if reasoning_parser:
             # init_app_state reads the reasoning parser from the structured-outputs

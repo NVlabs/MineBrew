@@ -45,6 +45,7 @@ _GOLDEN_VLLM_BODY = {
     "frequency_penalty": 0.0,
     "ignore_eos": False,
     "logprobs": True,
+    "chat_template_kwargs": {"current_date": "2026-03-01"},
     "max_tokens": 8,
     "messages": [
         {"content": "Be brief.", "role": "system"},
@@ -129,6 +130,7 @@ def test_agent_turn_reaches_vllm_with_the_golden_body(tmp_path) -> None:
         return _engine_reply(request)
 
     gateway = _gateway(tmp_path, handler)
+    gateway.storage._sessions["sk-minebrew-1"].started_on = "2026-03-01"  # a session that runs past midnight
     response = _post(gateway, _AGENT_REQUEST, authorization="Bearer sk-minebrew-1")
 
     assert response.status_code == 200
@@ -520,6 +522,37 @@ def test_engine_calls_do_not_go_through_a_proxy_exported_for_the_agents(monkeypa
     assert served == ["engine"]
 
 
+def test_every_turn_reaches_its_engine_at_once_and_a_connection_the_engine_may_close_is_not_used_again() -> None:
+    turns, waiting, connections = 150, [], set()
+
+    async def engine(reader, writer) -> None:
+        connections.add(writer)
+        while await reader.readline():
+            while (await reader.readline()).strip():
+                pass
+            waiting.append(None)
+            while len(waiting) < turns and not reader.at_eof():  # no turn is answered before all have arrived
+                await asyncio.sleep(0.01)
+            writer.write(b"HTTP/1.1 200 OK\r\nContent-Length: 2\r\n\r\n{}")
+        writer.close()
+
+    async def run() -> None:
+        async with await asyncio.start_server(engine, "127.0.0.1", 0) as server:
+            url = f"http://127.0.0.1:{server.sockets[0].getsockname()[1]}"
+            client = InferenceClient([url], **_SAMPLING)
+            try:
+                http = await client._get_client()
+                await asyncio.wait_for(asyncio.gather(*(http.get(url) for _ in range(turns))), timeout=20)
+                assert len(connections) == turns
+                await asyncio.sleep(2.2)
+                await http.get(url)
+                assert len(connections) == turns + 1
+            finally:
+                await client.close()
+
+    asyncio.run(run())
+
+
 def _recorded(gateway) -> int:
     return len(gateway.storage.load_completion_session("sk-minebrew-1").completions)
 
@@ -674,13 +707,15 @@ def test_with_routing_replay_a_turn_asks_only_for_the_experts_its_session_lacks(
     gateway = _gateway(tmp_path, _routed_engine(requests))
     gateway.inference.routing_replay = True
     user = {"role": "user", "content": "Fix the bug."}
-    turn = [{"role": "assistant", "content": "ok"}, {"role": "user", "content": "Go on."}]
+    turn = [{"role": "assistant", "content": "an answer the agent edited"}, {"role": "user", "content": "Go on."}]
 
     first = _post(gateway, {"model": "policy", "messages": [user]}, **_AUTH)
     second = _post(gateway, {"model": "policy", "messages": [user, *turn]}, **_AUTH)
 
+    # The last 16 tokens of a prompt are asked for again: a request may go on from before the template's
+    # opening of the answer.
     assert [request["routed_experts_prompt_start"] for request in requests] == [0, 4]
-    assert "routed_experts" not in first.json()["choices"][0] and "routed_experts" not in second.json()["choices"][0]
+    assert not {"routed_experts", "routed"} & {*first.json()["choices"][0], *second.json()["choices"][0]}
     opening, follow_up = gateway.storage.load_completion_session("sk-minebrew-1").completions
     assert opening.routed_experts[:, 0, 0].tolist() == list(range(21))  # the prompt and the first sampled token
     assert follow_up.routed_experts[:, 0, 0].tolist() == list(range(4, 61))
@@ -693,7 +728,7 @@ def test_with_routing_replay_a_turn_whose_prompt_is_shorter_than_its_parents_ask
     gateway = _gateway(tmp_path, _routed_engine(requests))
     gateway.inference.routing_replay = True
     user = {"role": "user", "content": "Fix the bug."}
-    turn = [{"role": "assistant", "content": "ok"}, {"role": "user", "content": "Summarize the conversation."}]
+    turn = [{"role": "user", "content": "Summarize the conversation."}]
     tools = [{"type": "function", "function": {"name": "shell", "parameters": {"type": "object"}}}]
 
     _post(gateway, {"model": "policy", "messages": [user], "tools": tools}, **_AUTH)
@@ -702,7 +737,7 @@ def test_with_routing_replay_a_turn_whose_prompt_is_shorter_than_its_parents_ask
     assert summary.status_code == 200
     assert [request["routed_experts_prompt_start"] for request in requests] == [0, 104, 0]
     opening, asked = gateway.storage.load_completion_session("sk-minebrew-1").completions
-    assert asked.routed_experts[:, 0, 0].tolist() == list(range(61))
+    assert asked.routed_experts[:, 0, 0].tolist() == list(range(41))
     assert (asked.routed_from, asked.routed_parent) == (0, None)
 
 

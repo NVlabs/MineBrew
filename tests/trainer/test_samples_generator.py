@@ -13,17 +13,15 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-from collections import defaultdict
+from collections import Counter, defaultdict
 from types import SimpleNamespace
 from unittest.mock import MagicMock
 
-import numpy as np
 import pytest
 import ray
 import torch
-from PIL import Image
 
-from minebrew.task import TaskSpec
+from minebrew.task import SessionOutcome, TaskSpec
 from minebrew.trainer.rollout import samples_generator
 from minebrew.trainer.rollout.samples_generator import SamplesGenerator
 
@@ -38,9 +36,14 @@ def no_cluster(monkeypatch):
 def _sample(group_id, **fields):
     fields.setdefault("rollout_ids", [group_id])
     fields.setdefault("info", {})
-    sample = SimpleNamespace(group_ids=[group_id], **fields)
-    sample.offload = lambda: sample
-    return sample
+    return SimpleNamespace(group_ids=[group_id], **fields)
+
+
+def _group(*samples, dropped=()):
+    """What a gateway returns of a group whose every sample is a session of its own."""
+    return [SessionOutcome("COMPLETED", samples=[sample]) for sample in samples] + [
+        SessionOutcome("ERROR", dropped=[reason]) for reason in dropped
+    ]
 
 
 def _task_loader(num_tasks):
@@ -48,15 +51,13 @@ def _task_loader(num_tasks):
     return [[f"p{i}"] for i in range(num_tasks)]
 
 
-def _generator(task_dataloader=(), *, tokenizer=None, gateways=(), **tables):
+def _generator(task_dataloader=(), *, gateways=(), **tables):
     """The generator built as the trainer builds it, over fakes. ``tables`` are the config tables a test reads."""
-    tables["data"] = {"max_len": 2048, "train_max_len": None} | tables.get("data", {})
     tables["train"] = {"num_episodes": 1} | tables.get("train", {})
-    tables["actor"] = {"routing_replay": False} | tables.get("actor", {})
     tables["ckpt"] = {"open_tasks": "rerun"} | tables.get("ckpt", {})
     args = SimpleNamespace(**{name: SimpleNamespace(**keys) for name, keys in tables.items()})
     strategy = SimpleNamespace(args=args)
-    return SamplesGenerator(strategy, task_dataloader, tokenizer or SimpleNamespace(), list(gateways))
+    return SamplesGenerator(strategy, task_dataloader, list(gateways))
 
 
 def _one_gateway(generator, finished):
@@ -70,8 +71,7 @@ def _wire_fake_vllm(generator, monkeypatch, to_sample):
 
     Each dispatched prompt becomes one in-flight rollout handle tagged with its prompt
     string; ray.wait hands them back in dispatch order and ray.get turns a handle into
-    the producer result: a list of ``(light, drop_reason)`` (here one usable light that
-    ``to_sample`` maps from the prompt tag).
+    the gateway's result: one session with the sample ``to_sample`` maps from the prompt tag.
     """
     n_samples = generator.args.rollout.n_samples_per_task
 
@@ -80,7 +80,6 @@ def _wire_fake_vllm(generator, monkeypatch, to_sample):
         return [SimpleNamespace(group_id=prompt) for prompt in prompts]
 
     generator._dispatch_rollouts = dispatch
-    generator._process_task_result = lambda result, _max_length: result
     # Every session of an open group is still running, as when a group's sessions finish together.
     _one_gateway(generator, lambda: generator._sent[0] - n_samples * len(generator._inflight_rollouts))
     monkeypatch.setattr(
@@ -89,7 +88,7 @@ def _wire_fake_vllm(generator, monkeypatch, to_sample):
     monkeypatch.setattr(
         samples_generator.ray,
         "get",
-        lambda handle: handle if isinstance(handle, list) else [(to_sample(handle.group_id), None)],
+        lambda handle: handle if isinstance(handle, list) else _group(to_sample(handle.group_id)),
     )
 
 
@@ -137,7 +136,7 @@ def test_generate_samples_refills_finished_sessions_before_their_group_ends(monk
         "get",
         lambda handle: handle
         if isinstance(handle, list)
-        else [(_sample(handle.group_id, rollout_ids=[f"{handle.group_id}-{k}"]), None) for k in range(4)],
+        else _group(*(_sample(handle.group_id, rollout_ids=[f"{handle.group_id}-{k}"]) for k in range(4))),
     )
 
     samples, _, tasks_dispatched, _ = generator.generate_samples()
@@ -294,11 +293,10 @@ def test_dynamic_filtering_counts_compaction_segments_once_per_rollout(monkeypat
         _sample("group", rollout_ids=[rollout_id], scores=torch.tensor([score]))
         for rollout_id, score in [("a", 1.0), ("a", 1.0), ("a", 1.0), ("b", 0.0)]
     ]
-    monkeypatch.setattr(samples_generator.ray, "get", lambda _: [(sample, None) for sample in samples])
-    generator._process_task_result = lambda result, _max_length: result
+    monkeypatch.setattr(samples_generator.ray, "get", lambda _: _group(*samples))
     score_stats = defaultdict(float)
 
-    kept = generator._filter_group(object(), True, defaultdict(int), score_stats=score_stats)
+    kept = generator._filter_group(object(), True, Counter(), score_stats=score_stats)
 
     assert kept == samples
     assert dict(score_stats) == {"score_sum": 1.0, "score_n": 2, "groups": 1.0, "all_pass": 0.0, "all_fail": 0.0}
@@ -324,197 +322,6 @@ def test_dynamic_filter_drops_a_group_outside_the_range_or_one_that_scored_the_s
     assert generator._passes_dynamic_filter(samples) is kept
 
 
-def _task_result(traces, *, session_id="session-1"):
-    return {
-        "task_id": "task-1",
-        "instruction": "Fix the program",
-        "results": [
-            {
-                "session_id": session_id,
-                "task_id": "task-1",
-                "status": "COMPLETED",
-                "trajectory": {"status": "COMPLETED", "traces": traces},
-                "timing": {"run_ms": 15.0},
-            }
-        ],
-    }
-
-
-def test_single_turn_trace_becomes_exact_experience():
-    result = _task_result(
-        [
-            {
-                "prompt_ids": [10, 11],
-                "response_ids": [20, 21],
-                "loss_mask": [1, 1],
-                "response_logprobs": [-0.1, -0.2],
-                "reward": 0.75,
-                "finish_reason": "length",
-            }
-        ]
-    )
-
-    [(experience, drop_reason)] = _generator()._process_task_result(result, max_length=16)
-
-    assert drop_reason is None
-    torch.testing.assert_close(experience.sequences, torch.tensor([[10, 11, 20, 21]]))
-    torch.testing.assert_close(experience.action_mask, torch.tensor([[False, True, True]]))
-    torch.testing.assert_close(experience.rollout_log_probs, torch.tensor([[0.0, -0.1, -0.2]]))
-    assert experience.group_ids == ["task-1"]
-    assert experience.rollout_ids == ["session-1"]
-    assert experience.prompts == ["Fix the program"]
-    assert experience.rewards.item() == pytest.approx(0.75)
-    assert experience.scores.item() == pytest.approx(0.75)
-    assert experience.response_length.item() == 2
-    assert experience.truncated.item() is True
-    assert experience.info["session/run_ms"].item() == pytest.approx(15.0)
-
-
-def test_trace_preserves_safe_truncation_behavior():
-    result = _task_result(
-        [
-            {
-                "prompt_ids": [1, 2],
-                "response_ids": [3, 4, 5],
-                "loss_mask": [1, 1, 1],
-                "response_logprobs": [-0.1, -0.2, -0.3],
-                "reward": 1.0,
-            }
-        ]
-    )
-
-    [(experience, drop_reason)] = _generator()._process_task_result(result, max_length=4)
-
-    assert drop_reason is None
-    assert experience.sequences.tolist() == [[1, 2, 3, 4]]
-    assert experience.response_length.item() == 2
-    assert experience.truncated.item() is True
-    assert experience.info["response_clip_ratio"].item() is True
-    assert experience.info["context_length"].item() == 5  # the rollout's full context, not the trained cut
-
-
-def test_vlm_trace_rejects_truncation_that_drops_media():
-    result = _task_result(
-        [
-            {
-                "prompt_ids": [1, 2, 9],
-                "response_ids": [3],
-                "loss_mask": [1],
-                "response_logprobs": [-0.1],
-                "reward": 1.0,
-                "media_paths": ["unused.png"],
-            }
-        ]
-    )
-
-    assert _generator(tokenizer=SimpleNamespace(image_token_id=9))._process_task_result(result, max_length=2) == [
-        (None, "vlm_truncation")
-    ]
-
-
-def test_media_artifact_becomes_aligned_training_input(tmp_path):
-    image_path = tmp_path / "image.png"
-    Image.new("RGB", (4, 4), "yellow").save(image_path)
-
-    class ImageProcessor:
-        merge_size = 2
-
-        def __call__(self, *, images, return_tensors):
-            assert len(images) == 1 and return_tensors == "pt"
-            return {
-                "pixel_values": torch.ones(1, 3, 4, 4),
-                "image_grid_thw": torch.tensor([[1, 2, 2]]),
-            }
-
-    tokenizer = SimpleNamespace(image_processor=ImageProcessor(), image_token_id=9)
-    result = _task_result(
-        [
-            {
-                "prompt_ids": [1, 9],
-                "response_ids": [2, 3],
-                "loss_mask": [1, 1],
-                "response_logprobs": [-0.1, -0.2],
-                "reward": 1.0,
-                "media_paths": [str(image_path)],
-            }
-        ]
-    )
-
-    [(experience, drop_reason)] = _generator(tokenizer=tokenizer)._process_task_result(result, max_length=16)
-
-    assert drop_reason is None
-    torch.testing.assert_close(experience.mm_train_inputs[0]["pixel_values"], torch.ones(1, 3, 4, 4))
-    assert experience.info["image_tokens"].item() == 1
-
-
-def test_multiturn_tool_result_tokens_stay_masked():
-    result = _task_result(
-        [
-            {
-                "prompt_ids": [1, 2],
-                "response_ids": [3, 4, 50, 5],
-                "loss_mask": [1, 1, 0, 1],
-                "response_logprobs": [-0.1, -0.2, 0.0, -0.3],
-                "reward": 1.0,
-            }
-        ]
-    )
-
-    [(experience, drop_reason)] = _generator()._process_task_result(result, max_length=16)
-
-    assert drop_reason is None
-    torch.testing.assert_close(experience.sequences, torch.tensor([[1, 2, 3, 4, 50, 5]]))
-    torch.testing.assert_close(experience.action_mask, torch.tensor([[False, True, True, False, True]]))
-    torch.testing.assert_close(
-        experience.rollout_log_probs,
-        torch.tensor([[0.0, -0.1, -0.2, 0.0, -0.3]]),
-    )
-    assert experience.response_length.item() == 3
-
-
-def test_multi_trace_session_shares_rollout_identity_and_turn_count():
-    traces = [
-        {
-            "prompt_ids": [1],
-            "response_ids": [token],
-            "loss_mask": [1],
-            "response_logprobs": [-0.1],
-            "reward": reward,
-            "prompt_messages": [{"role": "assistant"}],
-            "response_messages": [{"role": "assistant"}, {"role": "tool"}, {"role": "assistant"}],
-        }
-        for token, reward in ((2, 1.0), (3, 0.5))
-    ]
-    traces.append({"response_messages": [{"role": "assistant"}]})  # Stored in the trajectory, skipped for training.
-
-    converted = _generator()._process_task_result(_task_result(traces), max_length=16)
-    experiences = [experience for experience, drop_reason in converted if drop_reason is None]
-
-    assert len(experiences) == 2
-    assert {experience.group_ids[0] for experience in experiences} == {"task-1"}
-    assert {experience.rollout_ids[0] for experience in experiences} == {"session-1"}
-    assert {experience.info["session/turns"].item() for experience in experiences} == {5}
-
-
-def test_tags_every_trace_with_its_session_evaluation_whatever_the_evaluator():
-    traces = [
-        {"prompt_ids": [1], "response_ids": [2], "loss_mask": [1], "response_logprobs": [-0.1], "reward": reward}
-        for reward in (1.2, 0.8)
-    ]
-    result = _task_result(traces)
-    result["results"][0]["trajectory"]["metadata"] = {
-        "evaluation": {"strategy": "any_evaluator", "outcome_reward": 1.0, "metrics": {"judge": 0.2}}
-    }
-
-    converted = _generator()._process_task_result(result, max_length=16)
-
-    for (experience, reason), reward in zip(converted, [1.2, 0.8], strict=True):
-        assert reason is None
-        assert experience.info["evaluation/outcome_reward"].item() == 1.0
-        assert experience.info["evaluation/judge"].item() == pytest.approx(0.2)
-        assert experience.rewards.item() == pytest.approx(reward)
-
-
 @pytest.mark.parametrize("second_turn_count", [1, None])
 def test_generate_samples_averages_session_metrics_per_rollout(monkeypatch, second_turn_count):
     generator = _generator(
@@ -536,7 +343,7 @@ def test_generate_samples_averages_session_metrics_per_rollout(monkeypatch, seco
     monkeypatch.setattr(
         samples_generator.ray,
         "get",
-        lambda handle: handle if isinstance(handle, list) else [(sample, None) for sample in to_samples(handle.group_id)],
+        lambda handle: handle if isinstance(handle, list) else _group(*to_samples(handle.group_id)),
     )
 
     samples, rollout_metrics, _, _ = generator.generate_samples()
@@ -546,43 +353,6 @@ def test_generate_samples_averages_session_metrics_per_rollout(monkeypatch, seco
         expected["avg_turns"] = 2.5
     assert rollout_metrics == expected
     assert all(not sample.info for sample in samples)
-
-
-def test_conversion_rejects_task_identity_mismatch():
-    result = _task_result([])
-    result["results"][0]["task_id"] = "other-task"
-
-    assert _generator()._process_task_result(result, max_length=16) == [(None, "identity_mismatch")]
-
-
-def test_conversion_keeps_rewarded_trace_from_failed_session():
-    result = _task_result(
-        [
-            {
-                "prompt_ids": [1],
-                "response_ids": [2],
-                "loss_mask": [1],
-                "response_logprobs": [-0.1],
-                "reward": 0.0,
-            }
-        ]
-    )
-    result["results"][0].update({"status": "ERROR", "error": "agent exited 1"})
-
-    [(experience, drop_reason)] = _generator()._process_task_result(result, max_length=16)
-
-    assert drop_reason is None
-    assert experience.rewards.item() == 0.0
-
-
-@pytest.mark.parametrize("status", ["COMPLETED", "ERROR", "TIMEOUT"])
-def test_session_without_traces_is_counted_by_status(status):
-    result = _task_result([])
-    result["results"][0]["status"] = status
-
-    assert _generator()._process_task_result(result, max_length=16) == [
-        (None, f"no_traces_{status.lower()}")
-    ]
 
 
 def _task(instruction):
@@ -647,7 +417,6 @@ def test_groups_go_to_the_least_loaded_gateway_and_lagging_counts_never_overfill
         rollout=dict(batch_size=2, n_samples_per_task=2, vllm_generate_batch_size=3, session_timeout=60.0),
         algo=dict(dynamic_filtering_enable=False),
     )
-    generator._process_task_result = lambda result, _max_length: result
     # p1 finishes on gateway 1 before that gateway's count shows it; the next refill must wait for the count.
     finished_counts = iter([[0, 0], [0, 0], [0, 2]])
     finishing = iter([None, "p1", "p0"])
@@ -664,7 +433,7 @@ def test_groups_go_to_the_least_loaded_gateway_and_lagging_counts_never_overfill
         "get",
         lambda refs: next(finished_counts)
         if isinstance(refs, list)
-        else [(_sample(refs.prompt, rollout_ids=[f"{refs.prompt}-{k}"]), None) for k in range(2)],
+        else _group(*(_sample(refs.prompt, rollout_ids=[f"{refs.prompt}-{k}"]) for k in range(2))),
     )
 
     samples, _, tasks_dispatched, _ = generator.generate_samples()
@@ -745,15 +514,18 @@ def test_a_resumed_task_goes_on_as_the_group_whose_sessions_are_saved(monkeypatc
             ckpt=dict(open_tasks=open_tasks),
         )
         generator.sent = sent
-        generator._process_task_result = lambda request, _max_length: [
-            (_sample(request.task_id, rollout_ids=[f"{request.task_id}-{session}"]), None) for session in range(2)
-        ]
         return generator
 
     monkeypatch.setattr(
         samples_generator.ray, "wait", lambda handles, num_returns=1, timeout=None: ([handles[0]], list(handles[1:]))
     )
-    monkeypatch.setattr(samples_generator.ray, "get", lambda handle: handle)
+    monkeypatch.setattr(
+        samples_generator.ray,
+        "get",
+        lambda ref: ref
+        if isinstance(ref, list)
+        else _group(*(_sample(ref.task_id, rollout_ids=[f"{ref.task_id}-{session}"]) for session in range(2))),
+    )
 
     generator = generator_over(_Loader(tasks))
     generator.generate_samples()
@@ -769,6 +541,13 @@ def test_a_resumed_task_goes_on_as_the_group_whose_sessions_are_saved(monkeypatc
         (first[f"Do p{i}."].task_id, first[f"Do p{i}."].agent, True) for i in (1, 2, 3)
     ]  # the same group and the agent its sessions ran
     assert restored.state_dict()["open_groups"] == {i: first[f"Do p{i}."].task_id for i in (2, 3)}
+
+    # A checkpoint made before any of them was sent out still names them.
+    waiting = generator_over(_Loader(tasks, start=4))
+    waiting.load_state_dict(state)
+    assert {key: waiting.state_dict()[key] for key in ("open_tasks", "open_groups")} == {
+        key: state[key] for key in ("open_tasks", "open_groups")
+    }
 
     # A checkpoint that names no groups, or a run that runs its open tasks from the start, starts new groups.
     for state_then, open_tasks in (({"open_tasks": [1, 2, 3]}, "reuse"), (state, "rerun")):
@@ -807,37 +586,11 @@ def test_a_group_that_lost_a_rollout_is_dropped_whole(monkeypatch, dynamic_filte
     """Each accepted group brings n_samples_per_task rollouts, so a batch divides over the training GPUs."""
     generator = _generator(rollout=dict(n_samples_per_task=2), algo=dict(dynamic_filtering_range=(0.0, 1.0)))
     kept = _sample("group", rollout_ids=["a"], scores=torch.tensor([0.5]))
-    monkeypatch.setattr(samples_generator.ray, "get", lambda _: [(kept, None), (None, "no_action_tokens")])
-    generator._process_task_result = lambda result, _max_length: result
-    drop_counts, score_stats = defaultdict(int), defaultdict(float)
+    monkeypatch.setattr(samples_generator.ray, "get", lambda _: _group(kept, dropped=["no_action_tokens"]))
+    drop_counts, score_stats = Counter(), defaultdict(float)
 
     assert generator._filter_group(object(), dynamic_filtering, drop_counts, score_stats) == []
     assert drop_counts == {"no_action_tokens": 1, "incomplete_group": 1} and not score_stats
-
-
-def test_with_routing_replay_a_sample_carries_the_experts_of_its_trained_tokens():
-    trace = {
-        "prompt_ids": [1, 2],
-        "response_ids": [3, 4, 5],
-        "loss_mask": [1, 1, 1],
-        "response_logprobs": [-0.1, -0.2, -0.3],
-        "reward": 1.0,
-    }
-    rows = np.arange(5 * 2 * 3, dtype=np.uint8).reshape(5, 2, 3)  # [tokens, layers, experts]
-    generator = _generator(actor={"routing_replay": True})
-
-    [(experience, drop_reason)] = generator._process_task_result(
-        _task_result([trace | {"routed_experts": rows}]), max_length=4
-    )
-    assert drop_reason is None
-    assert experience.routed_experts.shape == (1, 2, 3, 4)  # time last, cut with the tokens
-    assert experience.routed_experts[0].permute(2, 0, 1).tolist() == rows[:4].tolist()
-    assert "routed_experts" in experience.HEAVY_FIELDS
-
-    for lacking in (trace, trace | {"routed_experts": rows[:4]}):
-        assert generator._process_task_result(_task_result([lacking]), max_length=4) == [(None, "no_routed_experts")]
-    [(experience, _)] = _generator()._process_task_result(_task_result([trace]), max_length=4)
-    assert experience.routed_experts is None
 
 
 def _unreachable_gateway(failures, sleeps, monkeypatch):
