@@ -18,6 +18,7 @@ import copy
 import os
 import statistics
 import time
+from pathlib import Path
 from typing import Dict, Tuple
 
 import ray
@@ -28,13 +29,13 @@ from tqdm import tqdm
 from minebrew import board
 from minebrew.datasets import read_jsonl
 from minebrew.engine.vllm_engine import batch_vllm_engine_call
+from minebrew.gateway.routes import delete_routes
 from minebrew.trainer.algorithm.experience import balance_experiences
 from minebrew.trainer.algorithm.kl_controller import AdaptiveKLController, FixedKLController
 from minebrew.trainer.fsdp import FsdpStrategy
 from minebrew.trainer.rollout.experience_maker import RemoteExperienceMaker
 from minebrew.trainer.rollout.samples_generator import SamplesGenerator, call_gateways
 from minebrew.trainer.utils.logging_utils import init_logger
-from minebrew.trainer.utils.utils import get_tokenizer
 from minebrew.trainer.workers.actor_group import RayActorGroup
 
 logger = init_logger(__name__)
@@ -141,8 +142,8 @@ class BaseRLTrainer:
         self.reward_history = []
 
     def train_step(self, rollout_samples, global_step: int) -> Tuple[Dict, int]:
-        # `rollout_samples` are lazy Experiences: each sample's model inputs sit in the
-        # generator actor's object store behind a handle.
+        # `rollout_samples` are lazy Experiences: each sample's model inputs sit behind a handle in the
+        # object store of the node whose gateway ran the session.
         # The flow below is the ordinary single-controller RL step (balance, make experience, compute
         # advantages, push, optimize), and only the ranks that consume a sample fetch its heavy tensors
         # (Experience.reload()). So the controller works with light handles and a full image batch
@@ -177,7 +178,7 @@ class BaseRLTrainer:
 
         # Push the experiences to the actor shards (and the critic, which trains on the same batch
         # with values + returns) before optimization. Each rank fetches its samples' heavy tensors
-        # from the generator actor via reload(), never through the controller.
+        # from the gateway's node via reload(), never through the controller.
         refs = self.actor_model_group.async_run_method_batch(method_name="append", experience=experiences)
         if self.critic_model_group is not None:
             refs += self.critic_model_group.async_run_method_batch(method_name="append", experience=experiences)
@@ -279,6 +280,9 @@ class BaseRLTrainer:
             if self.critic_model_group is not None:
                 refs += self.critic_model_group.async_run_method(method_name="save_checkpoint", tag=tag)
             ray.get(refs)
+            if self.args.actor.routing_replay and self.args.ckpt.open_tasks == "reuse":
+                pool = client_states["rollout_generator_state_dict"]
+                delete_routes(Path(self.args.rollout.save_dir), pool["open_groups"].values(), before=pool["time"])
 
     def load_checkpoint_states_or_default(self) -> Dict:
         ckpt_path = os.path.join(self.args.ckpt.path, "_actor")
@@ -320,7 +324,6 @@ class VLLMLock:
 class GenerateSamplesActor:
     def __init__(
         self,
-        pretrain,
         strategy,
         *,
         vllm_lock,
@@ -331,18 +334,11 @@ class GenerateSamplesActor:
         # Only the TrainingActor touches vLLM engines directly for pause/refit/resume.
         self.args = strategy.args
 
-        tokenizer = get_tokenizer(
-            pretrain,
-            None,
-            use_fast=not strategy.args.data.disable_fast_tokenizer,
-            language_model_only=strategy.args.actor.language_model_only,
-        )
         self.task_dataloader, self.max_steps = prepare_datasets(strategy)
 
         self.samples_generator = SamplesGenerator(
             strategy=strategy,
             task_dataloader=self.task_dataloader,
-            tokenizer=tokenizer,
             gateways=gateways,
         )
 
@@ -577,7 +573,6 @@ class RLTrainer:
 
     def __init__(
         self,
-        pretrain: str,
         strategy: FsdpStrategy,
         actor_model_group: RayActorGroup,
         reference_model_group: RayActorGroup,
@@ -600,7 +595,6 @@ class RLTrainer:
         vllm_lock = VLLMLock.remote()
 
         self.generator_actor = GenerateSamplesActor.remote(
-            pretrain=pretrain,
             strategy=strategy,
             vllm_lock=vllm_lock,
             rollout_queue=self.rollout_queue,

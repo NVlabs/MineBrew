@@ -19,14 +19,13 @@ def _cfg(**tables):
     return config.build(merge(model, tables))
 
 
-def _roll_out(monkeypatch, sessions, tasks=5, stop=None):
+def _roll_out(monkeypatch, sessions, tasks=5, stop=None, calls=None):
     """Run ``tasks`` tasks over two gateways whose every task ends in ``sessions``, as (status, outcome reward).
 
     ``stop`` is raised in place of the third task's result.
     """
     ray = pytest.importorskip("ray")
-    from minebrew.task import SessionResult, TaskResult, TaskSpec
-    from minebrew.trajectory import Trajectory
+    from minebrew.task import SessionOutcome, TaskSpec
 
     sent, running, peak, fetched = [], set(), [], []
 
@@ -43,25 +42,11 @@ def _roll_out(monkeypatch, sessions, tasks=5, stop=None):
         running.discard(refs[0])
         return refs[:num_returns], refs[num_returns:]
 
-    def result(task_id):
-        results = [
-            SessionResult(
-                session_id=f"{task_id}-{index}",
-                task_id=task_id,
-                status=status,
-                trajectory=Trajectory(
-                    status=status, metadata={} if reward is None else {"evaluation": {"outcome_reward": reward}}
-                ),
-            )
-            for index, (status, reward) in enumerate(sessions)
-        ]
-        return TaskResult(task_id=task_id, instruction="", results=results)
-
     def get(refs):
         fetched.append(refs)
         if stop and len(fetched) == 3:
             raise stop
-        return [result(ref) for ref in refs]
+        return [[SessionOutcome(status, reward, calls or {}) for status, reward in sessions] for _ in refs]
 
     monkeypatch.setattr(ray, "wait", wait)
     monkeypatch.setattr(ray, "get", get)
@@ -99,6 +84,17 @@ def test_roll_out_ends_with_one_line_on_how_the_sessions_went(monkeypatch, capsy
     _roll_out(monkeypatch, sessions, tasks)
 
     assert capsys.readouterr().out == summary
+
+
+def test_a_roll_out_says_how_many_model_calls_its_traces_hold(monkeypatch, capsys):
+    calls = {"completions_total": 50, "completions_merged": 48, "completions_drifted": 12}
+
+    _roll_out(monkeypatch, [("COMPLETED", 1.0)], tasks=2, calls=calls)
+
+    assert capsys.readouterr().out.splitlines()[-1] == (
+        "[rollout] 100 model calls: 4.00% left out of the traces, 25.00% of the rest answered over other tokens "
+        "than their trace holds."
+    )
 
 
 @pytest.mark.parametrize("stop", [KeyboardInterrupt(), RuntimeError("a gateway failed")])

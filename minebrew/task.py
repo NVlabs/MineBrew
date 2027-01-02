@@ -5,8 +5,9 @@
 from __future__ import annotations
 
 import random
+from dataclasses import dataclass, field
 from enum import StrEnum
-from typing import Annotated
+from typing import Annotated, Any
 from uuid import uuid4
 
 from pydantic import BaseModel, ConfigDict, Field
@@ -91,9 +92,22 @@ class SessionResult(BaseModel):
     metadata: dict[str, object] = Field(default_factory=dict)
 
 
-class TaskResult(BaseModel):
-    """Every session of one task."""
+@dataclass
+class SessionOutcome:
+    """What a gateway returns of a finished session. The session itself is on disk."""
 
-    task_id: str
-    instruction: str
-    results: list[SessionResult]
+    status: SessionStatus
+    reward: float | None = None
+    """The evaluator's ``outcome_reward``."""
+    calls: dict[str, int] = field(default_factory=dict)
+    """How many model calls the session made, and how many of them its traces hold."""
+    samples: list[Any] = field(default_factory=list)
+    """Its training samples, each an ``Experience`` whose tensors stayed on the gateway's node."""
+    dropped: list[str] = field(default_factory=list)
+    """Why each trace that gave no sample did not."""
+
+    @classmethod
+    def of(cls, session: SessionResult) -> SessionOutcome:
+        metadata = session.trajectory.metadata
+        reward = metadata.get("evaluation", {}).get("outcome_reward")
+        return cls(session.status, reward, metadata.get("reconstruction_stats", {}))

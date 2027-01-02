@@ -27,6 +27,8 @@
     "actor_grad_norm": "Before clipping.",
     "avg_turns": "Mean assistant runs per rollout.",
     "rollout_abs_logratio": "Train vs rollout log-prob gap.",
+    "rollout/calls_dropped_rate": "Model calls in no training trace.",
+    "rollout/calls_drifted_rate": "Model calls answered over other tokens than trained on.",
     "policy_clip_ratio": "Tokens clipped, masked or rejected.",
   };
   const SLOTS = [2, 3, 4, 5, 6, 7, 8];  // color slots of compared runs; the focused run is always --c1

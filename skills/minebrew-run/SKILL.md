@@ -132,6 +132,8 @@ What a healthy run shows in its first steps:
 |---|---|---|
 | The rewards under "samples" | The sessions of a task differ in reward | All 0 or all 1: fix the tasks or the reward before anything else. With `algo.dynamic_filtering_enable` such tasks are dropped before training and never show here: `rollout/group_all_fail_rate` and `rollout/group_all_pass_rate`, under "metrics", give their share in percent |
 | `session/timeout`, under "metrics" | A small share of the trained sessions ran out of time | See "Many sessions end in `TIMEOUT`" below |
+| `rollout/calls_dropped_rate` | 0, or close to it | The share of the model calls that no training trace took in. The agent calls the model for something beside its conversation, or `[builder]` leaves those calls out |
+| `rollout/calls_drifted_rate` | 0 for text sessions of an agent that only appends to its history | The share of the trained calls whose prompt did not repeat the tokens sampled before it: the agent rewrites its history, or the chat template does |
 | `rollout_abs_logratio` | Small, and level from step to step | A jump or a steady climb: the trainer scores the sampled tokens differently from the engines. `--debug.check_weight_update_equal` names weights the engines did not receive. `--debug.dump_rollout_logprobs <file>` writes both log-probs of one sequence, token by token. On a mixture of experts it is several times that of a dense model unless the recipe sets `actor.routing_replay`; `--debug.routing_agreement true` then logs how often the trainer's own choice of experts is the rollout's |
 
 ## The run folder
@@ -169,9 +171,10 @@ mbrew train $FILES --ckpt.load_enable
   warns: `[mbrew] <run folder>/state holds a checkpoint, and this run starts at step 0 in the same folder.`
   A fresh run of the same files needs a new `--out`.
 - Tasks that were sent out but not yet trained on when the run stopped run again from the start.
-  `ckpt.open_tasks = "reuse"` keeps the sessions they had finished and runs only the missing ones; it is
-  refused with `actor.routing_replay`, since a saved session holds no routed experts. `"skip"` leaves the
-  tasks out, for a task that brought the run down. The key is read when the run resumes.
+  `ckpt.open_tasks = "reuse"` keeps the sessions they had finished and runs only the missing ones. `"skip"`
+  leaves the tasks out, for a task that brought the run down. The key is read when the run resumes. With
+  `actor.routing_replay`, write `"reuse"` for the first launch too: the run then saves each session's experts
+  beside it, which a resume needs, and deletes them when it no longer does.
 
 ## Evaluate
 
@@ -296,6 +299,7 @@ got:
 | `Task <id> completed` lines keep coming, far more than `rollout.batch_size`, and no `Global step` | The `Filtered out group` lines in the log, and the script under "Evaluate" | Every task group is dropped: its sessions all score the same, or one of them failed. Fix the reward or the tasks, or see "Sessions end in `ERROR`" |
 | Out of memory in training | The traceback of a `PolicyModelActor` | Lower `data.train_max_len`: see the `minebrew-recipe` skill |
 | The host runs out of memory | `dmesg` in the container, for `Out of memory: Killed process` lines (on the host it needs `sudo`). Under Slurm, the watchdog's log | Too many sandboxes at once, `rollout.vllm_generate_batch_size` times `rollout.n_samples_per_task`. The first is derived as 32 sessions an engine: write a lower one in the recipe, or lower `runtime.memory_mb` |
+| Connections on one host break for a minute: `Server disconnected without sending a response`, a Ray actor that is suddenly unavailable | `sudo dmesg` on the host, for `neighbor table overflow` | More than about 500 sandboxes with a network of their own (`runtime.network = "ptp"`). Each takes two entries of the kernel's neighbor table, which holds 1024 by default. Run fewer, or have the host's owner raise `net.ipv4.neigh.default.gc_thresh3` (and `gc_thresh2` with it) |
 | Many sessions end in `TIMEOUT` | `session/run_ms` on the Board, `error` and `timing` in a session file | `rollout.session_timeout` is too short for the tasks, or the engines serve too many sessions: write a lower `rollout.vllm_generate_batch_size` than the run resolved to. Timed-out sessions with the error `session execution timeout`, whose `init_ms` and `run_ms` together are far below `session_timeout`, have a third cause: their gateway got more sessions than it runs at once, and they waited for a place with their time already running. The derived gateway keys leave a place for every session, so look for `rollout.gateway_count` or `rollout.gateway_concurrency` in the recipe: remove them, or keep `rollout.gateway_concurrency` at or above `rollout.n_samples_per_task` (the `minebrew-recipe` skill has the rule) |
 | Sessions end in `ERROR` | `error` in a session file | The next table |
 | Reward flat after many steps | "samples" over several steps | Tasks too hard or too easy for this model, a reward that can be gamed, or a learning rate too low: see the `minebrew-recipe` skill |

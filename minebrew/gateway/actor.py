@@ -10,13 +10,15 @@ import logging
 import os
 import socket
 import uuid
+from collections.abc import Callable
 from pathlib import Path
 
 from minebrew.gateway.node import GatewayNodeManager
 from minebrew.gateway.proxy import InferenceClient
+from minebrew.gateway.routes import load_routes, save_routes
 from minebrew.gateway.server import create_app
 from minebrew.gateway.storage import SessionStore
-from minebrew.task import SessionResult, SessionStatus, TaskRequest, TaskResult
+from minebrew.task import SessionOutcome, SessionResult, SessionStatus, TaskRequest
 
 logger = logging.getLogger(__name__)
 
@@ -50,6 +52,8 @@ class GatewayActor:
         save_dir: str,
         session_dir: str,
         keep_sessions: bool,
+        make_samples: Callable[[SessionResult, str], SessionOutcome] | None,
+        keep_routes: bool,
         run_id: str,
         advertise_host: str | None,
         port: int,
@@ -80,6 +84,8 @@ class GatewayActor:
             run_id=run_id,
         )
         self._save_dir = Path(save_dir)
+        self._make_samples = make_samples  # None: the sessions are not trained on
+        self._keep_routes = keep_routes
         self._advertise_host = advertise_host
         self._port = port
         self._server = None
@@ -123,8 +129,8 @@ class GatewayActor:
             await asyncio.sleep(0.05)
         return url
 
-    async def run_task(self, request: TaskRequest, reuse_saved: bool = False) -> TaskResult:
-        """Run the task's sessions and return them once the last one has finished.
+    async def run_task(self, request: TaskRequest, reuse_saved: bool = False) -> list[SessionOutcome]:
+        """Run the task's sessions and return how each went, with its samples, once the last one has finished.
 
         With ``reuse_saved`` the group is one an earlier job started: the sessions it saved count as run,
         and only the ones the group still lacks are.
@@ -136,20 +142,23 @@ class GatewayActor:
         session_ids = [f"sk-minebrew-{uuid.uuid4()}" for _ in range(request.num_samples - len(saved))]
         for session_id in session_ids:
             self.storage.create_session(session_id, task_id=request.task_id, metadata=request.metadata)
-        results = await asyncio.gather(*(self._run_session(session_id, request) for session_id in session_ids))
+        outcomes = await asyncio.gather(
+            *(asyncio.to_thread(self._outcome, session, request.instruction) for session in saved),
+            *(self._run_session(session_id, request) for session_id in session_ids),
+        )
         if reuse_saved:
             logger.info(
                 "Task %s: %d of %d sessions reused from disk", request.task_id, len(saved), request.num_samples
             )
-        logger.info("Task %s completed with %d results", request.task_id, len(saved) + len(results))
-        return TaskResult(task_id=request.task_id, instruction=request.instruction, results=saved + list(results))
+        logger.info("Task %s completed with %d results", request.task_id, len(outcomes))
+        return outcomes
 
     def _saved_sessions(self, request: TaskRequest) -> list[SessionResult]:
         """The group's sessions on disk that can stand in for running them again, oldest first.
 
         One is left out, and so run again, when its file does not read back as a session (a job killed
         while writing it), when it ended in ERROR (among them every session the job's end cancelled), when
-        another agent ran it, or when an image of its traces is gone.
+        another agent ran it, or when an image or the routed experts of its traces are gone.
         """
         harness = request.agent.harness
         sessions = []
@@ -159,6 +168,8 @@ class GatewayActor:
                 payload = json.loads(path.read_text())
                 payload["trajectory"].update(status=payload["status"], error=payload.get("error"))
                 session = SessionResult.model_validate(payload)
+                if self._keep_routes:
+                    load_routes(path, session.trajectory.traces)
             except Exception as exc:
                 logger.warning("Saved session %s is not reused: %s", path, str(exc)[:200])
                 continue
@@ -172,14 +183,17 @@ class GatewayActor:
             sessions.append(session)
         return sessions[: request.num_samples]
 
-    async def _run_session(self, session_id: str, request: TaskRequest) -> SessionResult:
+    async def _run_session(self, session_id: str, request: TaskRequest) -> SessionOutcome:
         try:
             result = await self._node.run(session_id, request)
         finally:
             self.storage.delete_session(session_id)
             self._finished += 1
         await asyncio.to_thread(self._persist, result)
-        return result
+        return await asyncio.to_thread(self._outcome, result, request.instruction)
+
+    def _outcome(self, session: SessionResult, instruction: str) -> SessionOutcome:
+        return self._make_samples(session, instruction) if self._make_samples else SessionOutcome.of(session)
 
     def _persist(self, result: SessionResult) -> None:
         """Write the session where the board reads it; its status and error live at the top level only."""
@@ -188,6 +202,8 @@ class GatewayActor:
         payload["trajectory"].pop("error", None)
         path = self._save_dir / f"task_{result.task_id}" / f"ses_{result.session_id}.json"
         path.parent.mkdir(parents=True, exist_ok=True)
+        if self._keep_routes:
+            save_routes(path, result.trajectory.traces)
         # Written whole or not at all: a file cut short by the job's end would be taken for a session.
         partial = path.with_name(f".{path.name}.tmp")
         partial.write_text(json.dumps(payload, separators=(",", ":"), default=str))

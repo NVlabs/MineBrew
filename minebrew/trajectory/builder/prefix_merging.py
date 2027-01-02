@@ -86,6 +86,9 @@ class PrefixMergingBuilder(BaseTrajectoryBuilder):
             "chains_reconstructed_truncated": 0,
             "completions_total": len(session.completions),
             "completions_merged": 0,
+            # Merged calls whose prompt was not the tokens trained on before them: the policy answered one text
+            # and is trained on another. A call that follows one counts too.
+            "completions_drifted": 0,
         }
         final_traces = []
         for chain in chains:
@@ -131,8 +134,8 @@ class PrefixMergingBuilder(BaseTrajectoryBuilder):
         loss_mask: list[int] = []
         response_messages: list[dict[str, Any]] = []
 
-        # Track the canonical prompt_ids of the most recently merged
-        # completion, used for the canonical-vs-canonical prefix check.
+        # The prompt and response of the most recently merged completion, to find where a rendered copy of the
+        # response ends in the next prompt.
         prev_prompt_ids: list[int] = list(first_trace.prompt_ids)
         prev_raw_response: list[int] = list(first_trace.response_ids)
 
@@ -152,35 +155,14 @@ class PrefixMergingBuilder(BaseTrajectoryBuilder):
             Ci_trace = build_trace_from_completion(chain[i])
             Ci_prompt_ids = list(Ci_trace.prompt_ids)
 
-            # Appending a response can retokenize the final prompt token at its
-            # boundary (for example "\n" + "\n" becoming one "\n\n" token).
-            prefix_len = len(prev_prompt_ids)
-            if Ci_prompt_ids[:prefix_len] != prev_prompt_ids:
-                prefix_len -= 1
-            if prefix_len <= 0 or Ci_prompt_ids[:prefix_len] != prev_prompt_ids[:prefix_len]:
-                logger.debug(
-                    "prefix_merging: canonical prefix break at step %d/%d",
-                    i,
-                    len(chain),
-                )
-                break
-
-            # canonical_tail = canonical tokens for [prev assistant msg + new interstitials].
-            canonical_tail = Ci_prompt_ids[prefix_len:]
-            interstitial = self._slice_interstitial(
-                canonical_tail=canonical_tail,
-                prev_raw_response=prev_raw_response,
-                eot_id=eot_id,
-            )
-            if interstitial is None:
-                logger.debug(
-                    "prefix_merging: interstitial split failed at step %d/%d (eot_id=%r, tail_len=%d)",
-                    i,
-                    len(chain),
-                    eot_id,
-                    len(canonical_tail),
-                )
-                break
+            if Ci_prompt_ids[: len(stream_ids)] == stream_ids:
+                interstitial = Ci_prompt_ids[len(stream_ids) :]
+            else:
+                interstitial = self._rerendered_interstitial(Ci_prompt_ids, prev_prompt_ids, prev_raw_response, eot_id)
+                if interstitial is None:
+                    logger.debug("prefix_merging: call %d/%d does not extend the tokens before it", i, len(chain))
+                    break
+                stats["completions_drifted"] += 1
 
             # The interstitial ends the prompt. The token before it is the canonical copy of the previous
             # response's last token, whose row the previous completion does not hold.
@@ -241,19 +223,22 @@ class PrefixMergingBuilder(BaseTrajectoryBuilder):
         return None
 
     @staticmethod
-    def _slice_interstitial(
-        *,
-        canonical_tail: list[int],
-        prev_raw_response: list[int],
-        eot_id: int | None,
+    def _rerendered_interstitial(
+        prompt_ids: list[int], prev_prompt_ids: list[int], prev_raw_response: list[int], eot_id: int | None
     ) -> list[int] | None:
-        """Take tool and user tokens after the previous response in the next prompt.
+        """The tool and user tokens of a prompt that holds the previous response as the chat template renders it.
 
         Include the boundary only if truncation removed it from the sampled response.
-        An unknown or missing boundary breaks the chain.
+        A changed prompt before the response, or an unknown or missing boundary, breaks the chain.
         """
-        if eot_id is None:
+        # Appending a response can retokenize the final prompt token at its
+        # boundary (for example "\n" + "\n" becoming one "\n\n" token).
+        prefix_len = len(prev_prompt_ids)
+        if prompt_ids[:prefix_len] != prev_prompt_ids:
+            prefix_len -= 1
+        if eot_id is None or prefix_len <= 0 or prompt_ids[:prefix_len] != prev_prompt_ids[:prefix_len]:
             return None
+        canonical_tail = prompt_ids[prefix_len:]
         try:
             k = canonical_tail.index(eot_id)
         except ValueError:

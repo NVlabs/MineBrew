@@ -252,7 +252,8 @@ class Checkpoint(Table):
     - ``skip``: they are not run again.
     - ``rerun``: they run again from the start.
     - ``reuse``: they run again, and each keeps the sessions its group had saved, so only the missing ones run.
-      Not with ``actor.routing_replay``: a saved session holds no routed experts."""
+      With ``actor.routing_replay`` the routed experts of each session are saved beside it, a byte for each token,
+      layer and expert, and deleted at the first checkpoint that no longer needs them."""
 
 
 class Board(Table):

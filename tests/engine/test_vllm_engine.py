@@ -14,6 +14,7 @@
 # limitations under the License.
 
 import asyncio
+import contextlib
 import inspect
 import os
 import sys
@@ -30,7 +31,7 @@ with pytest.MonkeyPatch.context() as _patch:
         import vllm  # noqa: F401
     except Exception:
         _stub = ModuleType("vllm")
-        _stub.__version__, _stub.AsyncEngineArgs, _stub.AsyncLLMEngine = "0.21.0", None, None
+        _stub.__version__, _stub.AsyncEngineArgs, _stub.AsyncLLMEngine = "0.36.0", None, None
         _patch.setitem(sys.modules, "vllm", _stub)
 
     import minebrew.engine.vllm_engine as vllm_engine
@@ -234,3 +235,12 @@ def test_openai_server_enables_configured_output_parsers(monkeypatch):
     assert args.enable_auto_tool_choice is True
     assert args.tool_call_parser == "qwen3_coder"
     assert args.reasoning_parser == "qwen3"
+
+
+@pytest.mark.parametrize(
+    ("installed", "runs"), [("0.35.0", False), ("0.36.0rc1.dev433+g6ca168977", True), ("0.36.0", True), ("1.0", True)]
+)
+def test_the_engine_starts_from_vllm_0_36_builds_before_the_release_included(monkeypatch, installed, runs):
+    monkeypatch.setattr(vllm_engine.vllm, "__version__", installed)
+    with contextlib.nullcontext() if runs else pytest.raises(RuntimeError, match="0.36 is required, got 0.35.0"):
+        vllm_engine._assert_supported_vllm()

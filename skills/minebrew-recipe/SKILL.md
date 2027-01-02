@@ -98,8 +98,8 @@ attn_implementation = "sdpa"              # the trainer's attention kernel; ever
   - `fsdp.attn_implementation = "te"`: Transformer Engine runs the model's sliding-window layers under context
     parallel.
   - The reasoning effort is `xhigh`, `high`, `medium` or `low`.
-  - Its chat template writes the day into the system prompt. A session that runs over midnight gets another
-    prompt from then on, and is trained on up to that point.
+  - Its chat template writes the day into the system prompt. The gateway gives a session the day it started on
+    for all of its calls, so one that runs over midnight keeps its prompt.
 - `[vllm.args]` holds arguments of the vLLM engine under vLLM's own names, handed over as written, such as
   `kv_cache_dtype = "fp8"` for a KV cache half the size. `mbrew help vllm.args` lists the ones runs have
   needed. After the files it is typed as `--vllm.args.kv_cache_dtype fp8`. A name this vLLM does not have

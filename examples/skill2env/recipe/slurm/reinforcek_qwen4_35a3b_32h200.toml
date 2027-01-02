@@ -52,7 +52,7 @@ load_enable = true              # a job that starts again, preempted or sent aga
 save_hf_steps = 40              # an HF export of this model is about 100 GB
 max_num = 10                    # HF exports kept: all of a run of 400 steps
 dcp_max_num = 2                 # resumable checkpoints carry optimizer state: over 400 GB each
-open_tasks = "rerun"            # saved sessions omit the expert routes needed for replay
+open_tasks = "reuse"            # resume unfinished groups from their saved sessions
 
 [runtime]
 network = "host"                # the only network a job can create is an empty one; tasks share their node's ports

@@ -91,6 +91,7 @@ def create_app(gateway: GatewayActor) -> FastAPI:
         if not gateway.inference.reads_images:
             openai_request = without_images(openai_request)
         openai_request["model"] = gateway.model_served
+        _pin_date(gateway, openai_request, session_id)
         stream = bool(openai_request.get("stream", False))
         completion = asyncio.ensure_future(
             _complete(gateway, api_type, openai_request, session_id, original_model)
@@ -122,22 +123,9 @@ async def _complete(
 ) -> dict[str, Any]:
     """Run the turn as one non-streaming completion and record it; streaming replies are replayed from it."""
     request = {key: value for key, value in openai_request.items() if key != "stream_options"}
-    parent, routed_from = None, 0
-    if gateway.inference.routing_replay:
-        parent, routed_from = await asyncio.to_thread(
-            gateway.storage.routed_parent, session_id, request.get("messages") or []
-        )
-    try:
-        response = await gateway.inference.completion(request, session_id=session_id, routed_from=routed_from)
-    except UpstreamHTTPError as refused:
-        # The engine refuses a position past the end of the prompt. A request that goes on from a stored turn's
-        # messages can still have a shorter prompt: Codex asks for its summary without the tools. Such a turn
-        # continues none, and asks for all of its routed experts.
-        if not routed_from or "routed_experts_prompt_start" not in str(refused):
-            raise
-        parent, routed_from = None, 0
-        response = await gateway.inference.completion(request, session_id=session_id, routed_from=0)
-    routed_experts = response["choices"][0].pop("routed_experts", None)  # never part of the agent's reply
+    turns = gateway.storage.turns(session_id)
+    response = await gateway.inference.completion(request, session_id=session_id, turns=turns)
+    routed = response["choices"][0].pop("routed", None)  # never part of the agent's reply
     await asyncio.to_thread(
         gateway.storage.save_message,
         session_id,
@@ -146,8 +134,7 @@ async def _complete(
         model_requested=original_model,
         model_used=openai_request["model"],
         api_type=api_type.value,
-        routed_experts=routed_experts,
-        routed_parent=parent,
+        routed=routed,
     )
     return response
 
@@ -196,6 +183,13 @@ def _heartbeats(api_type: APIType, stream: bool, original_request: dict[str, Any
     return itertools.chain([_format_data(opening)], itertools.repeat(_format_data(chunk)))
 
 
+def _pin_date(gateway: GatewayActor, request: dict[str, Any], session_id: str) -> None:
+    """Hold the chat template to the day the session started. A template that writes today's date into its system
+    prompt (Muse Glimmer) would otherwise change the start of every prompt of a session that runs past midnight."""
+    given = request.get("chat_template_kwargs") or {}
+    request["chat_template_kwargs"] = {"current_date": gateway.storage.started_on(session_id), **given}
+
+
 async def _count_tokens(
     gateway: GatewayActor,
     api_type: APIType,
@@ -208,6 +202,7 @@ async def _count_tokens(
     if not gateway.inference.reads_images:
         request = without_images(request)
     request["model"] = gateway.model_served
+    _pin_date(gateway, request, session_id)
     try:
         count = await gateway.inference.count_tokens(request, session_id=session_id)
     except UpstreamError as exc:

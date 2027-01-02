@@ -138,11 +138,9 @@ def test_gateway_settings_are_validated(rollout, message):
         _build(rollout=rollout)
 
 
-def test_open_tasks_run_again_by_default_and_saved_sessions_are_not_reused_with_routing_replay():
+def test_open_tasks_run_again_by_default():
     assert _build().ckpt.open_tasks == "rerun"
     assert _build(ckpt={"open_tasks": "reuse"}).ckpt.open_tasks == "reuse"
-    with pytest.raises(SystemExit, match="a saved session holds no routed experts"):
-        _build(ckpt={"open_tasks": "reuse"}, actor={"routing_replay": True})
     with pytest.raises(SystemExit, match="ckpt.open_tasks: Input should be 'skip', 'rerun' or 'reuse'"):
         _build(ckpt={"open_tasks": "warm"})
 
@@ -452,7 +450,6 @@ def test_a_rollout_only_run_is_not_held_to_the_rules_of_a_training_step(tables):
         ({"rollout": {"session_timeout": 0}}, "rollout.session_timeout must be positive"),
         ({"agent": {"harness": "pi", "settings": {"context_window": 4096}}}, "context_window (4096) must fit"),
         ({"vllm": {"num_engines": 0}}, "vllm.num_engines: Input should be greater than 0"),
-        ({"ckpt": {"open_tasks": "reuse"}, "actor": {"routing_replay": True}}, "a saved session holds no routed"),
     ],
 )
 def test_a_rollout_only_run_is_held_to_the_other_rules(tables, message):
